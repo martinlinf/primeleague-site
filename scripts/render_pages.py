@@ -27,8 +27,14 @@ LANG = """<script>
         var lang = q === "zh" || q === "en" ? q : (stored === "zh" ? "zh" : "en");
         if (q === "zh" || q === "en") localStorage.setItem("pl-lang", q);
         document.documentElement.lang = lang;
+        var tq = new URLSearchParams(location.search).get("theme");
+        var tstored = localStorage.getItem("pl-theme");
+        var theme = tq === "light" || tq === "dark" ? tq : (tstored === "light" ? "light" : "dark");
+        if (tq === "light" || tq === "dark") localStorage.setItem("pl-theme", tq);
+        document.documentElement.setAttribute("data-theme", theme);
       } catch (err) {
         document.documentElement.lang = "en";
+        document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>"""

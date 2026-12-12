@@ -28,8 +28,14 @@
         var lang = q === "zh" || q === "en" ? q : (stored === "zh" ? "zh" : "en");
         if (q === "zh" || q === "en") localStorage.setItem("pl-lang", q);
         document.documentElement.lang = lang;
+        var tq = new URLSearchParams(location.search).get("theme");
+        var tstored = localStorage.getItem("pl-theme");
+        var theme = tq === "light" || tq === "dark" ? tq : (tstored === "light" ? "light" : "dark");
+        if (tq === "light" || tq === "dark") localStorage.setItem("pl-theme", tq);
+        document.documentElement.setAttribute("data-theme", theme);
       } catch (err) {
         document.documentElement.lang = "en";
+        document.documentElement.setAttribute("data-theme", "dark");
       }
     })();
   </script>
@@ -39,7 +45,8 @@
     <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="PRIME LEAGUE LLC">
-        <img src="/logo-mark.svg" alt="" width="36" height="36">
+        <img class="mark-on-dark" src="/logo-mark.svg" alt="" width="36" height="36">
+        <img class="mark-on-light" src="/logo-mark-ink.svg" alt="" width="36" height="36">
         <span class="brand-lockup"><span class="brand-name">PRIME LEAGUE</span><span class="brand-llc">LLC</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="t-en">Menu</span><span class="t-zh">菜单</span></button>
@@ -70,7 +77,8 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/" aria-label="PRIME LEAGUE LLC">
-          <img src="/logo-mark.svg" alt="" width="36" height="36">
+          <img class="mark-on-dark" src="/logo-mark.svg" alt="" width="36" height="36">
+        <img class="mark-on-light" src="/logo-mark-ink.svg" alt="" width="36" height="36">
           <span class="brand-lockup"><span class="brand-name">PRIME LEAGUE</span><span class="brand-llc">LLC</span></span>
         </a>
         <p><span class="t-en">Original PC and mobile games for players worldwide. Arcadia, California.</span><span class="t-zh">面向全球玩家的原创 PC 与移动游戏。加利福尼亚州阿卡迪亚。</span></p>

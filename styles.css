@@ -994,3 +994,126 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
   .spot-art, .rm-figure, [data-reveal] { transition: none; }
   [data-reveal] { opacity: 1; transform: none; }
 }
+
+.brand img.mark-on-light { display: none; }
+html[data-theme="light"] .brand img.mark-on-dark { display: none; }
+html[data-theme="light"] .brand img.mark-on-light { display: block; }
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --raise: #f6f7fa;
+  --raise-2: #eef1f6;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --ivory: #0b0f19;
+  --dim: #4b5565;
+  --muted: #5c6778;
+  --brass: #8a5a12;
+  --brass-ink: #1a140c;
+  --tide: #1f5f6b;
+  --live: #d8f3e4;
+  --live-ink: #0e3b28;
+}
+html[data-theme="light"] body {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(880px 420px at 8% -8%, rgba(99, 112, 196, 0.1), transparent 58%),
+    radial-gradient(760px 380px at 100% 0%, rgba(212, 175, 110, 0.14), transparent 52%);
+}
+html[data-theme="light"] ::selection { background: rgba(154, 100, 18, 0.22); color: #0b0f19; }
+html[data-theme="light"] .site-header {
+  background: rgba(255, 255, 255, 0.82);
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+}
+html[data-theme="light"] .site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+html[data-theme="light"] .scene-shade {
+  background:
+    linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.97) 38%, rgba(255,255,255,0.72) 52%, rgba(255,255,255,0.15) 70%, rgba(255,255,255,0) 82%);
+}
+html[data-theme="light"] .scene-hero { background: #fff; }
+html[data-theme="light"] .scene-hero-copy { max-width: 520px; }
+html[data-theme="light"] .scene-hero .lede {
+  color: #243044;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.08em 0.4em 0.08em 0;
+}
+html[data-theme="light"] .kicker,
+html[data-theme="light"] .scene-hero[data-spot="moonlamp"] .kicker { color: #8a5a12; }
+html[data-theme="light"] .spot-switch button,
+html[data-theme="light"] .fig-switch button,
+html[data-theme="light"] .pillar-switch button,
+html[data-theme="light"] .rail-nav,
+html[data-theme="light"] .dock-pill {
+  background: rgba(255, 255, 255, 0.88);
+  color: #0b0f19;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+html[data-theme="light"] .spot-switch button.is-on,
+html[data-theme="light"] .fig-switch button.is-on,
+html[data-theme="light"] .pillar-switch button.is-on,
+html[data-theme="light"] .dock-pill.is-on,
+html[data-theme="light"] .scene-hero[data-spot="royalmade"] .spot-switch button.is-on {
+  background: #0b0f19;
+  color: #fff;
+  border-color: transparent;
+}
+html[data-theme="light"] .btn-brass { background: #e7b85a; color: #1a140c; }
+html[data-theme="light"] .btn-brass:hover { background: #f0cb8d; }
+html[data-theme="light"] .btn-ghost { color: #0b0f19; border-color: rgba(15, 23, 42, 0.18); background: rgba(255,255,255,0.72); }
+html[data-theme="light"] .btn-soon { color: #4b5565; background: #f6f7fa; border-color: rgba(15, 23, 42, 0.1); }
+html[data-theme="light"] .rm-stage,
+html[data-theme="light"] .rm-stage[data-fig="hawol"] {
+  background:
+    radial-gradient(460px 300px at 50% 38%, rgba(186, 160, 255, 0.55), transparent 68%),
+    radial-gradient(520px 240px at 50% 100%, rgba(232, 196, 150, 0.45), transparent 72%),
+    #f7f4fb;
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+html[data-theme="light"] .rm-stage[data-fig="shiori"] {
+  background:
+    radial-gradient(460px 300px at 50% 38%, rgba(255, 182, 206, 0.5), transparent 68%),
+    radial-gradient(520px 240px at 50% 100%, rgba(232, 196, 150, 0.35), transparent 72%),
+    #fbf6f8;
+}
+html[data-theme="light"] .rm-stage[data-fig="key"] {
+  background:
+    radial-gradient(480px 280px at 50% 40%, rgba(196, 170, 255, 0.42), transparent 70%),
+    #f6f7fa;
+}
+html[data-theme="light"] .rm-glow { background: radial-gradient(circle, rgba(255,255,255,0.85), transparent 68%); }
+html[data-theme="light"] .rail-card,
+html[data-theme="light"] .game-card,
+html[data-theme="light"] .hud-band article,
+html[data-theme="light"] .cap-grid article,
+html[data-theme="light"] .visit,
+html[data-theme="light"] .flagship-banner,
+html[data-theme="light"] .prose .card,
+html[data-theme="light"] .royalmade-points li {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  color: #0b0f19;
+}
+html[data-theme="light"] .rail-card::after {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 40%), rgba(15, 23, 42, 0.06), transparent 46%);
+  mix-blend-mode: multiply;
+}
+html[data-theme="light"] .card-media { background: #eef1f6; }
+html[data-theme="light"] .badge { color: #0b0f19; border-color: rgba(15, 23, 42, 0.14); background: #f6f7fa; }
+html[data-theme="light"] .site-nav.is-open,
+html[data-theme="light"] .nav-toggle {
+  background: #ffffff;
+  color: #0b0f19;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+html[data-theme="light"] #lightbox::backdrop { background: rgba(246, 247, 250, 0.82); }
+html[data-theme="light"] .icon-btn { background: #fff; color: #0b0f19; border-color: rgba(15, 23, 42, 0.12); }
+html[data-theme="light"] .skip { background: #0b0f19; color: #fff; }

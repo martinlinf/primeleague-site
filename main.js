@@ -452,8 +452,19 @@
       var w = window.innerWidth;
       var h = window.innerHeight;
       var depth = Math.min(1, window.scrollY / Math.max(1, document.body.scrollHeight - h));
+      var light = document.documentElement.getAttribute("data-theme") === "light";
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = "rgba(244,239,230," + (0.035 + depth * 0.02) + ")";
+      if (light) {
+        var wash = ctx.createRadialGradient(pointer.x * w, pointer.y * h * 0.6, 40, pointer.x * w, pointer.y * h, Math.max(w, h) * 0.55);
+        wash.addColorStop(0, "rgba(99, 112, 196, 0.07)");
+        wash.addColorStop(0.45, "rgba(212, 175, 110, 0.05)");
+        wash.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = wash;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.strokeStyle = light
+        ? "rgba(15,23,42," + (0.045 + depth * 0.02) + ")"
+        : "rgba(244,239,230," + (0.035 + depth * 0.02) + ")";
       ctx.lineWidth = 1;
       var gap = 88;
       var ox = (pointer.x - 0.5) * 18;
@@ -470,13 +481,18 @@
         ctx.lineTo(w, y + oy);
         ctx.stroke();
       }
-      dots.forEach(function (dot) {
+      dots.forEach(function (dot, i) {
         if (!prefersReduced()) dot.y -= dot.v;
         if (dot.y < 0) dot.y += 1;
         var px = dot.x * w + (pointer.x - 0.5) * 24;
         var py = dot.y * h + (pointer.y - 0.5) * 16;
         ctx.beginPath();
-        ctx.fillStyle = "rgba(224,178,106," + dot.a + ")";
+        if (light) {
+          var hue = i % 3 === 0 ? "79, 92, 184" : (i % 3 === 1 ? "168, 124, 48" : "71, 85, 105");
+          ctx.fillStyle = "rgba(" + hue + "," + Math.min(0.55, dot.a + 0.12) + ")";
+        } else {
+          ctx.fillStyle = "rgba(224,178,106," + dot.a + ")";
+        }
         ctx.arc(px, py, dot.r, 0, Math.PI * 2);
         ctx.fill();
       });
