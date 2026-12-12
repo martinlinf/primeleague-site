@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""Stamp shared chrome onto the secondary pages and restyle legal pages.
+
+Legal articles are copied from the pre-redesign snapshot. The only textual
+edit on the general policy is making game-policy links root-absolute so
+/privacy and /privacy/ both resolve.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = Path("/tmp/legal-snapshot")
+INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
+HEADER = re.search(r"<!--HEADER-->\n([\s\S]*?)<!--/HEADER-->", INDEX).group(1)
+FOOTER = re.search(r"<!--FOOTER-->\n([\s\S]*?)<!--/FOOTER-->", INDEX).group(1)
+GAMES = json.loads((ROOT / "data" / "games.json").read_text(encoding="utf-8"))["games"]
+
+LANG = """<script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var stored = localStorage.getItem("pl-lang");
+        var lang = q === "zh" || q === "en" ? q : (stored === "zh" ? "zh" : "en");
+        if (q === "zh" || q === "en") localStorage.setItem("pl-lang", q);
+        document.documentElement.lang = lang;
+      } catch (err) {
+        document.documentElement.lang = "en";
+      }
+    })();
+  </script>"""
+
+
+def header(active: str | None) -> str:
+    block = HEADER
+    if active:
+        block = block.replace(
+            f'<a data-nav="{active}" href="',
+            f'<a data-nav="{active}" aria-current="page" href="',
+            1,
+        )
+    return block
+
+
+def page(title: str, description: str, canonical: str, body: str, active: str | None, og_image: str = "https://primeleague.net/og-image.png") -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <meta name="theme-color" content="#0e0d0b">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:image" content="{og_image}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  {LANG}
+</head>
+<body>
+  <a class="skip" href="#main"><span class="t-en">Skip to content</span><span class="t-zh">跳到正文</span></a>
+  {header(active)}
+  <main id="main">
+{body}
+  </main>
+  {FOOTER}
+  <script src="/config.js"></script>
+  <script src="/main.js"></script>
+</body>
+</html>
+"""
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print("wrote", path.relative_to(ROOT))
+
+
+CONTACT = """
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Contact</span><span class="t-zh">联系</span></p>
+        <h1><span class="t-en">The studio inbox.</span><span class="t-zh">工作室的信箱。</span></h1>
+        <p class="lede"><span class="t-en">Questions about a game, a partnership, or the press all come to one address. We aim to reply within a few business days.</span><span class="t-zh">关于游戏、合作或媒体的问题，都请发到同一个邮箱。我们会尽量在几个工作日内回复。</span></p>
+      </div>
+    </header>
+    <section class="section" style="padding-top:28px">
+      <div class="wrap">
+        <div class="visit">
+          <div>
+            <a class="mail" href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>
+            <p><span class="t-en">Include the game’s name, your device, and what you expected to happen. That is enough for us to start.</span><span class="t-zh">请写上游戏名称、你的设备和你原本预期会发生的事。这样我们就能够开始排查。</span></p>
+          </div>
+          <a class="btn btn-ghost" href="/support/"><span class="t-en">Read the FAQ</span><span class="t-zh">查看常见问题</span></a>
+        </div>
+        <ul class="fact-row" style="margin-top:36px">
+          <li><span><span class="t-en">Company</span><span class="t-zh">公司</span></span>PRIME LEAGUE LLC</li>
+          <li><span><span class="t-en">Home</span><span class="t-zh">所在地</span></span><span class="t-en">Arcadia, California</span><span class="t-zh">加利福尼亚州阿卡迪亚</span></li>
+          <li><span><span class="t-en">Web</span><span class="t-zh">网站</span></span><a href="https://primeleague.net">primeleague.net</a></li>
+          <li><span><span class="t-en">Email</span><span class="t-zh">邮箱</span></span><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></li>
+        </ul>
+      </div>
+    </section>
+"""
+
+SUPPORT = """
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Support</span><span class="t-zh">支持</span></p>
+        <h1><span class="t-en">Help, without the runaround.</span><span class="t-zh">需要帮助时，直接写信。</span></h1>
+        <p class="lede"><span class="t-en">PRIME LEAGUE LLC reads support mail at info@primeleague.net. The notes below cover the questions we hear most.</span><span class="t-zh">PRIME LEAGUE LLC 通过 info@primeleague.net 接收支持邮件。下面是我们最常被问到的几件事。</span></p>
+      </div>
+    </header>
+    <section class="section" style="padding-top:12px">
+      <div class="wrap faq">
+        <details open>
+          <summary><span class="t-en">How do I reach the studio?</span><span class="t-zh">如何联系工作室？</span></summary>
+          <p class="t-en">Email <a href="mailto:info@primeleague.net">info@primeleague.net</a>. That address is for players, press, and business notes.</p>
+          <p class="t-zh">请发送邮件至 <a href="mailto:info@primeleague.net">info@primeleague.net</a>。玩家、媒体和商务来信都使用这个地址。</p>
+        </details>
+        <details>
+          <summary><span class="t-en">A game is misbehaving. What should I include?</span><span class="t-zh">游戏出现问题，邮件里要写什么？</span></summary>
+          <p class="t-en">The game’s name, your device model, the operating system version, and a short description of what happened. A screenshot helps when the screen itself is the problem.</p>
+          <p class="t-zh">请写上游戏名称、设备型号、系统版本，以及发生了什么。如果问题出在画面上，附一张截图会很有帮助。</p>
+        </details>
+        <details>
+          <summary><span class="t-en">Where are the privacy policies?</span><span class="t-zh">隐私政策在哪里？</span></summary>
+          <p class="t-en">The studio policy is at <a href="/privacy">primeleague.net/privacy</a>. Each mobile game also has its own page, linked from that game’s detail page and from the policy itself.</p>
+          <p class="t-zh">工作室总政策在 <a href="/privacy">primeleague.net/privacy</a>。每款手游另有单独页面，可从该游戏的详情页和总政策中进入。</p>
+        </details>
+        <details>
+          <summary><span class="t-en">Who handles a purchase made inside a game?</span><span class="t-zh">游戏内的购买由谁处理？</span></summary>
+          <p class="t-en">Google Play, the App Store, or Steam processes the payment. The game’s privacy policy explains what PRIME LEAGUE LLC does and does not receive. For a charge you do not recognize, start with that store’s purchase history, then write to us if you still need a hand.</p>
+          <p class="t-zh">付款由 Google Play、App Store 或 Steam 处理。该游戏的隐私政策说明了 PRIME LEAGUE LLC 会收到什么、不会收到什么。如果有一笔你不认识的扣款，请先查看对应商店的购买记录；仍然需要协助时，再写信给我们。</p>
+        </details>
+        <details>
+          <summary><span class="t-en">When do Coming Soon games launch?</span><span class="t-zh">“即将推出”的游戏什么时候上线？</span></summary>
+          <p class="t-en">We update this site when a store page goes live. Moonlamp Atelier is available on Google Play today. The other mobile games are marked Coming Soon for Google Play and the App Store. Royalmade: Megastar is coming to Steam on PC.</p>
+          <p class="t-zh">商店页面上线时，我们会同步更新本站。《月灯工坊》现已在 Google Play 提供。其余手游在 Google Play 与 App Store 上标记为即将推出。《顶流制造》将在 PC 的 Steam 平台推出。</p>
+        </details>
+        <details>
+          <summary><span class="t-en">Can I read the site in Chinese?</span><span class="t-zh">网站可以切换成中文吗？</span></summary>
+          <p class="t-en">Yes. Use the EN / 中文 switch in the header. Your choice is remembered in this browser. You can also open any page with <span lang="en">?lang=zh</span> or <span lang="en">?lang=en</span>. Game privacy policies stay in English, matching the text filed with the stores.</p>
+          <p class="t-zh">可以。使用页眉的 EN / 中文 开关，选择会保存在这台浏览器里。也可以在任意页面地址后加上 ?lang=zh 或 ?lang=en。游戏隐私政策保持英文，与提交给商店的文本一致。</p>
+        </details>
+      </div>
+    </section>
+"""
+
+TERMS = """
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Terms</span><span class="t-zh">条款</span></p>
+        <h1><span class="t-en">Terms of use.</span><span class="t-zh">使用条款。</span></h1>
+        <p class="date">December 12, 2026</p>
+        <p class="legal-note"><span class="t-en">These terms cover primeleague.net and the way we describe our games here.</span><span class="t-zh">这些条款适用于 primeleague.net，以及我们在此介绍游戏的方式。</span></p>
+      </div>
+    </header>
+    <section class="section" style="padding-top:8px">
+      <div class="wrap">
+        <article class="prose t-en">
+          <h2>1. Who we are</h2>
+          <p>This website is operated by <strong>PRIME LEAGUE LLC</strong>, an independent game studio in Arcadia, California, United States. You can reach us at <a href="mailto:info@primeleague.net">info@primeleague.net</a>.</p>
+          <h2>2. The site</h2>
+          <p>The site introduces our studio and our games. Store buttons leave this site for Google Play, the App Store, or Steam. A “Coming Soon” label means that store listing is not available yet. Dates and availability can change, and we will update the catalog when a listing goes live.</p>
+          <h2>3. Games and purchases</h2>
+          <p>Games are licensed, not sold, under the terms of the store that distributes them. Payments, refunds, and subscriptions — if a game offers any — are handled by that store. This website does not take payment.</p>
+          <h2>4. Intellectual property</h2>
+          <p>The PRIME LEAGUE name, the studio monogram, and the game names, artwork, and text on this site are owned by PRIME LEAGUE LLC or used with permission. You may share links to our pages. Please don’t copy the artwork or present our games as your own.</p>
+          <h2>5. Acceptable use</h2>
+          <p>Don’t misuse the site: no attempts to disrupt it, scrape it in a way that degrades service for others, or use it to send unlawful or misleading communications.</p>
+          <h2>6. Disclaimer</h2>
+          <p>The site and its contents are provided as available. We work to keep the catalog accurate, and we don’t promise that a Coming Soon game will launch on a particular day or in a particular region. To the extent the law allows, PRIME LEAGUE LLC is not liable for indirect or consequential losses arising from use of the site.</p>
+          <h2>7. Privacy</h2>
+          <p>Our <a href="/privacy">Privacy Policy</a> explains how we handle information. Game-specific policies are linked from each mobile game.</p>
+          <h2>8. Changes</h2>
+          <p>We may update these terms by posting a new version on this page with a new date.</p>
+          <h2>9. Contact</h2>
+          <p class="card">PRIME LEAGUE LLC<br>Arcadia, California<br>United States<br>Email: <a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></p>
+        </article>
+        <article class="prose t-zh" lang="zh">
+          <h2>1. 我们是谁</h2>
+          <p>本网站由 <strong>PRIME LEAGUE LLC</strong> 运营。我们是位于美国加利福尼亚州阿卡迪亚的独立游戏工作室。联系邮箱：<a href="mailto:info@primeleague.net">info@primeleague.net</a>。</p>
+          <h2>2. 关于本网站</h2>
+          <p>网站用于介绍工作室和我们的游戏。商店按钮会离开本站，前往 Google Play、App Store 或 Steam。“即将推出”表示该商店页面尚未开放。时间与地区可能变化；商店页面上线后，我们会更新目录。</p>
+          <h2>3. 游戏与购买</h2>
+          <p>游戏依据其发行商店的条款授权使用。付款、退款以及游戏若提供的任何订阅，均由该商店处理。本网站不收款。</p>
+          <h2>4. 知识产权</h2>
+          <p>PRIME LEAGUE 名称、工作室标志，以及本站上的游戏名称、美术和文字，归 PRIME LEAGUE LLC 所有或已获授权使用。欢迎分享本站链接。请不要复制美术资源，或把我们的游戏说成你的作品。</p>
+          <h2>5. 合理使用</h2>
+          <p>请不要滥用本站：不要试图中断网站、以影响他人访问的方式抓取内容，或利用本站发送违法或误导性的信息。</p>
+          <h2>6. 声明</h2>
+          <p>本站及其内容按现况提供。我们努力让目录保持准确，但不承诺“即将推出”的游戏会在某一天或某一地区上线。在法律允许的范围内，对于因使用本站而产生的间接或后果性损失，PRIME LEAGUE LLC 不承担责任。</p>
+          <h2>7. 隐私</h2>
+          <p>我们的<a href="/privacy">隐私政策</a>说明了我们如何处理信息。各款手游另有单独政策，可从游戏页面进入。</p>
+          <h2>8. 变更</h2>
+          <p>我们可能更新这些条款，并在本页公布新版本和新的日期。</p>
+          <h2>9. 联系</h2>
+          <p class="card">PRIME LEAGUE LLC<br>加利福尼亚州阿卡迪亚<br>美国<br>邮箱：<a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></p>
+        </article>
+      </div>
+    </section>
+"""
+
+CATALOG = """
+    <header class="page-hero">
+      <div class="wrap-wide">
+        <p class="eyebrow"><span class="t-en">Catalog</span><span class="t-zh">目录</span></p>
+        <h1><span class="t-en">The games.</span><span class="t-zh">作品。</span></h1>
+        <p class="lede"><span class="t-en">Every title PRIME LEAGUE LLC has on the slate, from one catalog file.</span><span class="t-zh">PRIME LEAGUE LLC 目前公开的全部作品，来自同一份目录。</span></p>
+      </div>
+    </header>
+    <section class="section" id="games" style="padding-top:20px">
+      <div class="wrap-wide">
+        <div class="filters" role="toolbar" aria-label="Filter games">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true"><span class="t-en">All</span><span class="t-zh">全部</span> <span class="count" data-count="all"></span></button>
+          <button class="filter" type="button" data-filter="mobile" aria-pressed="false"><span class="t-en">Mobile</span><span class="t-zh">移动平台</span> <span class="count" data-count="mobile"></span></button>
+          <button class="filter" type="button" data-filter="pc" aria-pressed="false"><span class="t-en">PC &amp; Steam</span><span class="t-zh">PC 与 Steam</span> <span class="count" data-count="pc"></span></button>
+          <button class="filter" type="button" data-filter="live" aria-pressed="false"><span class="t-en">Live Now</span><span class="t-zh">现已上线</span> <span class="count" data-count="live"></span></button>
+          <button class="filter" type="button" data-filter="soon" aria-pressed="false"><span class="t-en">Coming Soon</span><span class="t-zh">即将推出</span> <span class="count" data-count="soon"></span></button>
+        </div>
+        <div id="catalog" class="catalog" aria-live="polite"></div>
+        <p id="catalog-empty" class="catalog-empty" hidden><span class="t-en">Nothing in this filter yet.</span><span class="t-zh">这个筛选下暂时没有作品。</span></p>
+      </div>
+    </section>
+"""
+
+MISSING = """
+    <header class="page-hero">
+      <div class="wrap miss">
+        <p class="eyebrow">404</p>
+        <h1><span class="t-en">This page isn’t on the shelf.</span><span class="t-zh">这一页不在架上。</span></h1>
+        <p class="lede"><span class="t-en">The link may have changed. The catalog is still here.</span><span class="t-zh">链接可能已经变更。作品目录还在。</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-brass" href="/"><span class="t-en">Back home</span><span class="t-zh">回到首页</span></a>
+          <a class="btn btn-ghost" href="/#games"><span class="t-en">Browse games</span><span class="t-zh">浏览作品</span></a>
+        </div>
+      </div>
+    </header>
+"""
+
+
+def legal_bits(path: Path) -> tuple[str, str, str, str]:
+    text = path.read_text(encoding="utf-8")
+    title = re.search(r"<title>(.*?)</title>", text).group(1)
+    description = re.search(r'<meta name="description" content="(.*?)">', text).group(1)
+    h1 = re.search(r"<h1>(.*?)</h1>", text).group(1)
+    date = re.search(r"<p>(Last updated: [^<]+)</p>", text).group(1)
+    toc = re.search(r'<nav class="toc"[\s\S]*?</nav>', text).group(0)
+    article = re.search(r'<article class="prose">[\s\S]*?</article>', text).group(0)
+    return title, description, h1, date, toc, article
+
+
+def legal_body(h1: str, date: str, toc: str, article: str) -> str:
+    note_en = "This policy is provided in English, matching the text filed with the stores."
+    note_zh = "本政策以英文提供，与提交给应用商店的文本一致。"
+    return f"""
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Legal</span><span class="t-zh">法律信息</span></p>
+        <h1>{h1}</h1>
+        <p class="date">{date}</p>
+        <p class="legal-note"><span class="t-en">{note_en}</span><span class="t-zh">{note_zh}</span></p>
+      </div>
+    </header>
+    <div class="wrap legal-layout">
+      {toc}
+      {article}
+    </div>
+"""
+
+
+def main() -> None:
+    write(ROOT / "contact.html", page(
+        "Contact — PRIME LEAGUE LLC",
+        "Contact PRIME LEAGUE LLC, an independent game studio in Arcadia, California.",
+        "https://primeleague.net/contact",
+        CONTACT,
+        None,
+    ))
+    write(ROOT / "support" / "index.html", page(
+        "Support — PRIME LEAGUE LLC",
+        "Support for PRIME LEAGUE LLC games. Email info@primeleague.net.",
+        "https://primeleague.net/support/",
+        SUPPORT,
+        "support",
+    ))
+    write(ROOT / "terms" / "index.html", page(
+        "Terms — PRIME LEAGUE LLC",
+        "Terms of use for the PRIME LEAGUE LLC website.",
+        "https://primeleague.net/terms/",
+        TERMS,
+        None,
+    ))
+    write(ROOT / "games" / "index.html", page(
+        "Games — PRIME LEAGUE LLC",
+        "Games by PRIME LEAGUE LLC for mobile and PC.",
+        "https://primeleague.net/games/",
+        CATALOG,
+        "games",
+    ))
+    write(ROOT / "404.html", page(
+        "Page not found — PRIME LEAGUE LLC",
+        "This page is not on primeleague.net.",
+        "https://primeleague.net/",
+        MISSING,
+        None,
+    ))
+
+    for game in GAMES:
+        desc = re.sub(r"\s+", " ", game["tagline"]["en"]).strip()
+        body = """
+    <div class="wrap" style="padding:28px 0 72px">
+      <article id="game-root">
+        <p class="catalog-loading"><span class="t-en">Loading…</span><span class="t-zh">载入中…</span></p>
+      </article>
+    </div>
+"""
+        html = page(
+            f"{game['title']['en']} — PRIME LEAGUE LLC",
+            desc,
+            f"https://primeleague.net/games/{game['slug']}/",
+            body,
+            "games",
+            og_image="https://primeleague.net" + game["hero"],
+        )
+        html = html.replace("<body>", '<body data-page="game">', 1)
+        write(ROOT / "games" / game["slug"] / "index.html", html)
+
+    general_title, general_desc, h1, date, toc, article = legal_bits(SNAPSHOT / "privacy.html")
+    article = article.replace('href="privacy/', 'href="/privacy/')
+    general = page(
+        general_title,
+        general_desc,
+        "https://primeleague.net/privacy",
+        legal_body(h1, date, toc, article),
+        "privacy",
+    )
+    write(ROOT / "privacy.html", general)
+    write(ROOT / "privacy" / "index.html", general)
+
+    for folder in sorted((SNAPSHOT / "privacy").iterdir()):
+        if not folder.is_dir():
+            continue
+        src = folder / "index.html"
+        title, description, h1, date, toc, article = legal_bits(src)
+        canonical = f"https://primeleague.net/privacy/{folder.name}/"
+        html = page(title, description, canonical, legal_body(h1, date, toc, article), "privacy")
+        # Preserve the canonical the stores already use.
+        html = html.replace(
+            f'<link rel="canonical" href="{canonical}">',
+            f'<link rel="canonical" href="{canonical}">',
+        )
+        write(ROOT / "privacy" / folder.name / "index.html", html)
+
+    # Prove game policies were not rewritten.
+    for folder in sorted((SNAPSHOT / "privacy").iterdir()):
+        if not folder.is_dir():
+            continue
+        old = re.search(r'<article class="prose">[\s\S]*?</article>', (folder / "index.html").read_text(encoding="utf-8")).group(0)
+        new = re.search(r'<article class="prose">[\s\S]*?</article>', (ROOT / "privacy" / folder.name / "index.html").read_text(encoding="utf-8")).group(0)
+        if old != new:
+            raise SystemExit(f"legal article changed: {folder.name}")
+    old_general = re.search(r'<article class="prose">[\s\S]*?</article>', (SNAPSHOT / "privacy.html").read_text(encoding="utf-8")).group(0)
+    new_general = re.search(r'<article class="prose">[\s\S]*?</article>', (ROOT / "privacy.html").read_text(encoding="utf-8")).group(0)
+    expected = old_general.replace('href="privacy/', 'href="/privacy/')
+    if new_general != expected:
+        raise SystemExit("general privacy article drifted")
+    print("legal articles verified")
+
+
+if __name__ == "__main__":
+    main()
