@@ -1,98 +1,139 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contact — PRIME LEAGUE LLC</title>
-    <meta name="description" content="Contact PRIME LEAGUE LLC, an independent game studio in Arcadia, California.">
-    <meta name="theme-color" content="#07080D">
-    <meta property="og:title" content="Contact — PRIME LEAGUE LLC">
-    <meta property="og:description" content="Contact PRIME LEAGUE LLC, an independent game studio in Arcadia, California.">
-    <meta property="og:image" content="https://primeleague.net/og-image.png">
-    <meta property="og:url" content="https://primeleague.net/">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <div class="grain" aria-hidden="true"></div>
-    <header class="site-header solid">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — PRIME LEAGUE LLC</title>
+  <meta name="description" content="Player support, press, and partnerships for PRIME LEAGUE LLC. Email info@primeleague.net.">
+  <meta name="theme-color" content="#0e0d0b">
+  <link rel="canonical" href="https://primeleague.net/contact">
+  <meta property="og:title" content="Contact — PRIME LEAGUE LLC">
+  <meta property="og:description" content="Player support, press, and partnerships for PRIME LEAGUE LLC. Email info@primeleague.net.">
+  <meta property="og:image" content="https://primeleague.net/og-image.png">
+  <meta property="og:url" content="https://primeleague.net/contact">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var stored = localStorage.getItem("pl-lang");
+        var lang = q === "zh" || q === "en" ? q : (stored === "zh" ? "zh" : "en");
+        if (q === "zh" || q === "en") localStorage.setItem("pl-lang", q);
+        document.documentElement.lang = lang;
+        var tq = new URLSearchParams(location.search).get("theme");
+        var tstored = localStorage.getItem("pl-theme");
+        var theme = tq === "light" || tq === "dark" ? tq : (tstored === "light" ? "light" : "dark");
+        if (tq === "light" || tq === "dark") localStorage.setItem("pl-theme", tq);
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (err) {
+        document.documentElement.lang = "en";
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="t-en">Skip to content</span><span class="t-zh">跳到正文</span></a>
+    <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="PRIME LEAGUE LLC">
+        <img class="mark-on-dark" src="/logo-mark.svg" alt="" width="36" height="36">
+        <img class="mark-on-light" src="/logo-mark-ink.svg" alt="" width="36" height="36">
+        <span class="brand-lockup"><span class="brand-name">PRIME LEAGUE</span><span class="brand-llc">LLC</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="t-en">Menu</span><span class="t-zh">菜单</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a data-nav="royalmade" href="/#royalmade"><span class="t-en">Royalmade</span><span class="t-zh">顶流制造</span></a>
+        <a data-nav="games" href="/games/"><span class="t-en">Games</span><span class="t-zh">游戏库</span></a>
+        <a data-nav="studio" href="/studio/"><span class="t-en">Studio</span><span class="t-zh">工作室</span></a>
+        <a data-nav="support" href="/support/"><span class="t-en">Support</span><span class="t-zh">支持</span></a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main">
+
+    <header class="page-hero">
       <div class="wrap">
-        <a class="brand" href="index.html" aria-label="PRIME LEAGUE LLC — home">
-          <img src="logo-mark.svg" alt="" width="34" height="34">
-          <span class="brand-name">PRIME LEAGUE<small>LLC · GAME STUDIO</small></span>
-        </a>
-        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-        <nav class="nav" id="site-nav" aria-label="Primary">
-          <a href="index.html#studio">Studio</a>
-          <a href="index.html#games">What we make</a>
-          <a href="royalmade/">Royalmade</a>
-          <a href="privacy.html">Privacy</a>
-          <a class="btn btn-primary btn-sm" href="contact.html" aria-current="page">Contact us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </nav>
+        <p class="eyebrow"><span class="t-en">Support &amp; partnerships</span><span class="t-zh">玩家支持与商务合作</span></p>
+        <h1><span class="t-en">Player support, press, and partnerships.</span><span class="t-zh">玩家支持、媒体与全球合作。</span></h1>
+        <p class="lede"><span class="t-en">For player support, press inquiries, and global publishing partnerships, write to info@primeleague.net. We aim to reply within a few business days.</span><span class="t-zh">玩家支持、媒体问询，以及全球发行合作，请发送至 info@primeleague.net。我们会尽量在几个工作日内回复。</span></p>
       </div>
     </header>
-    <main>
-      <header class="page-head">
-        <div class="hero-bg" aria-hidden="true" style="position:absolute;inset:0;z-index:-1"><div class="glow glow-a"></div><div class="floor" style="opacity:.6"></div></div>
-        <div class="wrap">
-          <span class="eyebrow mono"><span class="dot"></span>PRIME LEAGUE LLC</span>
-          <h1>Contact</h1>
-          <p>We welcome inquiries about the studio, our games, support, partnerships, and press.</p>
-        </div>
-      </header>
-      <section class="section" style="padding-top:80px">
-        <div class="wrap">
-          <div class="contact-wrap">
-            <div class="cta-card">
-              <div><h3>Write to us.</h3><p>Email is the fastest way to reach the team. We aim to reply within a few business days.</p></div>
-              <a class="mail" href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>
-            </div>
-            <div class="facts">
-              <div class="fact"><span class="mono">Legal name</span><p>PRIME LEAGUE LLC</p></div>
-              <div class="fact"><span class="mono">Entity</span><p>California limited liability company</p></div>
-              <div class="fact"><span class="mono">Location</span><p>Arcadia, California, United States</p></div>
-              <div class="fact"><span class="mono">Website</span><p><a href="https://primeleague.net">primeleague.net</a></p></div>
-              <div class="fact wide"><span class="mono">Email</span><p><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
+    <section class="section" style="padding-top:28px">
       <div class="wrap">
-        <div class="footer-top">
+        <div class="visit">
           <div>
-            <a class="brand" href="index.html"><img src="logo-mark.svg" alt="" width="42" height="42"><span class="brand-name">PRIME LEAGUE<small>LLC · GAME STUDIO</small></span></a>
-            <p>PRIME LEAGUE LLC is an independent game development studio based in Arcadia, California, making original games for PC and Apple platforms.</p>
+            <a class="mail" href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>
+            <p><span class="t-en">Include the game’s name, your device, and what you expected to happen.</span><span class="t-zh">请写上游戏名称、设备，以及你预期会发生的情况。</span></p>
           </div>
-          <div class="footer-col">
-            <span class="mono">Company</span>
-            <a href="index.html#studio">Studio</a>
-            <a href="index.html#games">What we make</a>
-            <a href="contact.html">Contact</a>
-            <a href="royalmade/">Royalmade — our games</a>
-            <a href="privacy.html">Privacy Policy</a>
-          </div>
-          <div class="footer-col">
-            <span class="mono">Reach us</span>
-            <address>PRIME LEAGUE LLC<br>Arcadia, California<br>United States</address>
-            <a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>
-          </div>
+          <a class="btn btn-ghost" href="/support/"><span class="t-en">Read the FAQ</span><span class="t-zh">查看常见问题</span></a>
         </div>
-        <div class="footer-giant" aria-hidden="true">PRIME LEAGUE</div>
-        <div class="footer-bottom">
-          <span>&copy; <span data-year>2026</span> PRIME LEAGUE LLC. All rights reserved.</span>
-          <span>Arcadia, California · <a href="privacy.html">Privacy Policy</a></span>
-        </div>
+        <ul class="fact-row" style="margin-top:36px">
+          <li><span><span class="t-en">Company</span><span class="t-zh">公司</span></span>PRIME LEAGUE LLC</li>
+          <li><span><span class="t-en">Home</span><span class="t-zh">所在地</span></span><span class="t-en">Arcadia, California</span><span class="t-zh">加利福尼亚州阿卡迪亚</span></li>
+          <li><span><span class="t-en">Web</span><span class="t-zh">网站</span></span><a href="https://primeleague.net">primeleague.net</a></li>
+          <li><span><span class="t-en">Email</span><span class="t-zh">邮箱</span></span><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></li>
+        </ul>
       </div>
-    </footer>
-    <script src="config.js"></script>
-    <script src="main.js"></script>
-  </body>
+    </section>
+
+  </main>
+    <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PRIME LEAGUE LLC">
+          <img class="mark-on-dark" src="/logo-mark.svg" alt="" width="36" height="36">
+        <img class="mark-on-light" src="/logo-mark-ink.svg" alt="" width="36" height="36">
+          <span class="brand-lockup"><span class="brand-name">PRIME LEAGUE</span><span class="brand-llc">LLC</span></span>
+        </a>
+        <p><span class="t-en">Original PC and mobile games for players worldwide. Arcadia, California.</span><span class="t-zh">面向全球玩家的原创 PC 与移动游戏。加利福尼亚州阿卡迪亚。</span></p>
+      </div>
+      <div>
+        <h2><span class="t-en">Visit</span><span class="t-zh">浏览</span></h2>
+        <a href="/#royalmade"><span class="t-en">Royalmade</span><span class="t-zh">顶流制造</span></a>
+        <a href="/games/"><span class="t-en">Games</span><span class="t-zh">游戏库</span></a>
+        <a href="/studio/"><span class="t-en">Studio</span><span class="t-zh">工作室</span></a>
+        <a href="/support/"><span class="t-en">Support</span><span class="t-zh">支持</span></a>
+        <a href="/contact"><span class="t-en">Contact</span><span class="t-zh">联系</span></a>
+      </div>
+      <div>
+        <h2><span class="t-en">Games</span><span class="t-zh">作品</span></h2>
+        <a href="/games/royalmade-megastar/">Royalmade: Megastar</a>
+        <a href="/games/moonlamp-atelier/">Moonlamp Atelier</a>
+        <a href="/games/tide-pawn/">Tide Pawn</a>
+        <a href="/games/funny-farm-heist/">Funny Farm Heist</a>
+        <a href="/games/squad-z/">Squad Z</a>
+        <a href="/games/calendula-sweets/">Calendula Sweets</a>
+      </div>
+      <div>
+        <h2><span class="t-en">Legal</span><span class="t-zh">法律</span></h2>
+        <a href="/privacy"><span class="t-en">Privacy Policy</span><span class="t-zh">隐私政策</span></a>
+        <a href="/terms/"><span class="t-en">Terms</span><span class="t-zh">条款</span></a>
+        <a href="/royalmade/">Royalmade</a>
+        <p>PRIME LEAGUE LLC<br><span class="t-en">Arcadia, California</span><span class="t-zh">加利福尼亚州阿卡迪亚</span><br><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span data-year>2026</span> PRIME LEAGUE LLC</span>
+      <span><span class="t-en">Arcadia, California</span><span class="t-zh">加利福尼亚州阿卡迪亚</span> · <a href="/privacy"><span class="t-en">Privacy</span><span class="t-zh">隐私</span></a></span>
+    </div>
+  </footer>
+  
+  <script src="/config.js"></script>
+  <script src="/main.js"></script>
+</body>
 </html>

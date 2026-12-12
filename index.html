@@ -1,188 +1,239 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PRIME LEAGUE LLC — Independent Game Studio</title>
-    <meta name="description" content="PRIME LEAGUE LLC is an independent game development studio in Arcadia, California, creating original games for PC (Steam) and Apple platforms.">
-    <meta name="theme-color" content="#07080D">
-    <meta property="og:title" content="PRIME LEAGUE LLC — Independent Game Studio">
-    <meta property="og:description" content="PRIME LEAGUE LLC is an independent game development studio in Arcadia, California, creating original games for PC (Steam) and Apple platforms.">
-    <meta property="og:image" content="https://primeleague.net/og-image.png">
-    <meta property="og:url" content="https://primeleague.net/">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <div class="grain" aria-hidden="true"></div>
-    <header class="site-header">
-      <div class="wrap">
-        <a class="brand" href="index.html" aria-label="PRIME LEAGUE LLC — home">
-          <img src="logo-mark.svg" alt="" width="34" height="34">
-          <span class="brand-name">PRIME LEAGUE<small>LLC · GAME STUDIO</small></span>
-        </a>
-        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-        <nav class="nav" id="site-nav" aria-label="Primary">
-          <a href="index.html#studio">Studio</a>
-          <a href="index.html#games">What we make</a>
-          <a href="royalmade/">Royalmade</a>
-          <a href="privacy.html">Privacy</a>
-          <a class="btn btn-primary btn-sm" href="contact.html">Contact us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        </nav>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRIME LEAGUE LLC — Games for Players Worldwide</title>
+  <meta name="description" content="PRIME LEAGUE develops and publishes original PC and mobile games for players worldwide. Royalmade: Megastar leads on Steam. Moonlamp Atelier is live on Google Play.">
+  <meta name="theme-color" content="#0e0d0b">
+  <link rel="canonical" href="https://primeleague.net/">
+  <meta property="og:title" content="PRIME LEAGUE LLC — Games for Players Worldwide">
+  <meta property="og:description" content="Original PC and mobile games for players worldwide. Flagship Steam title Royalmade: Megastar, plus original mobile releases.">
+  <meta property="og:image" content="https://primeleague.net/og-image.png">
+  <meta property="og:url" content="https://primeleague.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var stored = localStorage.getItem("pl-lang");
+        var lang = q === "zh" || q === "en" ? q : (stored === "zh" ? "zh" : "en");
+        if (q === "zh" || q === "en") localStorage.setItem("pl-lang", q);
+        document.documentElement.lang = lang;
+        var tq = new URLSearchParams(location.search).get("theme");
+        var tstored = localStorage.getItem("pl-theme");
+        var theme = tq === "light" || tq === "dark" ? tq : (tstored === "light" ? "light" : "dark");
+        if (tq === "light" || tq === "dark") localStorage.setItem("pl-theme", tq);
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (err) {
+        document.documentElement.lang = "en";
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "PRIME LEAGUE LLC",
+    "url": "https://primeleague.net/",
+    "email": "info@primeleague.net",
+    "logo": "https://primeleague.net/logo.svg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Arcadia",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#main"><span class="t-en">Skip to content</span><span class="t-zh">跳到正文</span></a>
+  <!--HEADER-->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="PRIME LEAGUE LLC">
+        <img class="mark-on-dark" src="/logo-mark.svg" alt="" width="36" height="36">
+        <img class="mark-on-light" src="/logo-mark-ink.svg" alt="" width="36" height="36">
+        <span class="brand-lockup"><span class="brand-name">PRIME LEAGUE</span><span class="brand-llc">LLC</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="t-en">Menu</span><span class="t-zh">菜单</span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a data-nav="royalmade" href="/#royalmade"><span class="t-en">Royalmade</span><span class="t-zh">顶流制造</span></a>
+        <a data-nav="games" href="/games/"><span class="t-en">Games</span><span class="t-zh">游戏库</span></a>
+        <a data-nav="studio" href="/studio/"><span class="t-en">Studio</span><span class="t-zh">工作室</span></a>
+        <a data-nav="support" href="/support/"><span class="t-en">Support</span><span class="t-zh">支持</span></a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!--/HEADER-->
+  <canvas id="ambient" aria-hidden="true"></canvas>
+  <main id="main">
+    <section class="scene scene-hero" id="hero" data-spot="royalmade">
+      <div class="scene-bg" aria-hidden="true">
+        <img class="spot-art is-on" data-spot-art="royalmade" src="/assets/games/royalmade-megastar/hero-wide.webp" width="1600" height="517" alt="">
+        <img class="spot-art" data-spot-art="moonlamp" src="/assets/games/moonlamp-atelier/keyart.webp" width="1200" height="2601" alt="">
       </div>
-    </header>
-    <main>
-      <section class="hero">
-        <div class="hero-bg" aria-hidden="true"><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="floor"></div></div>
-        <div class="wrap hero-grid">
-          <div>
-            <span class="eyebrow mono reveal"><span class="dot"></span>Independent game studio · Arcadia, CA</span>
-            <h1 class="reveal d1">Play is <span class="stroke">serious</span><br><span class="hl">business.</span></h1>
-            <p class="hero-lead reveal d2"><strong>PRIME LEAGUE LLC</strong> is an independent studio crafting original games for PC and Apple platforms — built with care, designed for players, and made to last.</p>
-            <div class="hero-actions reveal d3">
-              <a class="btn btn-primary" href="#games">What we make <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-              <a class="btn btn-ghost" href="contact.html">Get in touch</a>
-            </div>
-          </div>
-          <div class="emblem reveal d2" aria-hidden="true">
-            <div class="ring"></div><div class="ring"></div><div class="ring"></div>
-            <div class="orbit"><i></i></div><div class="orbit o2"><i></i></div>
-            <div class="core"><img src="logo-mark.svg" alt=""></div>
-            <div class="tag t1"><span class="dot"></span><b>Project 01</b> · in development</div>
-            <div class="tag t2">PC · Steam · Apple</div>
+      <div class="scene-shade" aria-hidden="true"></div>
+      <div class="wrap scene-hero-copy">
+        <p class="eyebrow hud"><span class="t-en">PRIME LEAGUE · Interactive entertainment</span><span class="t-zh">PRIME LEAGUE · 互动娱乐</span></p>
+        <div class="spot-panel is-on" data-spot-panel="royalmade">
+          <p class="kicker"><span class="t-en">Flagship · PC / Steam</span><span class="t-zh">旗舰 · PC / Steam</span></p>
+          <h1><span class="t-en">Build the next<br>internet megastar.</span><span class="t-zh">打造网络明星。</span></h1>
+          <p class="lede"><span class="t-en">Royalmade: Megastar. Scout creators, steer the hype, and crown an internet superstar. Coming to Steam.</span><span class="t-zh">《顶流制造》。发掘创作者，操盘热度与网络风潮，把新星捧成网络顶流。即将登陆 Steam。</span></p>
+          <div class="hero-actions">
+            <a class="btn btn-brass" href="#royalmade"><span class="t-en">Enter the flagship</span><span class="t-zh">进入旗舰舞台</span></a>
+            <a class="btn btn-ghost" href="/games/royalmade-megastar/"><span class="t-en">Game page</span><span class="t-zh">作品页</span></a>
           </div>
         </div>
-        <div class="scroll-cue mono" aria-hidden="true">Scroll</div>
-      </section>
-
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Original games</span><span>PC</span><span>Steam</span><span>Mac</span><span>iPhone</span><span>iPad</span><span>Independent</span><span>Arcadia, California</span><span>Original games</span><span>PC</span><span>Steam</span><span>Mac</span><span>iPhone</span><span>iPad</span><span>Independent</span><span>Arcadia, California</span></div></div>
-
-      <section class="section" id="studio" aria-labelledby="studio-heading">
-        <div class="wrap">
-          <div class="sec-head">
-            <span class="sec-num mono">01 — Studio</span>
-            <div>
-              <h2 id="studio-heading" class="reveal">A small studio with a <em>big</em> standard for play.</h2>
-              <p class="reveal d1">PRIME LEAGUE LLC is a California limited liability company that designs, develops, and publishes interactive entertainment. We focus on original ideas, tight game feel, and polish you can notice in every second of play.</p>
-            </div>
-          </div>
-          <div class="pillars">
-            <article class="pillar reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div><h3>Craft first</h3><p>We iterate until the controls feel right and every system earns its place. Quality over quantity, always.</p></article>
-            <article class="pillar reveal d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1" fill="currentColor"/><circle cx="18" cy="13" r="1" fill="currentColor"/></svg></div><h3>Player-respecting</h3><p>Fair design, clear pricing, and no dark patterns. We build the kind of games we want to play ourselves.</p></article>
-            <article class="pillar reveal d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Built to last</h3><p>We support what we ship — with updates, fixes, and direct, responsive support from the team that made it.</p></article>
+        <div class="spot-panel" data-spot-panel="moonlamp">
+          <p class="kicker"><span class="t-en">Live now · Google Play</span><span class="t-zh">现已上线 · Google Play</span></p>
+          <h1><span class="t-en">Moonlamp Atelier</span><span class="t-zh">月灯工坊</span></h1>
+          <p class="lede"><span class="t-en">Aim, bounce, and merge the lamps. The flagship mobile release is live on Google Play.</span><span class="t-zh">瞄准、弹射、合成灯笼。移动端首发作品已在 Google Play 上线。</span></p>
+          <div class="hero-actions">
+            <a class="btn btn-brass" data-moonlamp-play href="https://play.google.com/store/apps/details?id=com.primeleague.moonlampatelier" target="_blank" rel="noopener noreferrer"><span class="t-en">Google Play</span><span class="t-zh">Google Play</span></a>
+            <a class="btn btn-ghost" href="/games/moonlamp-atelier/"><span class="t-en">Game page</span><span class="t-zh">作品页</span></a>
           </div>
         </div>
-      </section>
-
-      <section class="section" id="games" aria-labelledby="games-heading" style="padding-top:40px">
-        <div class="wrap">
-          <div class="sec-head">
-            <span class="sec-num mono">02 — What we make</span>
-            <div>
-              <h2 id="games-heading" class="reveal">Original games for the screens <em>you</em> play on.</h2>
-              <p class="reveal d1">We develop for desktop and mobile, and distribute through trusted storefronts so players can buy, download, and update with confidence.</p>
-            </div>
-          </div>
-          <div class="platforms">
-            <article class="plat plat-pc reveal"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-              <div class="chips"><span class="chip">Windows</span><span class="chip">Steam</span></div>
-              <div>
-                <h3>PC &amp; Steam</h3>
-                <p>Full-featured PC games with the depth, controls, and performance desktop players expect.</p>
-                <ul><li>Keyboard, mouse &amp; controller support</li><li>Distributed through Steam</li><li>Regular updates &amp; patches</li></ul>
-              </div>
-            </article>
-            <article class="plat plat-apple reveal d1"><svg class="big" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-              <div class="chips"><span class="chip">iPhone</span><span class="chip">iPad</span><span class="chip">Mac</span></div>
-              <div>
-                <h3>Apple platforms</h3>
-                <p>Games and apps designed for touch and on-the-go play, built natively for the Apple ecosystem.</p>
-                <ul><li>Designed for iPhone, iPad &amp; Mac</li><li>Distributed through the App Store</li><li>Privacy-conscious by design</li></ul>
-              </div>
-            </article>
-          </div>
+        <div class="spot-switch" role="tablist" aria-label="Hero spotlight">
+          <button type="button" class="is-on" data-set-spot="royalmade" role="tab" aria-selected="true"><span class="t-en">Royalmade</span><span class="t-zh">顶流制造</span></button>
+          <button type="button" data-set-spot="moonlamp" role="tab" aria-selected="false"><span class="t-en">Moonlamp</span><span class="t-zh">月灯工坊</span></button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="now" aria-labelledby="now-heading" style="padding-top:40px">
-        <div class="wrap">
-          <div class="sec-head">
-            <span class="sec-num mono">03 — In the works</span>
-            <div><h2 id="now-heading" class="reveal">Our first title is <em>in production.</em></h2></div>
+    <section class="scene rm-lab" id="royalmade" aria-labelledby="royalmade-heading">
+      <div class="wrap rm-grid">
+        <div class="rm-stage" id="rm-parallax">
+          <div class="rm-glow" aria-hidden="true"></div>
+          <img class="rm-figure is-on" data-fig="key" src="/assets/games/royalmade-megastar/capsule-main.webp" width="1232" height="706" alt="Royalmade: Megastar key visual" data-alt-en="Royalmade: Megastar key visual" data-alt-zh="顶流制造旗舰主视觉">
+          <img class="rm-figure" data-fig="hawol" src="/assets/games/royalmade-megastar/char-hawol-megastar.webp" width="1000" height="1333" alt="Shen Heyue" data-alt-en="Shen Heyue" data-alt-zh="申荷月">
+          <img class="rm-figure" data-fig="shiori" src="/assets/games/royalmade-megastar/char-shiori-megastar.webp" width="1000" height="1333" alt="Harukawa Shiori" data-alt-en="Harukawa Shiori" data-alt-zh="春川诗织">
+        </div>
+        <div class="rm-panel">
+          <p class="eyebrow"><span class="t-en">Flagship title · PC / Steam</span><span class="t-zh">核心旗舰大作 · PC / Steam</span></p>
+          <p class="royalmade-theme"><span class="t-en">Build the Next Internet Megastar</span><span class="t-zh">打造网络明星</span></p>
+          <h2 id="royalmade-heading"><span class="t-en">Royalmade: Megastar</span><span class="t-zh">顶流制造</span></h2>
+          <p class="lede" id="rm-blurb"><span class="t-en">Scout creators, steer the hype, and turn rising talent into internet superstars.</span><span class="t-zh">发掘创作者，操盘热度与网络风潮，把新星捧成网络顶流。</span></p>
+          <div class="fig-switch" role="tablist" aria-label="Spotlight">
+            <button type="button" class="is-on" data-set-fig="hawol"><span class="t-en">Shen Heyue</span><span class="t-zh">申荷月</span></button>
+            <button type="button" data-set-fig="shiori"><span class="t-en">Harukawa Shiori</span><span class="t-zh">春川诗织</span></button>
+            <button type="button" data-set-fig="key"><span class="t-en">Key visual</span><span class="t-zh">旗舰主视觉</span></button>
           </div>
-          <article class="devcard reveal">
-            <div class="art" aria-hidden="true"><div class="floor"></div><div class="scan"></div><div class="lock"><div>01</div></div></div>
-            <div class="info">
-              <span class="status mono"><span class="dot"></span>Project 01 · In development</span>
-              <h3>Something new is on the way.</h3>
-              <p>We are currently building our first original game. Details, platforms, and store pages will be announced here when we are ready to share more.</p>
-              <div class="progress mono" aria-hidden="true">
-                <div class="row"><span>Design</span><div class="bar"><i></i></div></div>
-                <div class="row"><span>Build</span><div class="bar"><i></i></div></div>
-                <div class="row"><span>Playtest</span><div class="bar"><i></i></div></div>
-              </div>
-            </div>
+          <div class="pillar-switch" role="tablist" aria-label="Pillars">
+            <button type="button" class="is-on" data-pillar="scout"><span class="t-en">Scout creators</span><span class="t-zh">发掘创作者</span></button>
+            <button type="button" data-pillar="hype"><span class="t-en">Steer the hype</span><span class="t-zh">操盘热度与风潮</span></button>
+            <button type="button" data-pillar="crown"><span class="t-en">Crown a megastar</span><span class="t-zh">捧成网络顶流</span></button>
+          </div>
+          <a class="btn btn-brass" href="/games/royalmade-megastar/"><span class="t-en">Explore Royalmade: Megastar</span><span class="t-zh">深入《顶流制造》</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene rail-scene" id="mobile" aria-labelledby="mobile-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="mobile-heading"><span class="t-en">Mobile portfolio</span><span class="t-zh">移动游戏</span></h2>
+          <p><span class="t-en">Five original mobile releases. One is live on Google Play.</span><span class="t-zh">五款原创移动游戏。其中一款已在 Google Play 上线。</span></p>
+        </div>
+        <div class="rail-frame">
+          <button type="button" class="rail-nav" data-rail="prev" aria-label="Previous"><span class="t-en">Prev</span><span class="t-zh">上一款</span></button>
+          <div class="rail-viewport" id="mobile-rail"></div>
+          <button type="button" class="rail-nav" data-rail="next" aria-label="Next"><span class="t-en">Next</span><span class="t-zh">下一款</span></button>
+        </div>
+        <div class="rail-dock" id="mobile-dock" role="tablist" aria-label="Mobile games"></div>
+        <p class="rail-more"><a href="/games/"><span class="t-en">View full catalog</span><span class="t-zh">查看完整游戏库</span></a></p>
+      </div>
+    </section>
+
+    <section class="scene hud-scene" id="craft" aria-labelledby="craft-heading">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Engineering &amp; reach</span><span class="t-zh">技术与全球发行</span></p>
+        <h2 id="craft-heading"><span class="t-en">Built across platforms. Shipped worldwide.</span><span class="t-zh">多平台打造，面向全球发行。</span></h2>
+        <div class="hud-band">
+          <article data-reveal>
+            <span>01</span>
+            <h3><span class="t-en">Multi-platform pipeline</span><span class="t-zh">多平台管线</span></h3>
+            <p>PC · iOS · Android</p>
+          </article>
+          <article data-reveal>
+            <span>02</span>
+            <h3><span class="t-en">Global localization</span><span class="t-zh">全球本地化</span></h3>
+            <p><span class="t-en">Ships in multiple languages</span><span class="t-zh">多语言版本同步发行</span></p>
+          </article>
+          <article data-reveal>
+            <span>03</span>
+            <h3><span class="t-en">Original 2D &amp; 3D</span><span class="t-zh">原创 2D 与 3D</span></h3>
+            <p><span class="t-en">Worlds built in-house</span><span class="t-zh">世界观与玩法自主研发</span></p>
+          </article>
+          <article data-reveal>
+            <span>04</span>
+            <h3><span class="t-en">Live operations</span><span class="t-zh">上线与运营</span></h3>
+            <p><span class="t-en">Store launches and direct support</span><span class="t-zh">商店上线与玩家支持</span></p>
           </article>
         </div>
-      </section>
-
-      <section class="section" id="contact" aria-labelledby="contact-heading" style="padding-top:40px">
-        <div class="wrap">
-          <div class="sec-head">
-            <span class="sec-num mono">04 — Contact</span>
-            <div><h2 id="contact-heading" class="reveal">Let's <em>talk.</em></h2></div>
-          </div>
-          <div class="contact-wrap">
-            <div class="cta-card reveal">
-              <div><h3>Partners, press &amp; players welcome.</h3><p>Questions about the studio, our games, business inquiries, or support — reach out and we will get back to you.</p></div>
-              <a class="mail" href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>
-            </div>
-            <div class="facts reveal d1">
-              <div class="fact"><span class="mono">Legal name</span><p>PRIME LEAGUE LLC</p></div>
-              <div class="fact"><span class="mono">Entity</span><p>California limited liability company</p></div>
-              <div class="fact"><span class="mono">Location</span><p>Arcadia, California, United States</p></div>
-              <div class="fact"><span class="mono">Website</span><p><a href="https://primeleague.net">primeleague.net</a></p></div>
-              <div class="fact wide"><span class="mono">Email</span><p><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-top">
-          <div>
-            <a class="brand" href="index.html"><img src="logo-mark.svg" alt="" width="42" height="42"><span class="brand-name">PRIME LEAGUE<small>LLC · GAME STUDIO</small></span></a>
-            <p>PRIME LEAGUE LLC is an independent game development studio based in Arcadia, California, making original games for PC and Apple platforms.</p>
-          </div>
-          <div class="footer-col">
-            <span class="mono">Company</span>
-            <a href="index.html#studio">Studio</a>
-            <a href="index.html#games">What we make</a>
-            <a href="contact.html">Contact</a>
-            <a href="royalmade/">Royalmade — our games</a>
-            <a href="privacy.html">Privacy Policy</a>
-          </div>
-          <div class="footer-col">
-            <span class="mono">Reach us</span>
-            <address>PRIME LEAGUE LLC<br>Arcadia, California<br>United States</address>
-            <a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>
-          </div>
-        </div>
-        <div class="footer-giant" aria-hidden="true">PRIME LEAGUE</div>
-        <div class="footer-bottom">
-          <span>&copy; <span data-year>2026</span> PRIME LEAGUE LLC. All rights reserved.</span>
-          <span>Arcadia, California · <a href="privacy.html">Privacy Policy</a></span>
-        </div>
+        <p class="rail-more"><a href="/studio/"><span class="t-en">Studio &amp; technology</span><span class="t-zh">工作室与技术</span></a></p>
       </div>
-    </footer>
-    <script src="config.js"></script>
-    <script src="main.js"></script>
-  </body>
+    </section>
+  </main>
+
+  <!--FOOTER-->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="PRIME LEAGUE LLC">
+          <img class="mark-on-dark" src="/logo-mark.svg" alt="" width="36" height="36">
+        <img class="mark-on-light" src="/logo-mark-ink.svg" alt="" width="36" height="36">
+          <span class="brand-lockup"><span class="brand-name">PRIME LEAGUE</span><span class="brand-llc">LLC</span></span>
+        </a>
+        <p><span class="t-en">Original PC and mobile games for players worldwide. Arcadia, California.</span><span class="t-zh">面向全球玩家的原创 PC 与移动游戏。加利福尼亚州阿卡迪亚。</span></p>
+      </div>
+      <div>
+        <h2><span class="t-en">Visit</span><span class="t-zh">浏览</span></h2>
+        <a href="/#royalmade"><span class="t-en">Royalmade</span><span class="t-zh">顶流制造</span></a>
+        <a href="/games/"><span class="t-en">Games</span><span class="t-zh">游戏库</span></a>
+        <a href="/studio/"><span class="t-en">Studio</span><span class="t-zh">工作室</span></a>
+        <a href="/support/"><span class="t-en">Support</span><span class="t-zh">支持</span></a>
+        <a href="/contact"><span class="t-en">Contact</span><span class="t-zh">联系</span></a>
+      </div>
+      <div>
+        <h2><span class="t-en">Games</span><span class="t-zh">作品</span></h2>
+        <a href="/games/royalmade-megastar/">Royalmade: Megastar</a>
+        <a href="/games/moonlamp-atelier/">Moonlamp Atelier</a>
+        <a href="/games/tide-pawn/">Tide Pawn</a>
+        <a href="/games/funny-farm-heist/">Funny Farm Heist</a>
+        <a href="/games/squad-z/">Squad Z</a>
+        <a href="/games/calendula-sweets/">Calendula Sweets</a>
+      </div>
+      <div>
+        <h2><span class="t-en">Legal</span><span class="t-zh">法律</span></h2>
+        <a href="/privacy"><span class="t-en">Privacy Policy</span><span class="t-zh">隐私政策</span></a>
+        <a href="/terms/"><span class="t-en">Terms</span><span class="t-zh">条款</span></a>
+        <a href="/royalmade/">Royalmade</a>
+        <p>PRIME LEAGUE LLC<br><span class="t-en">Arcadia, California</span><span class="t-zh">加利福尼亚州阿卡迪亚</span><br><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span data-year>2026</span> PRIME LEAGUE LLC</span>
+      <span><span class="t-en">Arcadia, California</span><span class="t-zh">加利福尼亚州阿卡迪亚</span> · <a href="/privacy"><span class="t-en">Privacy</span><span class="t-zh">隐私</span></a></span>
+    </div>
+  </footer>
+  <!--/FOOTER-->
+  <script src="/config.js"></script>
+  <script src="/main.js"></script>
+</body>
 </html>
