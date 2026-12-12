@@ -93,9 +93,9 @@ def write(path: Path, text: str) -> None:
 CONTACT = """
     <header class="page-hero">
       <div class="wrap">
-        <p class="eyebrow"><span class="t-en">Contact</span><span class="t-zh">联系</span></p>
-        <h1><span class="t-en">The studio inbox.</span><span class="t-zh">工作室的信箱。</span></h1>
-        <p class="lede"><span class="t-en">Questions about a game, a partnership, or the press all come to one address. We aim to reply within a few business days.</span><span class="t-zh">关于游戏、合作或媒体的问题，都请发到同一个邮箱。我们会尽量在几个工作日内回复。</span></p>
+        <p class="eyebrow"><span class="t-en">Support &amp; partnerships</span><span class="t-zh">玩家支持与商务合作</span></p>
+        <h1><span class="t-en">Player support, press, and partnerships.</span><span class="t-zh">玩家支持、媒体与全球合作。</span></h1>
+        <p class="lede"><span class="t-en">For player support, press inquiries, and global publishing partnerships, write to info@primeleague.net. We aim to reply within a few business days.</span><span class="t-zh">玩家支持、媒体问询，以及全球发行合作，请发送至 info@primeleague.net。我们会尽量在几个工作日内回复。</span></p>
       </div>
     </header>
     <section class="section" style="padding-top:28px">
@@ -103,7 +103,7 @@ CONTACT = """
         <div class="visit">
           <div>
             <a class="mail" href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>
-            <p><span class="t-en">Include the game’s name, your device, and what you expected to happen. That is enough for us to start.</span><span class="t-zh">请写上游戏名称、你的设备和你原本预期会发生的事。这样我们就能够开始排查。</span></p>
+            <p><span class="t-en">Include the game’s name, your device, and what you expected to happen.</span><span class="t-zh">请写上游戏名称、设备，以及你预期会发生的情况。</span></p>
           </div>
           <a class="btn btn-ghost" href="/support/"><span class="t-en">Read the FAQ</span><span class="t-zh">查看常见问题</span></a>
         </div>
@@ -120,17 +120,17 @@ CONTACT = """
 SUPPORT = """
     <header class="page-hero">
       <div class="wrap">
-        <p class="eyebrow"><span class="t-en">Support</span><span class="t-zh">支持</span></p>
-        <h1><span class="t-en">Help, without the runaround.</span><span class="t-zh">需要帮助时，直接写信。</span></h1>
-        <p class="lede"><span class="t-en">PRIME LEAGUE LLC reads support mail at info@primeleague.net. The notes below cover the questions we hear most.</span><span class="t-zh">PRIME LEAGUE LLC 通过 info@primeleague.net 接收支持邮件。下面是我们最常被问到的几件事。</span></p>
+        <p class="eyebrow"><span class="t-en">Support &amp; partnerships</span><span class="t-zh">玩家支持与商务合作</span></p>
+        <h1><span class="t-en">Player support, press, and partnerships.</span><span class="t-zh">玩家支持、媒体与全球合作。</span></h1>
+        <p class="lede"><span class="t-en">For player support, press inquiries, and global publishing partnerships: info@primeleague.net.</span><span class="t-zh">玩家支持、媒体问询，以及全球发行合作：info@primeleague.net。</span></p>
       </div>
     </header>
     <section class="section" style="padding-top:12px">
       <div class="wrap faq">
         <details open>
-          <summary><span class="t-en">How do I reach the studio?</span><span class="t-zh">如何联系工作室？</span></summary>
-          <p class="t-en">Email <a href="mailto:info@primeleague.net">info@primeleague.net</a>. That address is for players, press, and business notes.</p>
-          <p class="t-zh">请发送邮件至 <a href="mailto:info@primeleague.net">info@primeleague.net</a>。玩家、媒体和商务来信都使用这个地址。</p>
+          <summary><span class="t-en">How do I reach PRIME LEAGUE?</span><span class="t-zh">如何联系 PRIME LEAGUE？</span></summary>
+          <p class="t-en">Email <a href="mailto:info@primeleague.net">info@primeleague.net</a> for player support, press, and global publishing partnerships.</p>
+          <p class="t-zh">玩家支持、媒体与全球发行合作，请发送邮件至 <a href="mailto:info@primeleague.net">info@primeleague.net</a>。</p>
         </details>
         <details>
           <summary><span class="t-en">A game is misbehaving. What should I include?</span><span class="t-zh">游戏出现问题，邮件里要写什么？</span></summary>
@@ -139,8 +139,8 @@ SUPPORT = """
         </details>
         <details>
           <summary><span class="t-en">Where are the privacy policies?</span><span class="t-zh">隐私政策在哪里？</span></summary>
-          <p class="t-en">The studio policy is at <a href="/privacy">primeleague.net/privacy</a>. Each mobile game also has its own page, linked from that game’s detail page and from the policy itself.</p>
-          <p class="t-zh">工作室总政策在 <a href="/privacy">primeleague.net/privacy</a>。每款手游另有单独页面，可从该游戏的详情页和总政策中进入。</p>
+          <p class="t-en">The company policy is at <a href="/privacy">primeleague.net/privacy</a>. Each mobile game also has its own page, linked from that game and from the policy itself.</p>
+          <p class="t-zh">公司总政策在 <a href="/privacy">primeleague.net/privacy</a>。每款移动游戏另有单独页面，可从该游戏页面和总政策进入。</p>
         </details>
         <details>
           <summary><span class="t-en">Who handles a purchase made inside a game?</span><span class="t-zh">游戏内的购买由谁处理？</span></summary>
@@ -149,8 +149,8 @@ SUPPORT = """
         </details>
         <details>
           <summary><span class="t-en">When do Coming Soon games launch?</span><span class="t-zh">“即将推出”的游戏什么时候上线？</span></summary>
-          <p class="t-en">We update this site when a store page goes live. Moonlamp Atelier is available on Google Play today. The other mobile games are marked Coming Soon for Google Play and the App Store. Royalmade: Megastar is coming to Steam on PC.</p>
-          <p class="t-zh">商店页面上线时，我们会同步更新本站。《月灯工坊》现已在 Google Play 提供。其余手游在 Google Play 与 App Store 上标记为即将推出。《顶流制造》将在 PC 的 Steam 平台推出。</p>
+          <p class="t-en">This site updates when a store page goes live. Royalmade: Megastar is the flagship PC title, coming to Steam. Moonlamp Atelier is live on Google Play. The other mobile games are coming to Google Play and the App Store.</p>
+          <p class="t-zh">商店页面上线时，本站会同步更新。《顶流制造》是面向 Steam 的 PC 旗舰大作。《月灯工坊》已在 Google Play 上线。其余移动游戏即将登陆 Google Play 与 App Store。</p>
         </details>
         <details>
           <summary><span class="t-en">Can I read the site in Chinese?</span><span class="t-zh">网站可以切换成中文吗？</span></summary>
@@ -174,9 +174,9 @@ TERMS = """
       <div class="wrap">
         <article class="prose t-en">
           <h2>1. Who we are</h2>
-          <p>This website is operated by <strong>PRIME LEAGUE LLC</strong>, an independent game studio in Arcadia, California, United States. You can reach us at <a href="mailto:info@primeleague.net">info@primeleague.net</a>.</p>
+          <p>This website is operated by <strong>PRIME LEAGUE LLC</strong>, based in Arcadia, California, United States. You can reach us at <a href="mailto:info@primeleague.net">info@primeleague.net</a>.</p>
           <h2>2. The site</h2>
-          <p>The site introduces our studio and our games. Store buttons leave this site for Google Play, the App Store, or Steam. A “Coming Soon” label means that store listing is not available yet. Dates and availability can change, and we will update the catalog when a listing goes live.</p>
+          <p>The site presents PRIME LEAGUE games. Store buttons leave this site for Google Play, the App Store, or Steam. A “Coming Soon” label means that store listing is not available yet. Availability can change, and this site is updated when a listing goes live.</p>
           <h2>3. Games and purchases</h2>
           <p>Games are licensed, not sold, under the terms of the store that distributes them. Payments, refunds, and subscriptions — if a game offers any — are handled by that store. This website does not take payment.</p>
           <h2>4. Intellectual property</h2>
@@ -194,9 +194,9 @@ TERMS = """
         </article>
         <article class="prose t-zh" lang="zh">
           <h2>1. 我们是谁</h2>
-          <p>本网站由 <strong>PRIME LEAGUE LLC</strong> 运营。我们是位于美国加利福尼亚州阿卡迪亚的独立游戏工作室。联系邮箱：<a href="mailto:info@primeleague.net">info@primeleague.net</a>。</p>
+          <p>本网站由 <strong>PRIME LEAGUE LLC</strong> 运营，位于美国加利福尼亚州阿卡迪亚。联系邮箱：<a href="mailto:info@primeleague.net">info@primeleague.net</a>。</p>
           <h2>2. 关于本网站</h2>
-          <p>网站用于介绍工作室和我们的游戏。商店按钮会离开本站，前往 Google Play、App Store 或 Steam。“即将推出”表示该商店页面尚未开放。时间与地区可能变化；商店页面上线后，我们会更新目录。</p>
+          <p>本站介绍 PRIME LEAGUE 的游戏。商店按钮会离开本站，前往 Google Play、App Store 或 Steam。“即将推出”表示该商店页面尚未开放。上线范围可能变化；商店页面开放后，本站会同步更新。</p>
           <h2>3. 游戏与购买</h2>
           <p>游戏依据其发行商店的条款授权使用。付款、退款以及游戏若提供的任何订阅，均由该商店处理。本网站不收款。</p>
           <h2>4. 知识产权</h2>
@@ -219,17 +219,16 @@ TERMS = """
 CATALOG = """
     <header class="page-hero">
       <div class="wrap-wide">
-        <p class="eyebrow"><span class="t-en">Catalog</span><span class="t-zh">目录</span></p>
-        <h1><span class="t-en">The games.</span><span class="t-zh">作品。</span></h1>
-        <p class="lede"><span class="t-en">Every title PRIME LEAGUE LLC has on the slate, from one catalog file.</span><span class="t-zh">PRIME LEAGUE LLC 目前公开的全部作品，来自同一份目录。</span></p>
+        <p class="eyebrow"><span class="t-en">Mobile games</span><span class="t-zh">移动游戏</span></p>
+        <h1><span class="t-en">Mobile releases.</span><span class="t-zh">移动游戏。</span></h1>
+        <p class="lede"><span class="t-en">Five original mobile games. The flagship PC title, Royalmade: Megastar, has its own page.</span><span class="t-zh">五款原创移动游戏。PC 旗舰大作《顶流制造》另有独立页面。</span></p>
+        <p><a href="/games/royalmade-megastar/"><span class="t-en">Royalmade: Megastar</span><span class="t-zh">顶流制造</span></a></p>
       </div>
     </header>
-    <section class="section" id="games" style="padding-top:20px">
+    <section class="section" id="mobile" style="padding-top:20px">
       <div class="wrap-wide">
-        <div class="filters" role="toolbar" aria-label="Filter games">
+        <div class="filters" role="toolbar" aria-label="Filter mobile games">
           <button class="filter is-active" type="button" data-filter="all" aria-pressed="true"><span class="t-en">All</span><span class="t-zh">全部</span> <span class="count" data-count="all"></span></button>
-          <button class="filter" type="button" data-filter="mobile" aria-pressed="false"><span class="t-en">Mobile</span><span class="t-zh">移动平台</span> <span class="count" data-count="mobile"></span></button>
-          <button class="filter" type="button" data-filter="pc" aria-pressed="false"><span class="t-en">PC &amp; Steam</span><span class="t-zh">PC 与 Steam</span> <span class="count" data-count="pc"></span></button>
           <button class="filter" type="button" data-filter="live" aria-pressed="false"><span class="t-en">Live Now</span><span class="t-zh">现已上线</span> <span class="count" data-count="live"></span></button>
           <button class="filter" type="button" data-filter="soon" aria-pressed="false"><span class="t-en">Coming Soon</span><span class="t-zh">即将推出</span> <span class="count" data-count="soon"></span></button>
         </div>
@@ -247,7 +246,7 @@ MISSING = """
         <p class="lede"><span class="t-en">The link may have changed. The catalog is still here.</span><span class="t-zh">链接可能已经变更。作品目录还在。</span></p>
         <div class="hero-actions">
           <a class="btn btn-brass" href="/"><span class="t-en">Back home</span><span class="t-zh">回到首页</span></a>
-          <a class="btn btn-ghost" href="/#games"><span class="t-en">Browse games</span><span class="t-zh">浏览作品</span></a>
+          <a class="btn btn-ghost" href="/#royalmade"><span class="t-en">Royalmade</span><span class="t-zh">顶流制造</span></a>
         </div>
       </div>
     </header>
@@ -287,14 +286,14 @@ def legal_body(h1: str, date: str, toc: str, article: str) -> str:
 def main() -> None:
     write(ROOT / "contact.html", page(
         "Contact — PRIME LEAGUE LLC",
-        "Contact PRIME LEAGUE LLC, an independent game studio in Arcadia, California.",
+        "Player support, press, and partnerships for PRIME LEAGUE LLC. Email info@primeleague.net.",
         "https://primeleague.net/contact",
         CONTACT,
         None,
     ))
     write(ROOT / "support" / "index.html", page(
         "Support — PRIME LEAGUE LLC",
-        "Support for PRIME LEAGUE LLC games. Email info@primeleague.net.",
+        "Player support, press, and global publishing partnerships. Email info@primeleague.net.",
         "https://primeleague.net/support/",
         SUPPORT,
         "support",
@@ -308,10 +307,10 @@ def main() -> None:
     ))
     write(ROOT / "games" / "index.html", page(
         "Games — PRIME LEAGUE LLC",
-        "Games by PRIME LEAGUE LLC for mobile and PC.",
+        "Original mobile games from PRIME LEAGUE LLC. Royalmade: Megastar is the flagship PC title.",
         "https://primeleague.net/games/",
         CATALOG,
-        "games",
+        "mobile",
     ))
     write(ROOT / "404.html", page(
         "Page not found — PRIME LEAGUE LLC",
@@ -335,7 +334,7 @@ def main() -> None:
             desc,
             f"https://primeleague.net/games/{game['slug']}/",
             body,
-            "games",
+            "royalmade" if game["slug"] == "royalmade-megastar" else "mobile",
             og_image="https://primeleague.net" + game["hero"],
         )
         html = html.replace("<body>", '<body data-page="game">', 1)

@@ -1,33 +1,33 @@
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 500 700;
   font-display: swap;
-  src: url("/fonts/fraunces-latin-ext.woff2") format("woff2");
+  src: url("/fonts/space-grotesk-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Space Grotesk";
   font-style: normal;
   font-weight: 500 700;
   font-display: swap;
-  src: url("/fonts/fraunces-latin.woff2") format("woff2");
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Outfit";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 300 600;
+  font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/outfit-latin-ext.woff2") format("woff2");
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Outfit";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 300 600;
+  font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/outfit-latin.woff2") format("woff2");
+  src: url("/fonts/inter-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -47,8 +47,9 @@
   --live-ink: #10261c;
   --header: 74px;
   --max: 1180px;
-  --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
-  --sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --display: "Space Grotesk", "Inter", "Avenir Next", "Segoe UI", sans-serif;
+  --sans: "Inter", "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --cjk: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
   color-scheme: dark;
 }
 
@@ -68,11 +69,16 @@ body {
     radial-gradient(700px 420px at 80% 110%, rgba(224, 178, 106, 0.07), transparent 50%);
   background-attachment: fixed;
 }
-html[lang="zh"] body {
-  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", var(--sans);
-  font-size: 16.5px;
-  line-height: 1.75;
+html[lang="zh"] body,
+html[lang="zh"] h1,
+html[lang="zh"] h2,
+html[lang="zh"] h3,
+html[lang="zh"] .display,
+html[lang="zh"] .brand-name,
+html[lang="zh"] .brand-llc {
+  font-family: var(--cjk);
 }
+html[lang="zh"] body { font-size: 16.5px; line-height: 1.75; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
 button, input { font: inherit; color: inherit; }
@@ -83,11 +89,11 @@ html[lang="en"] .t-zh { display: none; }
 html[lang="zh"] .t-en { display: none; }
 html[lang="zh"] h1,
 html[lang="zh"] h2,
+html[lang="zh"] h3,
 html[lang="zh"] .display {
-  font-family: "Songti SC", "Noto Serif CJK SC", "PMingLiU", var(--serif);
-  letter-spacing: 0;
-  font-weight: 600;
-  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.18;
 }
 
 .skip {
@@ -105,17 +111,16 @@ html[lang="zh"] .display {
 .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
 .wrap-wide { width: min(1240px, calc(100% - 40px)); margin-inline: auto; }
 
-h1, h2, .display {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
-  font-weight: 560;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
+h1, h2, h3, .display {
+  font-family: var(--display);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
   margin: 0;
 }
-h1 { font-size: clamp(46px, 6.4vw, 88px); }
-h2 { font-size: clamp(34px, 4vw, 56px); }
-h3 { margin: 0; font-size: 1.15rem; font-weight: 560; letter-spacing: -0.01em; }
+h1 { font-size: clamp(48px, 6.2vw, 84px); }
+h2 { font-size: clamp(32px, 3.6vw, 52px); }
+h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.03em; }
 
 .eyebrow {
   display: flex;
@@ -161,16 +166,16 @@ html[lang="zh"] .lede { line-height: 1.75; }
 }
 .brand img { width: 36px; height: 36px; display: block; }
 .brand-name {
-  font-family: "Outfit", sans-serif;
-  font-weight: 560;
-  letter-spacing: 0.16em;
+  font-family: var(--display);
+  font-weight: 650;
+  letter-spacing: 0.14em;
   font-size: 13px;
   line-height: 1;
 }
 .brand-llc {
   display: block;
   margin-top: 5px;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--display);
   font-size: 9px;
   letter-spacing: 0.28em;
   color: var(--brass);
@@ -218,14 +223,9 @@ html[lang="zh"] .lede { line-height: 1.75; }
   text-transform: uppercase;
 }
 
-.hero { padding: 28px 0 10px; }
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-  gap: 48px;
-  align-items: end;
-  min-height: calc(100dvh - var(--header) - 36px);
-}
+.hero { padding: 54px 0 28px; }
+.hero-copy { max-width: 920px; }
+.hero-grid { display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-meta {
   display: grid;
@@ -345,13 +345,12 @@ html[lang="zh"] .hero-meta dt { letter-spacing: 0.06em; text-transform: none; fo
 
 .catalog {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 22px 18px;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
 }
 .catalog-loading { grid-column: 1 / -1; color: var(--muted); }
 .game-card {
-  grid-column: span 4;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -360,27 +359,30 @@ html[lang="zh"] .hero-meta dt { letter-spacing: 0.06em; text-transform: none; fo
   border-radius: 18px;
   overflow: hidden;
 }
-.game-card.is-feature { grid-column: span 8; }
-.card-media { display: block; background: #120f0c; overflow: hidden; }
+.game-card.is-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+}
+.card-media { display: block; background: #120f0c; overflow: hidden; min-height: 0; }
 .card-media img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 8%;
   transform: scale(1.001);
   transition: transform 0.6s ease;
 }
-.game-card.is-feature .card-media img { aspect-ratio: 16 / 11; object-position: center 18%; }
-.game-card[data-orient="landscape"] .card-media,
-.game-card[data-orient="mixed"] .card-media { background: #100e0c; }
-.game-card[data-orient="landscape"] .card-media img,
-.game-card[data-orient="mixed"] .card-media img {
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  object-position: center center;
-  background: #100e0c;
+.game-card.is-feature .card-body { justify-content: center; }
+.game-card.is-feature .card-media img {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+  max-height: 520px;
+  object-position: center 18%;
 }
+.game-card[data-orient="landscape"] .card-media img { object-position: center center; }
 .game-card:hover .card-media img { transform: scale(1.045); }
 .card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; }
 .card-kicker, .platform, .idx { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -398,8 +400,9 @@ html[lang="zh"] .badge { letter-spacing: 0.04em; text-transform: none; }
   font-size: 11px;
 }
 .badge-live { background: var(--live); color: var(--live-ink); border-color: transparent; }
-.card-body h3 a { text-decoration: none; font-family: var(--serif); font-size: 1.55rem; font-weight: 560; letter-spacing: -0.03em; }
-html[lang="zh"] .card-body h3 a { font-family: "Songti SC", "Noto Serif CJK SC", serif; letter-spacing: 0; }
+.card-body h3 a { text-decoration: none; font-family: var(--display); font-size: 1.55rem; font-weight: 650; letter-spacing: -0.04em; }
+html[lang="zh"] .card-body h3 a { font-family: var(--cjk); letter-spacing: -0.02em; }
+.card-actions { margin-top: 8px; }
 .card-sub { margin: 0; color: var(--tide); font-size: 14px; }
 .card-tagline {
   margin: 0;
@@ -420,6 +423,106 @@ html[lang="zh"] .card-body h3 a { font-family: "Songti SC", "Noto Serif CJK SC",
   padding: 3px 8px;
 }
 .catalog-empty { color: var(--muted); }
+
+.royalmade { padding: 10px 0 20px; }
+.royalmade-stage {
+  position: relative;
+  min-height: min(78vh, 760px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 0;
+  background: #09080a;
+}
+.royalmade-wide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+.royalmade-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 7, 10, 0.94) 0%, rgba(8, 7, 10, 0.82) 34%, rgba(8, 7, 10, 0.42) 62%, rgba(8, 7, 10, 0.12) 100%),
+    linear-gradient(to top, rgba(8, 7, 10, 0.72), transparent 48%);
+}
+.royalmade-copy {
+  position: relative;
+  z-index: 1;
+  padding: 64px 0 48px;
+  max-width: 720px;
+}
+.royalmade-theme {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: clamp(18px, 2vw, 26px);
+  letter-spacing: -0.03em;
+  color: var(--brass);
+}
+html[lang="zh"] .royalmade-theme { font-family: var(--cjk); }
+.royalmade-copy h2 { max-width: 14ch; }
+.royalmade-board {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+.royalmade-capsule, .royalmade-cast { margin: 0; }
+.royalmade-capsule img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  min-height: 320px;
+}
+.royalmade-cast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+  padding: 18px 12px 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(420px 220px at 50% 0%, rgba(180, 120, 255, 0.22), transparent 70%),
+    #120e16;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.royalmade-cast img {
+  width: 100%;
+  height: 460px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.royalmade-points {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.royalmade-points li {
+  padding: 16px 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(23, 20, 16, 0.72);
+}
+.royalmade-points strong {
+  display: block;
+  font-family: var(--display);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+}
+html[lang="zh"] .royalmade-points strong { font-family: var(--cjk); }
+.royalmade-points p { margin: 0; color: var(--dim); font-size: 14.5px; }
 
 .studio-grid {
   display: grid;
@@ -457,14 +560,15 @@ html[lang="zh"] .fact-row span { letter-spacing: 0.04em; text-transform: none; }
 .mail {
   display: inline-block;
   margin-top: 14px;
-  font-family: var(--serif);
+  font-family: var(--display);
+  font-weight: 650;
   font-size: clamp(26px, 3vw, 40px);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   color: var(--ivory);
   text-decoration: none;
   border-bottom: 1px solid var(--brass);
 }
-html[lang="zh"] .mail { font-family: "Outfit", sans-serif; letter-spacing: 0; font-size: clamp(22px, 2.4vw, 32px); }
+html[lang="zh"] .mail { font-family: var(--cjk); letter-spacing: -0.02em; font-size: clamp(22px, 2.4vw, 32px); }
 
 .site-footer { border-top: 1px solid var(--line); padding: 48px 0 28px; margin-top: 20px; }
 .footer-grid {
@@ -473,15 +577,15 @@ html[lang="zh"] .mail { font-family: "Outfit", sans-serif; letter-spacing: 0; fo
   gap: 28px;
 }
 .site-footer h2 {
-  font-family: "Outfit", sans-serif;
+  font-family: var(--display);
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 650;
   margin-bottom: 12px;
 }
-html[lang="zh"] .site-footer h2 { font-family: inherit; letter-spacing: 0.08em; text-transform: none; font-size: 13px; }
+html[lang="zh"] .site-footer h2 { font-family: var(--cjk); letter-spacing: 0.08em; text-transform: none; font-size: 13px; font-weight: 700; }
 .site-footer a { display: block; text-decoration: none; color: var(--dim); margin: 6px 0; font-size: 15px; }
 .site-footer a:hover { color: var(--ivory); }
 .footer-brand p { color: var(--muted); max-width: 28rem; }
@@ -562,13 +666,14 @@ html[lang="zh"] .site-footer h2 { font-family: inherit; letter-spacing: 0.08em; 
 .detail-body { margin-top: 42px; max-width: 74ch; }
 .synopsis h3 {
   margin: 1.4rem 0 0.4rem;
+  font-family: var(--display);
   font-size: 0.95rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--brass);
-  font-weight: 560;
+  font-weight: 650;
 }
-html[lang="zh"] .synopsis h3 { letter-spacing: 0.04em; text-transform: none; font-size: 1.05rem; }
+html[lang="zh"] .synopsis h3 { font-family: var(--cjk); letter-spacing: 0.04em; text-transform: none; font-size: 1.05rem; }
 .synopsis p { color: var(--dim); }
 .synopsis ul { padding-left: 1.1rem; color: var(--dim); }
 .synopsis li { margin: 0.3rem 0; }
@@ -630,14 +735,13 @@ html[lang="zh"] .synopsis h3 { letter-spacing: 0.04em; text-transform: none; fon
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 
 @media (max-width: 980px) {
-  .hero-grid, .section-head, .studio-grid, .detail, .legal-layout, .footer-grid { grid-template-columns: 1fr; }
-  .game-card, .game-card.is-feature { grid-column: span 6; }
-  .game-card.is-feature .card-media img { aspect-ratio: 4 / 5; }
+  .section-head, .studio-grid, .detail, .legal-layout, .footer-grid, .royalmade-board, .game-card.is-feature { grid-template-columns: 1fr; }
+  .game-card.is-feature .card-media img { min-height: 240px; aspect-ratio: 16 / 10; }
   .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 14px; }
-  .hero-grid { min-height: 0; }
-  .hero-frame { order: -1; }
-  .hero-art { height: min(52vh, 480px); }
   .visit { flex-direction: column; align-items: flex-start; }
+  .royalmade-cast { min-height: 0; }
+  .royalmade-cast img { height: 320px; }
+  .royalmade-points { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .wrap, .wrap-wide, .header-inner { width: min(100% - 28px, var(--max)); }
@@ -660,11 +764,9 @@ html[lang="zh"] .synopsis h3 { letter-spacing: 0.04em; text-transform: none; fon
   .site-nav.is-open { display: flex; }
   .site-nav > a { padding: 10px 6px; }
   .lang-switch { margin: 8px 0 0; padding: 10px 6px 4px; border-left: 0; border-top: 1px solid var(--line); }
-  .hero-art { height: min(46vh, 420px); }
   .hero-meta { grid-template-columns: 1fr; }
-  .hero-caption { grid-template-columns: auto 1fr; }
-  .hero-caption .btn { grid-column: 1 / -1; }
-  .game-card, .game-card.is-feature { grid-column: span 12; }
+  .catalog { grid-template-columns: 1fr; }
+  .royalmade-stage { min-height: 78vh; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .shot img { height: 280px; }
   h1 { font-size: clamp(40px, 12vw, 64px); }

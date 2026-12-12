@@ -172,18 +172,28 @@
     }).join("") + "</ul>";
   }
 
+  function isMobileGame(game) {
+    return game.slug !== "royalmade-megastar" && game.category !== "pc";
+  }
+
   function card(game, index) {
     var filters = filtersOf(game).join(" ");
     var feature = game.slug === "moonlamp-atelier" ? " is-feature" : "";
     var num = String(index + 1).padStart(2, "0");
     var href = safeUrl(game.pagePath);
+    var play = "";
+    game.stores.forEach(function (store) {
+      if (game.slug === "moonlamp-atelier" && store.id === "google_play" && store.state === "live" && safeUrl(store.url)) {
+        play = '<div class="card-actions"><a class="btn btn-brass btn-small" data-moonlamp-play href="' + esc(safeUrl(store.url)) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a></div>';
+      }
+    });
     return '<article class="game-card' + feature + '" data-filters="' + esc(filters) + '" data-slug="' + esc(game.slug) + '" data-orient="' + esc(game.orientation) + '" id="' + esc(game.slug) + '">' +
       '<a class="card-media" href="' + esc(href) + '"><img src="' + esc(safeUrl(game.hero)) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '"></a>' +
       '<div class="card-body"><div class="card-kicker"><span class="idx">' + num + "</span>" + badge(game) + '<span class="platform">' + platformLabel(game) + "</span></div>" +
       '<h3><a href="' + esc(href) + '"><span class="t-en">' + esc(game.title.en) + '</span><span class="t-zh">' + esc(game.title.zh) + "</span></a></h3>" +
       '<p class="card-sub"><span class="t-en">' + esc(game.title.zh) + '</span><span class="t-zh">' + esc(game.title.en) + "</span></p>" +
       '<p class="card-tagline"><span class="t-en">' + esc(game.tagline.en) + '</span><span class="t-zh">' + esc(game.tagline.zh) + "</span></p>" +
-      tags(game) + "</div></article>";
+      tags(game) + play + "</div></article>";
   }
 
   function syncSpotlight(games) {
@@ -216,7 +226,8 @@
       var filters = (cardEl.getAttribute("data-filters") || "").split(/\s+/);
       var ok = name === "all" || filters.indexOf(name) !== -1;
       cardEl.hidden = !ok;
-      cardEl.classList.toggle("is-feature", name === "all" && cardEl.getAttribute("data-slug") === "moonlamp-atelier");
+      var feature = cardEl.getAttribute("data-slug") === "moonlamp-atelier" && ok && (name === "all" || name === "live");
+      cardEl.classList.toggle("is-feature", feature);
       if (ok) shown += 1;
     });
     var empty = $("#catalog-empty");
@@ -226,11 +237,17 @@
   function renderCatalog(games) {
     var host = $("#catalog");
     if (!host) return;
-    host.innerHTML = games.map(card).join("");
+    var mobile = games.filter(isMobileGame).sort(function (a, b) {
+      if (a.slug === "moonlamp-atelier") return -1;
+      if (b.slug === "moonlamp-atelier") return 1;
+      return a.order - b.order;
+    });
+    host.innerHTML = mobile.map(card).join("");
     syncSpotlight(games);
-    var counts = { all: games.length, mobile: 0, pc: 0, live: 0, soon: 0 };
-    games.forEach(function (game) {
-      filtersOf(game).forEach(function (key) { counts[key] += 1; });
+    var counts = { all: mobile.length, live: 0, soon: 0 };
+    mobile.forEach(function (game) {
+      if (game.status === "live") counts.live += 1;
+      else counts.soon += 1;
     });
     $all("[data-count]").forEach(function (node) {
       node.textContent = counts[node.getAttribute("data-count")] || 0;
@@ -323,15 +340,22 @@
     }
     document.body._plGame = game;
     document.title = game.title[lang()] + " — PRIME LEAGUE LLC";
+    var backHref = game.slug === "royalmade-megastar" ? "/#royalmade" : "/#mobile";
+    var backEn = game.slug === "royalmade-megastar" ? "Royalmade" : "Mobile games";
+    var backZh = game.slug === "royalmade-megastar" ? "顶流制造" : "移动游戏";
+    var theme = game.slug === "royalmade-megastar"
+      ? '<p class="royalmade-theme"><span class="t-en">Build the Next Internet Megastar</span><span class="t-zh">打造网络明星</span></p>'
+      : "";
     var privacy = safeUrl(game.privacyPath) || "/privacy";
     var series = safeUrl(game.seriesPath);
     var shots = game.screenshots.map(function (shot, index) {
       return '<button type="button" class="shot" data-index="' + index + '"><img src="' + esc(safeUrl(shot.src)) + '" width="' + Number(shot.width) + '" height="' + Number(shot.height) + '" alt="' + esc(shot.alt.en) + '" data-alt-en="' + esc(shot.alt.en) + '" data-alt-zh="' + esc(shot.alt.zh) + '"></button>';
     }).join("");
     root.innerHTML =
-      '<p class="back"><a href="/#games"><span class="t-en">All games</span><span class="t-zh">全部作品</span></a></p>' +
+      '<p class="back"><a href="' + backHref + '"><span class="t-en">' + backEn + '</span><span class="t-zh">' + backZh + '</span></a></p>' +
       '<div class="detail ' + esc(game.orientation) + '"><div class="detail-copy">' +
       '<img class="detail-icon" src="' + esc(safeUrl(game.icon)) + '" width="72" height="72" alt="">' +
+      theme +
       '<p class="eyebrow">' + badge(game) + " " + platformLabel(game) + "</p>" +
       "<h1><span class=\"t-en\">" + esc(game.fullTitle.en) + "</span><span class=\"t-zh\">" + esc(game.fullTitle.zh) + "</span></h1>" +
       '<p class="alt-name"><span class="t-en">' + esc(game.fullTitle.zh) + '</span><span class="t-zh">' + esc(game.fullTitle.en) + "</span></p>" +
