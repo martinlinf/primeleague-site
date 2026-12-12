@@ -382,14 +382,311 @@
     }
   }
 
+  function prefersReduced() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function initHeaderScroll() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 12); }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function initReveals() {
+    var nodes = $all("[data-reveal]");
+    if (!nodes.length) return;
+    if (prefersReduced() || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (node) { node.classList.add("is-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    nodes.forEach(function (node, index) {
+      node.style.transitionDelay = (index * 70) + "ms";
+      io.observe(node);
+    });
+  }
+
+  function initAmbient() {
+    var canvas = document.getElementById("ambient");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.id = "ambient";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.prepend(canvas);
+    }
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var pointer = { x: 0.5, y: 0.4 };
+    var dots = [];
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function seed() {
+      dots = [];
+      var count = 70;
+      for (var i = 0; i < count; i++) {
+        dots.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.6 + Math.random() * 1.6,
+          v: 0.00008 + Math.random() * 0.00025,
+          a: 0.15 + Math.random() * 0.35
+        });
+      }
+    }
+    function frame() {
+      var w = window.innerWidth;
+      var h = window.innerHeight;
+      var depth = Math.min(1, window.scrollY / Math.max(1, document.body.scrollHeight - h));
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "rgba(244,239,230," + (0.035 + depth * 0.02) + ")";
+      ctx.lineWidth = 1;
+      var gap = 88;
+      var ox = (pointer.x - 0.5) * 18;
+      var oy = (pointer.y - 0.5) * 12;
+      for (var x = -gap; x < w + gap; x += gap) {
+        ctx.beginPath();
+        ctx.moveTo(x + ox, 0);
+        ctx.lineTo(x + ox, h);
+        ctx.stroke();
+      }
+      for (var y = -gap; y < h + gap; y += gap) {
+        ctx.beginPath();
+        ctx.moveTo(0, y + oy);
+        ctx.lineTo(w, y + oy);
+        ctx.stroke();
+      }
+      dots.forEach(function (dot) {
+        if (!prefersReduced()) dot.y -= dot.v;
+        if (dot.y < 0) dot.y += 1;
+        var px = dot.x * w + (pointer.x - 0.5) * 24;
+        var py = dot.y * h + (pointer.y - 0.5) * 16;
+        ctx.beginPath();
+        ctx.fillStyle = "rgba(224,178,106," + dot.a + ")";
+        ctx.arc(px, py, dot.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+    resize();
+    seed();
+    frame();
+    window.addEventListener("resize", function () { resize(); frame(); });
+    window.addEventListener("pointermove", function (event) {
+      pointer.x = event.clientX / window.innerWidth;
+      pointer.y = event.clientY / window.innerHeight;
+    }, { passive: true });
+    if (!prefersReduced()) {
+      (function loop() {
+        frame();
+        window.requestAnimationFrame(loop);
+      })();
+    }
+  }
+
+  function initHeroSpot() {
+    var hero = document.querySelector(".scene-hero");
+    if (!hero) return;
+    function setSpot(name) {
+      hero.setAttribute("data-spot", name);
+      $all("[data-spot-panel]", hero).forEach(function (panel) {
+        panel.classList.toggle("is-on", panel.getAttribute("data-spot-panel") === name);
+      });
+      $all("[data-set-spot]", hero).forEach(function (btn) {
+        var on = btn.getAttribute("data-set-spot") === name;
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+      });
+    }
+    hero.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-set-spot]");
+      if (!btn) return;
+      setSpot(btn.getAttribute("data-set-spot"));
+    });
+    hero.addEventListener("pointermove", function (event) {
+      if (prefersReduced()) return;
+      var rect = hero.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width - 0.5;
+      var y = (event.clientY - rect.top) / rect.height - 0.5;
+      var art = hero.querySelector(".spot-art[data-spot-art='" + hero.getAttribute("data-spot") + "']");
+      if (art) art.style.transform = "scale(1.04) translate(" + (x * -16) + "px," + (y * -10) + "px)";
+    });
+  }
+
+  var PILLARS = {
+    scout: {
+      en: "Find the next voice before the timeline does. Royalmade is a talent agency where scouting is the opening move.",
+      zh: "在热搜之前找到下一个名字。《顶流制造》里，发掘创作者是开局的第一步。"
+    },
+    hype: {
+      en: "Headlines, viral moments, and the story the internet repeats. Steer the hype instead of chasing it.",
+      zh: "热搜、风潮，以及全网反复转发的那条故事。操盘热度，而不是追着热度跑。"
+    },
+    crown: {
+      en: "Take rising talent and put them at the center of the culture. That is how a creator becomes a megastar.",
+      zh: "把正在上升的人才推到文化舞台正中。创作者就是这样成为网络顶流的。"
+    }
+  };
+
+  function initRoyalmadeLab() {
+    var lab = document.querySelector(".rm-lab");
+    if (!lab) return;
+    var stage = lab.querySelector(".rm-stage");
+    function setFig(name) {
+      stage.setAttribute("data-fig", name);
+      $all(".rm-figure", lab).forEach(function (img) {
+        img.classList.toggle("is-on", img.getAttribute("data-fig") === name);
+      });
+      $all("[data-set-fig]", lab).forEach(function (btn) {
+        btn.classList.toggle("is-on", btn.getAttribute("data-set-fig") === name);
+      });
+    }
+    function setPillar(name) {
+      var copy = PILLARS[name] || PILLARS.scout;
+      var blurb = document.getElementById("rm-blurb");
+      if (blurb) {
+        blurb.innerHTML = '<span class="t-en">' + esc(copy.en) + '</span><span class="t-zh">' + esc(copy.zh) + "</span>";
+      }
+      $all("[data-pillar]", lab).forEach(function (btn) {
+        btn.classList.toggle("is-on", btn.getAttribute("data-pillar") === name);
+      });
+    }
+    lab.addEventListener("click", function (event) {
+      var fig = event.target.closest("[data-set-fig]");
+      if (fig) setFig(fig.getAttribute("data-set-fig"));
+      var pillar = event.target.closest("[data-pillar]");
+      if (pillar) setPillar(pillar.getAttribute("data-pillar"));
+    });
+    stage.addEventListener("pointermove", function (event) {
+      if (prefersReduced()) return;
+      var rect = stage.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width - 0.5;
+      var y = (event.clientY - rect.top) / rect.height - 0.5;
+      var on = stage.querySelector(".rm-figure.is-on");
+      if (on) on.style.transform = "translate3d(" + (x * 16) + "px," + (y * 10) + "px,0)";
+    });
+    stage.addEventListener("pointerleave", function () {
+      var on = stage.querySelector(".rm-figure.is-on");
+      if (on) on.style.transform = "";
+    });
+    setFig("hawol");
+    setPillar("scout");
+  }
+
+  var RAIL_GLOW = {
+    "moonlamp-atelier": "rgba(224, 160, 70, 0.45)",
+    "tide-pawn": "rgba(80, 140, 160, 0.4)",
+    "funny-farm-heist": "rgba(90, 180, 90, 0.35)",
+    "squad-z": "rgba(80, 200, 140, 0.35)",
+    "calendula-sweets": "rgba(220, 140, 160, 0.4)"
+  };
+
+  function initMobileRail(games) {
+    var viewport = document.getElementById("mobile-rail");
+    var dock = document.getElementById("mobile-dock");
+    if (!viewport || !dock) return;
+    var mobile = games.filter(isMobileGame);
+    var index = 0;
+    function playLink(game) {
+      var href = "";
+      game.stores.forEach(function (store) {
+        if (store.id === "google_play" && store.state === "live" && safeUrl(store.url)) href = store.url;
+      });
+      if (!href) return "";
+      return '<a class="btn btn-brass btn-small" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Google Play</span><span class="t-zh">Google Play</span></a>';
+    }
+    function render() {
+      var game = mobile[index];
+      viewport.innerHTML = '<article class="rail-card" style="--glow:' + (RAIL_GLOW[game.slug] || "rgba(224,178,106,0.2)") + '">' +
+        '<img class="rail-art" src="' + esc(safeUrl(game.hero)) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '">' +
+        '<div class="rail-copy"><div class="card-kicker">' + badge(game) + '<span class="platform">' + platformLabel(game) + '</span></div>' +
+        '<h3><span class="t-en">' + esc(game.title.en) + '</span><span class="t-zh">' + esc(game.title.zh) + '</span></h3>' +
+        '<p class="card-sub"><span class="t-en">' + esc(game.title.zh) + '</span><span class="t-zh">' + esc(game.title.en) + '</span></p>' +
+        '<p class="card-tagline"><span class="t-en">' + esc(game.tagline.en) + '</span><span class="t-zh">' + esc(game.tagline.zh) + '</span></p>' +
+        '<div class="hero-actions">' + playLink(game) +
+        '<a class="btn btn-ghost btn-small" href="' + esc(safeUrl(game.pagePath)) + '"><span class="t-en">Details</span><span class="t-zh">详情</span></a></div></div></article>';
+      dock.innerHTML = mobile.map(function (item, i) {
+        return '<button type="button" class="dock-pill' + (i === index ? " is-on" : "") + '" data-dock="' + i + '"><img src="' + esc(safeUrl(item.icon)) + '" alt=""><span class="t-en">' + esc(item.title.en) + '</span><span class="t-zh">' + esc(item.title.zh) + "</span></button>";
+      }).join("");
+      syncChrome();
+      var card = viewport.querySelector(".rail-card");
+      if (!card || prefersReduced()) return;
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width;
+        var y = (event.clientY - rect.top) / rect.height;
+        card.style.setProperty("--mx", (x * 100) + "%");
+        card.style.setProperty("--my", (y * 100) + "%");
+        card.style.transform = "perspective(1000px) rotateY(" + ((x - 0.5) * 8) + "deg) rotateX(" + ((0.5 - y) * 6) + "deg)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    }
+    function step(delta) {
+      index = (index + delta + mobile.length) % mobile.length;
+      render();
+    }
+    document.querySelectorAll("[data-rail]").forEach(function (btn) {
+      btn.addEventListener("click", function () { step(btn.getAttribute("data-rail") === "next" ? 1 : -1); });
+    });
+    dock.addEventListener("click", function (event) {
+      var pill = event.target.closest("[data-dock]");
+      if (!pill) return;
+      index = Number(pill.getAttribute("data-dock"));
+      render();
+    });
+    var drag = null;
+    viewport.addEventListener("pointerdown", function (event) { drag = event.clientX; });
+    viewport.addEventListener("pointerup", function (event) {
+      if (drag == null) return;
+      var dx = event.clientX - drag;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      drag = null;
+    });
+    render();
+  }
+
+  function initTiltCards(root) {
+    if (prefersReduced()) return;
+    (root || document).querySelectorAll(".game-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        var x = (event.clientX - rect.left) / rect.width - 0.5;
+        var y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 6) + "deg)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  initAmbient();
+  initHeaderScroll();
+  initReveals();
+  initHeroSpot();
+  initRoyalmadeLab();
+
   initNav();
   initLang();
   initYear();
 
-  if ($("#catalog") || document.body.getAttribute("data-page") === "game") {
+  if ($("#catalog") || $("#mobile-rail") || document.body.getAttribute("data-page") === "game") {
     loadGames().then(function (games) {
       renderCatalog(games);
+      if ($("#mobile-rail")) initMobileRail(games);
       if (document.body.getAttribute("data-page") === "game") renderGame(games);
+      initTiltCards(document);
     }).catch(function () {
       showCatalogError();
     });

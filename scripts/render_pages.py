@@ -219,13 +219,20 @@ TERMS = """
 CATALOG = """
     <header class="page-hero">
       <div class="wrap-wide">
-        <p class="eyebrow"><span class="t-en">Mobile games</span><span class="t-zh">移动游戏</span></p>
-        <h1><span class="t-en">Mobile releases.</span><span class="t-zh">移动游戏。</span></h1>
-        <p class="lede"><span class="t-en">Five original mobile games. The flagship PC title, Royalmade: Megastar, has its own page.</span><span class="t-zh">五款原创移动游戏。PC 旗舰大作《顶流制造》另有独立页面。</span></p>
-        <p><a href="/games/royalmade-megastar/"><span class="t-en">Royalmade: Megastar</span><span class="t-zh">顶流制造</span></a></p>
+        <p class="eyebrow"><span class="t-en">Games</span><span class="t-zh">游戏库</span></p>
+        <h1><span class="t-en">Two lines. One catalog.</span><span class="t-zh">两条产品线，同一游戏库。</span></h1>
+        <p class="lede"><span class="t-en">The PC flagship stands apart from the mobile portfolio.</span><span class="t-zh">PC 旗舰与移动作品分开展示。</span></p>
       </div>
     </header>
-    <section class="section" id="mobile" style="padding-top:20px">
+    <section class="section" style="padding-top:12px">
+      <div class="wrap flagship-banner">
+        <p class="eyebrow"><span class="t-en">PC / Steam flagship</span><span class="t-zh">PC / Steam 旗舰</span></p>
+        <h2><span class="t-en">Royalmade: Megastar</span><span class="t-zh">顶流制造</span></h2>
+        <p class="lede"><span class="t-en">Build the Next Internet Megastar. Coming to Steam.</span><span class="t-zh">打造网络明星。即将登陆 Steam。</span></p>
+        <a class="btn btn-brass" href="/games/royalmade-megastar/"><span class="t-en">Open the flagship</span><span class="t-zh">打开旗舰页</span></a>
+      </div>
+    </section>
+    <section class="section" id="mobile" style="padding-top:10px">
       <div class="wrap-wide">
         <div class="filters" role="toolbar" aria-label="Filter mobile games">
           <button class="filter is-active" type="button" data-filter="all" aria-pressed="true"><span class="t-en">All</span><span class="t-zh">全部</span> <span class="count" data-count="all"></span></button>
@@ -283,6 +290,48 @@ def legal_body(h1: str, date: str, toc: str, article: str) -> str:
 """
 
 
+STUDIO = """
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Studio &amp; technology</span><span class="t-zh">工作室与技术</span></p>
+        <h1><span class="t-en">Multi-platform engineering for a global audience.</span><span class="t-zh">面向全球的多平台研发。</span></h1>
+        <p class="lede"><span class="t-en">PRIME LEAGUE LLC develops and publishes original 2D and 3D games for PC, Steam, iOS, and Android from Arcadia, California.</span><span class="t-zh">PRIME LEAGUE LLC 在加利福尼亚州阿卡迪亚研发并发行原创 2D 与 3D 游戏，覆盖 PC、Steam、iOS 与 Android。</span></p>
+      </div>
+    </header>
+    <section class="section" style="padding-top:10px">
+      <div class="wrap cap-grid">
+        <article>
+          <span>01</span>
+          <h3><span class="t-en">Multi-platform pipeline</span><span class="t-zh">多平台管线</span></h3>
+          <p><span class="t-en">One studio pipeline feeds PC, iOS, and Android builds, then ships through Steam, Google Play, and the App Store.</span><span class="t-zh">同一条研发管线产出 PC、iOS 与 Android 版本，再经 Steam、Google Play 与 App Store 发行。</span></p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3><span class="t-en">Original 2D and 3D</span><span class="t-zh">原创 2D 与 3D</span></h3>
+          <p><span class="t-en">From lantern physics to talent-agency simulation, the worlds, systems, and presentation are built in-house.</span><span class="t-zh">从灯笼物理到艺人经纪模拟，世界观、系统与表现都由团队自主完成。</span></p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3><span class="t-en">Global localization</span><span class="t-zh">全球本地化</span></h3>
+          <p><span class="t-en">Releases are prepared for players in multiple languages, including English and Simplified Chinese.</span><span class="t-zh">作品面向多语言玩家准备发行，包括英文与简体中文。</span></p>
+        </article>
+        <article>
+          <span>04</span>
+          <h3><span class="t-en">Live operations</span><span class="t-zh">上线与支持</span></h3>
+          <p><span class="t-en">Store launches, player support, and press all route through info@primeleague.net.</span><span class="t-zh">商店上线、玩家支持与媒体合作，统一通过 info@primeleague.net。</span></p>
+        </article>
+      </div>
+      <div class="wrap" style="margin-top:36px">
+        <ul class="fact-row">
+          <li><span><span class="t-en">Company</span><span class="t-zh">公司</span></span>PRIME LEAGUE LLC</li>
+          <li><span><span class="t-en">Headquarters</span><span class="t-zh">所在地</span></span><span class="t-en">Arcadia, California</span><span class="t-zh">加利福尼亚州阿卡迪亚</span></li>
+          <li><span><span class="t-en">Platforms</span><span class="t-zh">平台</span></span>PC / Steam · iOS · Android</li>
+          <li><span><span class="t-en">Email</span><span class="t-zh">邮箱</span></span><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a></li>
+        </ul>
+      </div>
+    </section>
+"""
+
 def main() -> None:
     write(ROOT / "contact.html", page(
         "Contact — PRIME LEAGUE LLC",
@@ -304,6 +353,13 @@ def main() -> None:
         "https://primeleague.net/terms/",
         TERMS,
         None,
+    ))
+    write(ROOT / "studio" / "index.html", page(
+        "Studio — PRIME LEAGUE LLC",
+        "PRIME LEAGUE LLC develops and publishes original games for PC, iOS, and Android from Arcadia, California.",
+        "https://primeleague.net/studio/",
+        STUDIO,
+        "studio",
     ))
     write(ROOT / "games" / "index.html", page(
         "Games — PRIME LEAGUE LLC",
