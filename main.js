@@ -142,8 +142,30 @@
     }).join("");
   }
 
+  function livePlayUrl(game) {
+    var href = "";
+    (game.stores || []).forEach(function (store) {
+      if (store.id === "google_play" && store.state === "live" && safeUrl(store.url)) href = store.url;
+    });
+    return href;
+  }
+
+  function playOnlyLive(game) {
+    var play = false;
+    var otherLive = false;
+    (game.stores || []).forEach(function (store) {
+      if (store.state !== "live") return;
+      if (store.id === "google_play") play = true;
+      else otherLive = true;
+    });
+    return play && !otherLive;
+  }
+
   function badge(game) {
     if (game.status === "live") {
+      if (playOnlyLive(game)) {
+        return '<span class="badge badge-live"><span class="t-en">Live on Google Play</span><span class="t-zh">已在 Google Play 上线</span></span>';
+      }
       return '<span class="badge badge-live"><span class="t-en">Live</span><span class="t-zh">已上线</span></span>';
     }
     return '<span class="badge"><span class="t-en">Coming Soon</span><span class="t-zh">即将推出</span></span>';
@@ -181,12 +203,12 @@
     var feature = game.slug === "moonlamp-atelier" ? " is-feature" : "";
     var num = String(index + 1).padStart(2, "0");
     var href = safeUrl(game.pagePath);
+    var playHref = livePlayUrl(game);
     var play = "";
-    game.stores.forEach(function (store) {
-      if (game.slug === "moonlamp-atelier" && store.id === "google_play" && store.state === "live" && safeUrl(store.url)) {
-        play = '<div class="card-actions"><a class="btn btn-brass btn-small" data-moonlamp-play href="' + esc(safeUrl(store.url)) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a></div>';
-      }
-    });
+    if (playHref) {
+      var moon = game.slug === "moonlamp-atelier" ? " data-moonlamp-play" : "";
+      play = '<div class="card-actions"><a class="btn btn-brass btn-small"' + moon + ' href="' + esc(playHref) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a></div>';
+    }
     return '<article class="game-card' + feature + '" data-filters="' + esc(filters) + '" data-slug="' + esc(game.slug) + '" data-orient="' + esc(game.orientation) + '" id="' + esc(game.slug) + '">' +
       '<a class="card-media" href="' + esc(href) + '"><img src="' + esc(safeUrl(game.hero)) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '"></a>' +
       '<div class="card-body"><div class="card-kicker"><span class="idx">' + num + "</span>" + badge(game) + '<span class="platform">' + platformLabel(game) + "</span></div>" +
@@ -368,7 +390,50 @@
       '<div class="detail-body"><div class="t-en synopsis">' + renderCopy(game.description.en) + '</div><div class="t-zh synopsis">' + renderCopy(game.description.zh) + "</div></div>" +
       '<h2 class="gallery-title"><span class="t-en">Screenshots</span><span class="t-zh">画面</span></h2><div class="gallery">' + shots + "</div>";
     bindGallery(root, game.screenshots);
+    syncGameJsonLd(game);
     syncChrome();
+  }
+
+  function syncGameJsonLd(game) {
+    var play = livePlayUrl(game);
+    var node = document.getElementById("game-jsonld");
+    if (!play && !node) return;
+    var desc = String((game.tagline && game.tagline.en) || "").trim();
+    if (play && desc.indexOf("Google Play") === -1) desc += " Available now on Google Play.";
+    var data = {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      "name": game.title.en,
+      "alternateName": game.title.zh,
+      "description": desc,
+      "url": "https://primeleague.net" + game.pagePath,
+      "image": "https://primeleague.net" + game.hero,
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android",
+      "author": {
+        "@type": "Organization",
+        "name": "PRIME LEAGUE LLC",
+        "email": "info@primeleague.net",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Arcadia",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        }
+      }
+    };
+    if (play) {
+      data.installUrl = play;
+      data.downloadUrl = play;
+      data.sameAs = play;
+    }
+    if (!node) {
+      node = document.createElement("script");
+      node.id = "game-jsonld";
+      node.type = "application/ld+json";
+      document.head.appendChild(node);
+    }
+    node.textContent = JSON.stringify(data, null, 2);
   }
 
   function showCatalogError() {
@@ -622,7 +687,7 @@
         if (store.id === "google_play" && store.state === "live" && safeUrl(store.url)) href = store.url;
       });
       if (!href) return "";
-      return '<a class="btn btn-brass btn-small" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Google Play</span><span class="t-zh">Google Play</span></a>';
+      return '<a class="btn btn-brass btn-small" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a>';
     }
     function render() {
       var game = mobile[index];
