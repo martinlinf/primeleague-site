@@ -620,11 +620,12 @@ html[lang="zh"] .site-footer h2 { font-family: var(--cjk); letter-spacing: 0.08e
   gap: 36px;
   padding-bottom: 72px;
 }
+.legal-layout > * { min-width: 0; }
 .toc { position: sticky; top: calc(var(--header) + 18px); align-self: start; display: flex; flex-direction: column; gap: 6px; }
 .toc .mono, .toc > span { color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
 .toc a { color: var(--dim); text-decoration: none; font-size: 14px; line-height: 1.35; }
 .toc a:hover { color: var(--brass); }
-.prose { max-width: 68ch; }
+.prose { max-width: 68ch; overflow-wrap: break-word; }
 .prose h2 {
   font-size: clamp(24px, 2vw, 30px);
   margin: 2rem 0 0.6rem;
@@ -644,6 +645,8 @@ html[lang="zh"] .site-footer h2 { font-family: var(--cjk); letter-spacing: 0.08e
   border-radius: 14px;
   padding: 14px 16px;
 }
+.zh-copy { font-family: var(--cjk); line-height: 1.75; }
+.zh-copy h2 { font-family: var(--cjk); }
 
 .stack { display: grid; gap: 14px; }
 .faq details { border-top: 1px solid var(--line); padding: 14px 0; }
