@@ -274,15 +274,15 @@
       },
       "orientation": "portrait",
       "category": "mobile",
-      "status": "coming_soon",
+      "status": "live",
       "stores": [
         {
           "id": "google_play",
-          "state": "coming_soon",
-          "url": null,
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.chickheist",
           "label": {
-            "en": "Google Play — Coming Soon",
-            "zh": "Google Play 即将上线"
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
           }
         },
         {

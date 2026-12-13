@@ -155,8 +155,8 @@ SUPPORT = """
         </details>
         <details>
           <summary><span class="t-en">When do Coming Soon games launch?</span><span class="t-zh">“即将推出”的游戏什么时候上线？</span></summary>
-          <p class="t-en">This site updates when a store page goes live. Royalmade: Megastar is the flagship PC title, coming to Steam. Moonlamp Atelier is live on Google Play. The other mobile games are coming to Google Play and the App Store.</p>
-          <p class="t-zh">商店页面上线时，本站会同步更新。《顶流制造》是面向 Steam 的 PC 旗舰大作。《月灯工坊》已在 Google Play 上线。其余移动游戏即将登陆 Google Play 与 App Store。</p>
+          <p class="t-en">This site updates when a store page goes live. Royalmade: Megastar is the flagship PC title, coming to Steam. Moonlamp Atelier and Funny Farm Heist are live on Google Play. Their App Store listings, and the other mobile games, are still coming soon.</p>
+          <p class="t-zh">商店页面上线时，本站会同步更新。《顶流制造》是面向 Steam 的 PC 旗舰大作。《月灯工坊》与《趣味农场大劫案》已在 Google Play 上线。这两款的 App Store 页面，以及其余移动游戏，仍即将推出。</p>
         </details>
         <details>
           <summary><span class="t-en">Can I read the site in Chinese?</span><span class="t-zh">网站可以切换成中文吗？</span></summary>
@@ -338,6 +338,44 @@ STUDIO = """
     </section>
 """
 
+def google_play_url(game: dict) -> str | None:
+    for store in game.get("stores") or []:
+        if store.get("id") == "google_play" and store.get("state") == "live" and store.get("url"):
+            return store["url"]
+    return None
+
+
+def game_json_ld(game: dict, description: str, play: str) -> str:
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": game["title"]["en"],
+        "alternateName": game["title"]["zh"],
+        "description": description,
+        "url": f"https://primeleague.net/games/{game['slug']}/",
+        "image": "https://primeleague.net" + game["hero"],
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Android",
+        "installUrl": play,
+        "downloadUrl": play,
+        "sameAs": play,
+        "author": {
+            "@type": "Organization",
+            "name": "PRIME LEAGUE LLC",
+            "email": "info@primeleague.net",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Arcadia",
+                "addressRegion": "CA",
+                "addressCountry": "US",
+            },
+        },
+    }
+    blob = json.dumps(payload, ensure_ascii=False, indent=2)
+    indented = "\n".join("  " + line for line in blob.splitlines())
+    return f'  <script type="application/ld+json" id="game-jsonld">\n{indented}\n  </script>\n'
+
+
 def main() -> None:
     write(ROOT / "contact.html", page(
         "Contact — PRIME LEAGUE LLC",
@@ -384,11 +422,23 @@ def main() -> None:
 
     for game in GAMES:
         desc = re.sub(r"\s+", " ", game["tagline"]["en"]).strip()
-        body = """
+        play = google_play_url(game)
+        if play and "Google Play" not in desc:
+            desc = desc.rstrip() + " Available now on Google Play."
+        noscript = ""
+        if play:
+            noscript = (
+                "\n      <noscript>\n"
+                '        <p class="store-row"><a class="btn btn-brass" href="'
+                + play
+                + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a></p>\n'
+                "      </noscript>"
+            )
+        body = f"""
     <div class="wrap" style="padding:28px 0 72px">
       <article id="game-root">
         <p class="catalog-loading"><span class="t-en">Loading…</span><span class="t-zh">载入中…</span></p>
-      </article>
+      </article>{noscript}
     </div>
 """
         html = page(
@@ -400,6 +450,8 @@ def main() -> None:
             og_image="https://primeleague.net" + game["hero"],
         )
         html = html.replace("<body>", '<body data-page="game">', 1)
+        if play:
+            html = html.replace("</head>", game_json_ld(game, desc, play) + "</head>", 1)
         write(ROOT / "games" / game["slug"] / "index.html", html)
 
     general_title, general_desc, h1, date, toc, article = legal_bits(SNAPSHOT / "privacy.html")
