@@ -376,7 +376,169 @@ def game_json_ld(game: dict, description: str, play: str) -> str:
     return f'  <script type="application/ld+json" id="game-jsonld">\n{indented}\n  </script>\n'
 
 
+LANTERN_PRIVACY = """
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Legal</span><span class="t-zh">法律信息</span></p>
+        <h1><span class="t-en">Lantern Loop — Privacy Policy</span><span class="t-zh">萤灯环 隐私政策</span></h1>
+        <p class="date"><span class="t-en">Last updated: December 13, 2026</span><span class="t-zh">最近更新：2026年12月13日</span></p>
+        <p class="legal-note"><span class="t-en">English is followed by a Simplified Chinese section. <a href="/lanternloop/terms">Terms of Use</a>.</span><span class="t-zh">以下为简体中文。<a href="/lanternloop/terms">使用条款</a>。</span></p>
+      </div>
+    </header>
+    <div class="wrap legal-layout">
+      <nav class="toc" aria-label="On this page"><span class="mono"><span class="t-en">On this page</span><span class="t-zh">本页目录</span></span><a class="t-en" href="#stores">What the game stores</a><a class="t-en" href="#advertising">Advertising (Google AdMob)</a><a class="t-en" href="#purchases">Purchases</a><a class="t-en" href="#children">Children</a><a class="t-en" href="#deletion">Deleting your data</a><a href="#zh">萤灯环 隐私政策</a><a class="t-en" href="#contact">Contact</a></nav>
+      <article class="prose">
+        <div class="t-en">
+          <p>Prime League LLC (“we”) makes <strong>Lantern Loop</strong> (萤灯环). This policy explains what happens to information when you play.</p>
+
+          <h2 id="stores">What the game itself stores</h2>
+          <p>Your progress, coins, settings and purchases are saved only on your device. We do not run servers for the game, and we do not ask for your name, email or any account.</p>
+
+          <h2 id="advertising">Advertising (Google AdMob)</h2>
+          <p>The game shows ads through Google AdMob. To show and measure ads, Google may collect your device’s advertising identifier, an approximate location based on your IP address, information about how you interact with ads, and crash and performance data. On iPhone, we ask for permission before using the advertising identifier for tracking; if you say no, you still get every part of the game and see non-personalized ads. In the EEA, UK and Switzerland, we ask for your consent through Google’s consent tool, and you can change your choice any time in Settings › Privacy choices.</p>
+          <p>Link to Google’s policy: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">https://policies.google.com/technologies/partner-sites</a>.</p>
+
+          <h2 id="purchases">Purchases</h2>
+          <p>In-app purchases are handled by the Apple App Store or Google Play. We never see your payment details.</p>
+
+          <h2 id="children">Children</h2>
+          <p>Lantern Loop is a general-audience game and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
+
+          <h2 id="deletion">Deleting your data</h2>
+          <p>Deleting the app removes all game data from your device. For data held by Google for advertising, see Google’s controls at <a href="https://myadcenter.google.com" rel="noopener">https://myadcenter.google.com</a>.</p>
+
+          <h2 id="contact">Contact</h2>
+          <p class="card"><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a> · PRIME LEAGUE LLC, Arcadia, California</p>
+        </div>
+
+          <div class="zh-copy" id="zh" lang="zh">
+            <h2 class="t-en">萤灯环 隐私政策</h2>
+            <p>游戏进度、金币、设置只保存在你的设备上，我们不运营服务器，不要求姓名、邮箱或账号。</p>
+            <p>游戏通过 Google AdMob 展示广告，Google 可能收集广告标识符、基于 IP 的大致位置、广告互动和崩溃数据。iPhone 上会先征求追踪许可，拒绝不影响任何游戏内容；欧洲经济区、英国和瑞士用户会看到同意弹窗，并可在 设置 › 隐私选项 随时修改。</p>
+            <p>Google 的政策：<a href="https://policies.google.com/technologies/partner-sites" rel="noopener">https://policies.google.com/technologies/partner-sites</a>。</p>
+            <p>内购由 App Store 或 Google Play 处理，我们看不到支付信息。本游戏面向一般大众，不面向 13 岁以下儿童。删除 App 即删除全部游戏数据。广告相关数据可在 <a href="https://myadcenter.google.com" rel="noopener">https://myadcenter.google.com</a> 管理。联系：<a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a>（PRIME LEAGUE LLC, Arcadia, California）。</p>
+          </div>
+        </article>
+    </div>
+"""
+
+LANTERN_TERMS = """
+    <header class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="t-en">Terms</span><span class="t-zh">条款</span></p>
+        <h1><span class="t-en">Lantern Loop — Terms of Use</span><span class="t-zh">萤灯环 使用条款</span></h1>
+        <p class="date"><span class="t-en">Last updated: December 13, 2026</span><span class="t-zh">最近更新：2026年12月13日</span></p>
+        <p class="legal-note"><span class="t-en">These terms are in English and cover the game Lantern Loop. <a href="/lanternloop/privacy">Privacy Policy</a>.</span><span class="t-zh">本条款以英文提供，适用于游戏《萤灯环》。<a href="/lanternloop/privacy">隐私政策</a>。</span></p>
+      </div>
+    </header>
+    <div class="wrap legal-layout">
+      <nav class="toc" aria-label="On this page"><span class="mono"><span class="t-en">On this page</span><span class="t-zh">本页目录</span></span><a href="#agreement">1. The game</a><a href="#coins">2. Coins and boosters</a><a href="#purchases">3. Purchases</a><a href="#acceptable-use">4. Acceptable use</a><a href="#disclaimer">5. Disclaimer</a><a href="#changes">6. Changes</a><a href="#contact">7. Contact</a></nav>
+      <article class="prose">
+          <h2 id="agreement">1. The game</h2>
+          <p>Lantern Loop is provided by PRIME LEAGUE LLC. By playing, you agree to these terms. On iPhone, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Apple’s Standard EULA</a> also applies.</p>
+
+          <h2 id="coins">2. Coins and boosters</h2>
+          <p>Coins and boosters are a limited licence to use inside the game. They have no cash value, cannot be exchanged or transferred, and are not refundable except where the law or the store’s refund policy requires.</p>
+
+          <h2 id="purchases">3. Purchases</h2>
+          <p>Purchases are processed by Apple or Google under their terms. “Remove Ads” removes interstitial ads; optional reward videos stay available.</p>
+
+          <h2 id="acceptable-use">4. Acceptable use</h2>
+          <p>Do not reverse-engineer, cheat or redistribute the game.</p>
+
+          <h2 id="disclaimer">5. Disclaimer</h2>
+          <p>The game is provided “as is”. To the extent the law allows, we are not liable for indirect losses.</p>
+
+          <h2 id="changes">6. Changes</h2>
+          <p>We may update the game and these terms; continued play means you accept the new version.</p>
+
+          <h2 id="contact">7. Contact</h2>
+          <p class="card"><a href="mailto:info@primeleague.net" data-email>info@primeleague.net</a> · PRIME LEAGUE LLC, Arcadia, California</p>
+        </article>
+    </div>
+"""
+
+
+def write_pair(directory: Path, html: str) -> None:
+    """Publish both directory/index.html and directory.html.
+
+    GitHub Pages returns 200 for /path and /path/ only when both files exist.
+    A directory alone redirects the no-slash URL; an HTML file alone 404s the slash URL.
+    """
+    write(Path(str(directory) + ".html"), html)
+    write(directory / "index.html", html)
+
+
+def write_lantern_pages() -> None:
+    privacy = page(
+        "Lantern Loop — Privacy Policy — PRIME LEAGUE LLC",
+        "Privacy Policy for the mobile game Lantern Loop (萤灯环) by PRIME LEAGUE LLC.",
+        "https://primeleague.net/lanternloop/privacy",
+        LANTERN_PRIVACY,
+        "privacy",
+    )
+    terms = page(
+        "Lantern Loop — Terms of Use — PRIME LEAGUE LLC",
+        "Terms of Use for the mobile game Lantern Loop (萤灯环) by PRIME LEAGUE LLC.",
+        "https://primeleague.net/lanternloop/terms",
+        LANTERN_TERMS,
+        None,
+    )
+    write_pair(ROOT / "lanternloop" / "privacy", privacy)
+    write_pair(ROOT / "lanternloop" / "terms", terms)
+    for label, html, phrases in (
+        ("privacy", privacy, (
+            "Last updated: December 13, 2026",
+            "Prime League LLC",
+            "Your progress, coins, settings and purchases are saved only on your device.",
+            "https://policies.google.com/technologies/partner-sites",
+            "https://myadcenter.google.com",
+            "萤灯环 隐私政策",
+            "游戏进度、金币、设置只保存在你的设备上，我们不运营服务器，不要求姓名、邮箱或账号。",
+            "设置 › 隐私选项",
+            "info@primeleague.net",
+            "PRIME LEAGUE LLC, Arcadia, California",
+        )),
+        ("terms", terms, (
+            "Last updated: December 13, 2026",
+            "Apple’s Standard EULA",
+            "limited licence",
+            "“Remove Ads”",
+            "“as is”",
+            "indirect losses",
+            "info@primeleague.net",
+            "PRIME LEAGUE LLC, Arcadia, California",
+        )),
+    ):
+        missing = [phrase for phrase in phrases if phrase not in html]
+        if missing:
+            raise SystemExit(f"lantern {label} missing: {missing}")
+        if re.search(r"\b\d{3}[-.\s]\d{3}[-.\s]\d{4}\b|\bstreet\b|\bavenue\b|\bphone\b", html, re.I):
+            raise SystemExit(f"lantern {label} contains a street address or phone number")
+    privacy_html = (ROOT / "lanternloop" / "privacy.html").read_text(encoding="utf-8")
+    privacy_index = (ROOT / "lanternloop" / "privacy" / "index.html").read_text(encoding="utf-8")
+    terms_html = (ROOT / "lanternloop" / "terms.html").read_text(encoding="utf-8")
+    terms_index = (ROOT / "lanternloop" / "terms" / "index.html").read_text(encoding="utf-8")
+    if privacy_html != privacy_index or terms_html != terms_index:
+        raise SystemExit("lantern slash and no-slash copies diverged")
+    print("lantern loop pages verified")
+
+
+def link_lantern_from_company_policy() -> None:
+    needle = '<a href="/privacy/squad-z/">Squad Z</a>.'
+    replacement = '<a href="/privacy/squad-z/">Squad Z</a>, <a href="/lanternloop/privacy">Lantern Loop</a>.'
+    for path in (ROOT / "privacy.html", ROOT / "privacy" / "index.html"):
+        text = path.read_text(encoding="utf-8")
+        if 'href="/lanternloop/privacy"' in text:
+            continue
+        if needle not in text:
+            raise SystemExit(f"company privacy policy has no Squad Z link to extend: {path}")
+        path.write_text(text.replace(needle, replacement, 1), encoding="utf-8")
+        print("linked", path.relative_to(ROOT))
+
+
 def main() -> None:
+    write_lantern_pages()
     write(ROOT / "contact.html", page(
         "Contact — PRIME LEAGUE LLC",
         "Player support, press, and partnerships for PRIME LEAGUE LLC. Email info@primeleague.net.",
@@ -494,6 +656,7 @@ def main() -> None:
     if new_general != expected:
         raise SystemExit("general privacy article drifted")
     print("legal articles verified")
+    link_lantern_from_company_policy()
 
 
 if __name__ == "__main__":
