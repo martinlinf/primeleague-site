@@ -246,6 +246,10 @@
       "</section>";
   }
 
+  function note(en, zh) {
+    return '<span class="store-note"><span class="t-en">' + esc(en) + "</span><span class=\"t-zh\">" + esc(zh) + "</span></span>";
+  }
+
   function appStoreSoon(game) {
     var found = null;
     if (!isMobileGame(game)) return null;
@@ -255,16 +259,38 @@
     return found;
   }
 
+  function combinedPlayNote(game) {
+    if (!isMobileGame(game)) return "";
+    var play = null;
+    (game.stores || []).forEach(function (store) {
+      if (store.id === "google_play" && store.state !== "live" && !safeUrl(store.url)) play = store;
+    });
+    if (!play || !play.label || String(play.label.en || "").indexOf("App Store") === -1) return "";
+    return note(play.label.en, play.label.zh || play.label.en);
+  }
+
   function appStoreNote(game) {
+    var combined = combinedPlayNote(game);
+    if (combined) return combined;
     var store = appStoreSoon(game);
     if (!store) return "";
     var en = (store.label && store.label.en) || "Coming soon on the App Store";
     var zh = (store.label && store.label.zh) || "即将登陆 App Store";
-    return '<span class="store-note"><span class="t-en">' + esc(en) + "</span><span class=\"t-zh\">" + esc(zh) + "</span></span>";
+    return note(en, zh);
+  }
+
+  function priceNote(game) {
+    var price = game && game.price;
+    if (!price || !price.en) return "";
+    return note(price.en, price.zh || price.en);
   }
 
   function storeButtons(game) {
+    var combined = combinedPlayNote(game);
     return game.stores.map(function (store) {
+      if (combined && (store.id === "google_play" || store.id === "app_store")) {
+        return store.id === "google_play" ? combined : "";
+      }
       if (store.id === "app_store" && store.state === "coming_soon" && !safeUrl(store.url)) {
         return appStoreNote(game);
       }
@@ -274,7 +300,7 @@
         return '<a class="btn btn-brass" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
       }
       return '<span class="btn btn-soon">' + label + "</span>";
-    }).join("");
+    }).join("") + priceNote(game);
   }
 
   function tags(game) {

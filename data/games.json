@@ -178,8 +178,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Google Play — Coming Soon",
-            "zh": "Google Play 即将上线"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         },
         {
@@ -187,8 +187,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Coming soon on the App Store",
-            "zh": "即将登陆 App Store"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         }
       ],
@@ -203,6 +203,17 @@
         "zh": "涨潮当铺 — 标题画面"
       },
       "icon": "/assets/games/tide-pawn/icon-512.webp",
+      "trailer": {
+        "id": "Rw_ZjY4Wm6w",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Tide Pawn: Harbour Pawnshop — Official Trailer",
+          "zh": "涨潮当铺 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/tide-pawn/shot-1-title.webp",
@@ -540,8 +551,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Google Play — Coming Soon",
-            "zh": "Google Play 即将上线"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         },
         {
@@ -549,8 +560,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Coming soon on the App Store",
-            "zh": "即将登陆 App Store"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         }
       ],
@@ -565,6 +576,17 @@
         "zh": "金盏点心 — 主视觉"
       },
       "icon": "/assets/games/calendula-sweets/icon-512.webp",
+      "trailer": {
+        "id": "TaIwNJDXso8",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Calendula Sweets — Official Trailer",
+          "zh": "金盏点心 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/calendula-sweets/shot-1-menu.webp",
@@ -657,6 +679,21 @@
         "zh": "顶流制造 — 主视觉"
       },
       "icon": "/assets/games/royalmade-megastar/icon-512.webp",
+      "price": {
+        "en": "Free to try",
+        "zh": "免费试玩"
+      },
+      "trailer": {
+        "id": "Fu2DvRo0OOQ",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Royalmade: Megastar — Official Trailer",
+          "zh": "顶流制造 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/royalmade-megastar/hero-wide.webp",
@@ -687,8 +724,8 @@
         }
       ],
       "description": {
-        "en": "Make them royal.\n\nRun a talent agency and raise ordinary artists into megastars. Scout talent, book gigs, manage the headlines, and outplay rival agencies.\n\nComing soon to Steam.\n",
-        "zh": "让他们成为巨星。\n\n经营一家艺人经纪公司，把普通艺人捧成顶流巨星：发掘新人、接通告、操盘热搜舆论，并在竞争中击败对手公司。\n\nSteam 即将推出。\n"
+        "en": "Make them royal.\n\nRun a talent agency and raise ordinary artists into megastars. Scout talent, book gigs, manage the headlines, and outplay rival agencies.\n\nFree to try. Coming soon to Steam.\n",
+        "zh": "让他们成为巨星。\n\n经营一家艺人经纪公司，把普通艺人捧成顶流巨星：发掘新人、接通告、操盘热搜舆论，并在竞争中击败对手公司。\n\n免费试玩。Steam 即将推出。\n"
       }
     }
   ]

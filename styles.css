@@ -790,6 +790,7 @@ html[lang="zh"] .synopsis h3 { font-family: var(--cjk); letter-spacing: 0.04em; 
 .gallery-title { margin: 48px 0 14px; font-size: clamp(28px, 3vw, 40px); }
 .gallery {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
   overflow-x: auto;
   padding-bottom: 12px;
@@ -1173,6 +1174,7 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
   border: 1px solid rgba(244, 239, 230, 0.16);
   background: linear-gradient(110deg, rgba(120, 70, 180, 0.28), rgba(16, 14, 12, 0.2) 60%);
 }
+.flagship-banner .trailer { max-width: 720px; margin: 18px 0 8px; }
 .game-card { transition: transform 0.18s ease; transform-style: preserve-3d; }
 
 @media (max-width: 980px) {
