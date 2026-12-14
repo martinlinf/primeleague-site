@@ -62,8 +62,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Coming soon to the App Store",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
@@ -176,8 +176,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
@@ -290,8 +290,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
@@ -306,6 +306,17 @@
         "zh": "趣味农场大劫案 — 标题画面"
       },
       "icon": "/assets/games/funny-farm-heist/icon-512.webp",
+      "trailer": {
+        "id": "UIM-0p0hJvY",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Funny Farm Heist — Official Trailer",
+          "zh": "趣味农场大劫案 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/funny-farm-heist/shot-1-title.webp",
@@ -404,8 +415,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
@@ -516,8 +527,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
