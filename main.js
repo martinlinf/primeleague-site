@@ -821,7 +821,7 @@
     function render() {
       var game = mobile[index];
       viewport.innerHTML = '<article class="rail-card" style="--glow:' + (RAIL_GLOW[game.slug] || "rgba(224,178,106,0.2)") + '">' +
-        '<img class="rail-art" src="' + esc(safeUrl(game.hero)) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '">' +
+        '<img class="rail-art" data-orient="' + esc(game.orientation) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" src="' + esc(safeUrl(game.hero)) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '">' +
         '<div class="rail-copy"><div class="card-kicker">' + badge(game) + '<span class="platform">' + platformLabel(game) + '</span></div>' +
         '<h3><span class="t-en">' + esc(game.title.en) + '</span><span class="t-zh">' + esc(game.title.zh) + '</span></h3>' +
         '<p class="card-sub"><span class="t-en">' + esc(game.title.zh) + '</span><span class="t-zh">' + esc(game.title.en) + '</span></p>' +
