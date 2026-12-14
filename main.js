@@ -124,6 +124,45 @@
     return false;
   }
 
+  function joinGlue(prev, next) {
+    if (/[\u4e00-\u9fff]$/.test(prev) || /^[\u4e00-\u9fff]/.test(next)) return "";
+    return " ";
+  }
+
+  function isSoftWrap(prev, next) {
+    if (!prev || !next || isHeading(next)) return false;
+    if (/[,，、;；:：—\-]$/.test(prev)) return true;
+    return !/[.!?。！？]$/.test(prev) && /^[a-z0-9“"（(]/.test(next);
+  }
+
+  function proseHtml(lines) {
+    var html = [];
+    var buf = "";
+    function flush() {
+      if (!buf) return;
+      html.push("<p>" + esc(buf) + "</p>");
+      buf = "";
+    }
+    lines.forEach(function (line) {
+      if (!buf && isHeading(line)) {
+        html.push("<h3>" + esc(line) + "</h3>");
+        return;
+      }
+      if (!buf) {
+        buf = line;
+        return;
+      }
+      if (isSoftWrap(buf, line)) buf += joinGlue(buf, line) + line;
+      else {
+        flush();
+        if (isHeading(line)) html.push("<h3>" + esc(line) + "</h3>");
+        else buf = line;
+      }
+    });
+    flush();
+    return html.join("");
+  }
+
   function renderCopy(text) {
     var parts = String(text || "").trim().split(/\n{2,}/);
     return parts.map(function (part) {
@@ -135,13 +174,15 @@
         return "<ul>" + items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
       }
       if (items.length) {
-        var head = "";
-        if (intro.length === 1 && intro[0].length <= 42) head = "<h3>" + esc(intro[0]) + "</h3>";
-        else if (intro.length) head = "<p>" + intro.map(esc).join("<br>") + "</p>";
+        var head = intro.length === 1 && intro[0].length <= 42
+          ? "<h3>" + esc(intro[0]) + "</h3>"
+          : proseHtml(intro);
         return head + "<ul>" + items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
       }
-      if (lines.length === 1 && isHeading(lines[0])) return "<h3>" + esc(lines[0]) + "</h3>";
-      return "<p>" + esc(lines.join("\n")).replace(/\n/g, "<br>") + "</p>";
+      if (lines.length > 1 && lines[0].length <= 42 && !/[.!?。！？]$/.test(lines[0]) && !isSoftWrap(lines[0], lines[1])) {
+        return "<h3>" + esc(lines[0]) + "</h3>" + proseHtml(lines.slice(1));
+      }
+      return proseHtml(lines);
     }).join("");
   }
 
