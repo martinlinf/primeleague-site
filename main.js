@@ -233,17 +233,47 @@
     var labelZh = (trailer.label && trailer.label.zh) || "官方预告片";
     var titleEn = (trailer.title && trailer.title.en) || (game.title.en + " — " + labelEn);
     var titleZh = (trailer.title && trailer.title.zh) || (game.title.zh + " — " + labelZh);
-    var src = "https://www.youtube-nocookie.com/embed/" + id;
     var watch = "https://youtu.be/" + id;
+    var poster = "/assets/trailers/" + id + ".jpg";
     var heading = variant === "lead" ? "h2" : "p";
     var watchLink = variant === "lead"
       ? '<p class="trailer-watch"><a href="' + esc(watch) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Watch on YouTube</span><span class="t-zh">在 YouTube 上观看</span></a></p>'
       : "";
     return '<section class="trailer trailer-' + (variant === "lead" ? "lead" : "compact") + '">' +
       "<" + heading + ' class="trailer-label"><span class="t-en">' + esc(labelEn) + "</span><span class=\"t-zh\">" + esc(labelZh) + "</span></" + heading + ">" +
-      '<div class="trailer-frame"><iframe src="' + esc(src) + '" title="' + esc(titleEn) + '" data-title-en="' + esc(titleEn) + '" data-title-zh="' + esc(titleZh) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+      '<div class="trailer-frame"><a class="trailer-poster" href="' + esc(watch) + '" data-trailer-id="' + esc(id) + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="' + esc(poster) + '" width="1280" height="720" alt="' + esc(titleEn) + '" data-alt-en="' + esc(titleEn) + '" data-alt-zh="' + esc(titleZh) + '">' +
+      '<span class="trailer-play" aria-hidden="true"></span></a></div>' +
       watchLink +
       "</section>";
+  }
+
+  function mountTrailer(poster) {
+    var id = poster.getAttribute("data-trailer-id") || "";
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    var frame = poster.closest(".trailer-frame");
+    if (!frame || frame.querySelector("iframe")) return;
+    var img = poster.querySelector("img");
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    iframe.title = img ? img.alt : "Official Trailer";
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    if (img) {
+      iframe.setAttribute("data-title-en", img.getAttribute("data-alt-en") || "");
+      iframe.setAttribute("data-title-zh", img.getAttribute("data-alt-zh") || "");
+    }
+    frame.replaceChildren(iframe);
+  }
+
+  function initTrailers() {
+    document.addEventListener("click", function (event) {
+      var poster = event.target.closest("a.trailer-poster");
+      if (!poster) return;
+      event.preventDefault();
+      mountTrailer(poster);
+    });
   }
 
   function note(en, zh) {
@@ -379,7 +409,7 @@
     var host = document.getElementById("listing-trailers");
     if (!host) return;
     var blocks = games.filter(function (game) {
-      return isMobileGame(game) && trailerId(game);
+      return trailerId(game);
     }).map(function (game) {
       return '<article class="listing-trailer" data-slug="' + esc(game.slug) + '">' +
         '<p class="listing-trailer-game"><a href="' + esc(safeUrl(game.pagePath)) + '"><span class="t-en">' + esc(game.fullTitle.en) + '</span><span class="t-zh">' + esc(game.fullTitle.zh) + "</span></a></p>" +
@@ -394,10 +424,16 @@
     var host = document.getElementById("listing-trailers");
     if (!host) return;
     var any = false;
+    var active = document.querySelector(".filter.is-active");
+    var filter = active ? active.getAttribute("data-filter") : "all";
     $all(".listing-trailer", host).forEach(function (spot) {
       var slug = spot.getAttribute("data-slug") || "";
-      var cardEl = document.querySelector('.game-card[data-slug="' + slug + '"]');
-      var hide = !cardEl || cardEl.hidden;
+      var hide;
+      if (slug === "royalmade-megastar") hide = filter === "live";
+      else {
+        var cardEl = document.querySelector('.game-card[data-slug="' + slug + '"]');
+        hide = !cardEl || cardEl.hidden;
+      }
       spot.hidden = hide;
       if (!hide) any = true;
     });
@@ -413,7 +449,11 @@
       return a.order - b.order;
     });
     host.innerHTML = mobile.map(card).join("");
-    renderListingTrailers(mobile);
+    var trailers = mobile.slice();
+    games.forEach(function (game) {
+      if (!isMobileGame(game) && trailerId(game)) trailers.push(game);
+    });
+    renderListingTrailers(trailers);
     syncSpotlight(games);
     var counts = { all: mobile.length, live: 0, soon: 0 };
     mobile.forEach(function (game) {
@@ -913,6 +953,7 @@
   initHeroSpot();
   initRoyalmadeLab();
 
+  initTrailers();
   initNav();
   initLang();
   initYear();
