@@ -693,14 +693,6 @@
       if (!btn) return;
       setSpot(btn.getAttribute("data-set-spot"));
     });
-    hero.addEventListener("pointermove", function (event) {
-      if (prefersReduced()) return;
-      var rect = hero.getBoundingClientRect();
-      var x = (event.clientX - rect.left) / rect.width - 0.5;
-      var y = (event.clientY - rect.top) / rect.height - 0.5;
-      var art = hero.querySelector(".spot-art[data-spot-art='" + hero.getAttribute("data-spot") + "']");
-      if (art) art.style.transform = "scale(1.04) translate(" + (x * -16) + "px," + (y * -10) + "px)";
-    });
   }
 
   var PILLARS = {

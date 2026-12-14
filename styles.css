@@ -262,10 +262,14 @@ html[lang="zh"] .hero-meta dt { letter-spacing: 0.06em; text-transform: none; fo
 }
 .hero-art {
   display: block;
-  width: 100%;
-  height: min(78dvh, 820px);
-  object-fit: cover;
-  object-position: center 16%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(86vh, 920px);
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center center;
+  background: #14110e;
 }
 .hero-caption {
   position: absolute;
@@ -371,26 +375,35 @@ html[lang="zh"] .hero-meta dt { letter-spacing: 0.06em; text-transform: none; fo
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
 }
-.card-media { display: block; background: #120f0c; overflow: hidden; min-height: 0; }
+.card-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(420px 240px at 50% 18%, rgba(224, 178, 106, 0.14), transparent 70%),
+    #120f0c;
+  overflow: hidden;
+  min-height: 0;
+}
 .card-media img {
   display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center 8%;
-  transform: scale(1.001);
-  transition: transform 0.6s ease;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(78vh, 840px);
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
 }
 .game-card.is-feature .card-body { justify-content: center; }
 .game-card.is-feature .card-media img {
-  aspect-ratio: 16 / 10;
-  min-height: 0;
-  max-height: 520px;
-  object-position: center 18%;
+  max-height: min(88vh, 980px);
 }
-.game-card[data-orient="landscape"] .card-media img { object-position: center center; }
-.game-card:hover .card-media img { transform: scale(1.045); }
+.game-card[data-orient="landscape"] .card-media img,
+.game-card.is-feature[data-orient="landscape"] .card-media img {
+  width: 100%;
+  max-height: none;
+}
 .card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; }
 .card-kicker, .platform, .idx { color: var(--muted); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 html[lang="zh"] .card-kicker,
@@ -446,8 +459,9 @@ html[lang="zh"] .card-body h3 a { font-family: var(--cjk); letter-spacing: -0.02
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 40%;
+  object-fit: contain;
+  object-position: center center;
+  background: #09080a;
 }
 .royalmade-veil {
   position: absolute;
@@ -482,10 +496,11 @@ html[lang="zh"] .royalmade-theme { font-family: var(--cjk); }
 .royalmade-capsule img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  object-position: center center;
   border-radius: 18px;
-  min-height: 320px;
+  background: #120e16;
 }
 .royalmade-cast {
   display: grid;
@@ -746,7 +761,15 @@ html[lang="zh"] .listing-trailer-game a { font-family: var(--cjk); letter-spacin
   border-radius: 20px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(244, 239, 230, 0.12);
 }
-.detail.portrait .detail-hero img { max-height: 78vh; object-fit: cover; object-position: center top; }
+.detail.portrait .detail-hero { display: flex; justify-content: center; }
+.detail.portrait .detail-hero img {
+  width: auto;
+  max-width: min(100%, 480px);
+  height: auto;
+  max-height: min(86vh, 960px);
+  object-fit: contain;
+  object-position: center center;
+}
 .back { margin: 0 0 18px; }
 .back a { color: var(--muted); text-decoration: none; }
 .back a:hover { color: var(--ivory); }
@@ -782,7 +805,15 @@ html[lang="zh"] .synopsis h3 { font-family: var(--cjk); letter-spacing: 0.04em; 
   scroll-snap-align: start;
   box-shadow: inset 0 0 0 1px rgba(244, 239, 230, 0.1);
 }
-.shot img { display: block; height: min(460px, 62vh); width: auto; max-width: none; }
+.shot img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 520px);
+  max-height: min(78vh, 780px);
+  object-fit: contain;
+  object-position: center center;
+}
 
 #lightbox {
   border: 0;
@@ -823,7 +854,6 @@ html[lang="zh"] .synopsis h3 { font-family: var(--cjk); letter-spacing: 0.04em; 
 
 @media (max-width: 980px) {
   .section-head, .studio-grid, .detail, .detail.has-trailer, .legal-layout, .footer-grid, .royalmade-board, .game-card.is-feature { grid-template-columns: 1fr; }
-  .game-card.is-feature .card-media img { min-height: 240px; aspect-ratio: 16 / 10; }
   .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 14px; }
   .visit { flex-direction: column; align-items: flex-start; }
   .royalmade-cast { min-height: 0; }
@@ -855,7 +885,7 @@ html[lang="zh"] .synopsis h3 { font-family: var(--cjk); letter-spacing: 0.04em; 
   .catalog { grid-template-columns: 1fr; }
   .royalmade-stage { min-height: 78vh; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
-  .shot img { height: 280px; }
+  .shot img { max-height: min(70vh, 640px); max-width: min(86vw, 420px); }
   h1 { font-size: clamp(40px, 12vw, 64px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -864,7 +894,6 @@ html[lang="zh"] .synopsis h3 { font-family: var(--cjk); letter-spacing: 0.04em; 
     animation: none !important;
     transition: none !important;
   }
-  .game-card:hover .card-media img { transform: none; }
 }
 
 #ambient {
@@ -887,22 +916,21 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 .scene-hero h1 { font-size: clamp(42px, 4.6vw, 68px); }
 .scene-bg, .scene-shade { position: absolute; inset: 0; }
+.scene-bg { background: #0c0b09; }
 .spot-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center center;
   opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 0.7s ease, transform 1.1s ease;
+  transition: opacity 0.7s ease;
 }
 .scene-hero[data-spot="royalmade"] .spot-art[data-spot-art="royalmade"],
 .scene-hero[data-spot="moonlamp"] .spot-art[data-spot-art="moonlamp"] {
   opacity: 1;
-  transform: scale(1);
 }
-.scene-hero[data-spot="moonlamp"] .spot-art[data-spot-art="moonlamp"] { object-position: center 18%; }
 .scene-shade {
   background:
     linear-gradient(90deg, rgba(8,7,6,0.92) 0%, rgba(8,7,6,0.72) 42%, rgba(8,7,6,0.28) 100%),
@@ -1014,7 +1042,15 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
   transform-style: preserve-3d;
   box-shadow: 0 24px 70px rgba(0,0,0,0.35), 0 0 80px var(--glow, rgba(224,178,106,0.18));
 }
-.rail-card img.rail-art { width: 100%; height: 440px; min-height: 440px; object-fit: cover; display: block; }
+.rail-card img.rail-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(82vh, 880px);
+  object-fit: contain;
+  object-position: center center;
+  background: #120e0c;
+}
 .rail-card .rail-copy { padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
 .rail-card::after {
   content: "";

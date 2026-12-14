@@ -128,7 +128,7 @@ p { margin: 0; }
 .stage-bg {
   position: absolute;
   inset: 0;
-  background: url("img/stage.webp") center 42% / cover no-repeat;
+  background: #100e1c url("img/stage.webp") center center / contain no-repeat;
   opacity: 0.38;
   z-index: -2;
 }
