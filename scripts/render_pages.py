@@ -525,14 +525,14 @@ def write_lantern_pages() -> None:
 
 
 def link_lantern_from_company_policy() -> None:
-    needle = '<a href="/privacy/squad-z/">Squad Z</a>.'
-    replacement = '<a href="/privacy/squad-z/">Squad Z</a>, <a href="/lanternloop/privacy">Lantern Loop</a>.'
+    needle = '<a href="/privacy/squad-z/">Squad Z: Zombie Squad</a>.'
+    replacement = '<a href="/privacy/squad-z/">Squad Z: Zombie Squad</a>, <a href="/lanternloop/privacy">Lantern Loop</a>.'
     for path in (ROOT / "privacy.html", ROOT / "privacy" / "index.html"):
         text = path.read_text(encoding="utf-8")
         if 'href="/lanternloop/privacy"' in text:
             continue
         if needle not in text:
-            raise SystemExit(f"company privacy policy has no Squad Z link to extend: {path}")
+            raise SystemExit(f"company privacy policy has no Squad Z: Zombie Squad link to extend: {path}")
         path.write_text(text.replace(needle, replacement, 1), encoding="utf-8")
         print("linked", path.relative_to(ROOT))
 

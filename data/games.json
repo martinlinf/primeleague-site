@@ -78,6 +78,17 @@
         "zh": "月灯工坊 — 主视觉"
       },
       "icon": "/assets/games/moonlamp-atelier/icon-512.webp",
+      "trailer": {
+        "id": "h3pViGeBz2I",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Moonlamp Atelier — Official Trailer",
+          "zh": "月灯工坊 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/moonlamp-atelier/shot-1-title.webp",
@@ -364,7 +375,7 @@
       "slug": "squad-z",
       "order": 4,
       "title": {
-        "en": "Squad Z",
+        "en": "Squad Z: Zombie Squad",
         "zh": "小队打僵尸"
       },
       "fullTitle": {
@@ -427,17 +438,28 @@
       "heroWidth": 1200,
       "heroHeight": 2607,
       "heroAlt": {
-        "en": "Squad Z — The horde",
+        "en": "Squad Z: Zombie Squad — The horde",
         "zh": "小队打僵尸 — 尸潮"
       },
       "icon": "/assets/games/squad-z/icon-512.webp",
+      "trailer": {
+        "id": "5gKW94iZ56s",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Squad Z: Zombie Squad — Official Trailer",
+          "zh": "小队打僵尸 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/squad-z/shot-1-gates.webp",
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — Number gates",
+            "en": "Squad Z: Zombie Squad — Number gates",
             "zh": "小队打僵尸 — 数字门"
           }
         },
@@ -446,7 +468,7 @@
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — The horde",
+            "en": "Squad Z: Zombie Squad — The horde",
             "zh": "小队打僵尸 — 尸潮"
           }
         },
@@ -455,7 +477,7 @@
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — Boss encounter",
+            "en": "Squad Z: Zombie Squad — Boss encounter",
             "zh": "小队打僵尸 — 首领战"
           }
         },
@@ -464,7 +486,7 @@
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — Boat level",
+            "en": "Squad Z: Zombie Squad — Boat level",
             "zh": "小队打僵尸 — 船只关卡"
           }
         }
