@@ -928,16 +928,32 @@ main, .site-footer { position: relative; z-index: 1; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(1180px, calc(100% - 40px));
-  margin: 0 auto;
-  min-height: 0;
+  width: 100%;
+  margin: 0;
+  min-height: 220px;
+  overflow: hidden;
 }
 .scene-hero .scene-shade { display: none; }
+.spot-bleed {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  object-position: center center;
+  filter: blur(36px) saturate(1.25);
+  opacity: 0;
+  pointer-events: none;
+}
+.scene-hero[data-spot="royalmade"] .spot-bleed[data-spot-art="royalmade"],
+.scene-hero[data-spot="moonlamp"] .spot-bleed[data-spot-art="moonlamp"] {
+  opacity: 0.9;
+}
 .spot-art {
   position: absolute;
-  width: min(100%, 1600px);
+  width: min(1180px, 88%);
   height: auto;
-  max-width: 100%;
+  max-width: 1600px;
   object-fit: contain;
   object-position: center center;
   opacity: 0;
@@ -945,19 +961,22 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 .scene-hero[data-spot="royalmade"] .spot-art[data-spot-art="royalmade"] {
   position: relative;
+  z-index: 1;
   opacity: 1;
   display: block;
-  width: min(100%, 1600px);
+  width: min(1180px, 86%);
   height: auto;
+  margin: 22px auto;
 }
 .scene-hero[data-spot="moonlamp"] .spot-art[data-spot-art="moonlamp"] {
   position: relative;
+  z-index: 1;
   opacity: 1;
   display: block;
   width: auto;
   height: min(68vh, 640px);
-  max-width: min(100%, 420px);
-  margin-inline: auto;
+  max-width: min(92%, 440px);
+  margin: 22px auto;
 }
 .scene-hero-copy { position: relative; z-index: 1; max-width: none; padding-top: 28px; }
 .spot-panel { display: none; }
@@ -996,10 +1015,9 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
 .scene-hero[data-spot="royalmade"] .spot-switch button.is-on { background: #d7b4ff; }
 
 .rm-lab {
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  padding: 88px 0;
+  min-height: 0;
+  display: block;
+  padding: 36px 0 56px;
 }
 .rm-grid {
   display: grid;
@@ -1057,15 +1075,15 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
 .rm-panel .lede { min-height: 4.8em; }
 .fig-switch, .pillar-switch { margin: 14px 0; }
 
-.rail-scene { min-height: 100dvh; display: flex; align-items: center; padding: 88px 0; }
+.rail-scene { min-height: 0; display: block; padding: 20px 0 48px; }
 .rail-frame { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; }
 .rail-viewport { min-height: 420px; perspective: 1200px; }
 .rail-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(200px, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 0.86fr) minmax(320px, 1.14fr);
   gap: 0;
-  align-items: stretch;
+  align-items: center;
   border-radius: 24px;
   overflow: hidden;
   border: 1px solid rgba(244, 239, 230, 0.16);
@@ -1092,7 +1110,24 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
     radial-gradient(90% 80% at 50% 40%, rgba(70, 120, 140, 0.22), transparent 68%),
     #121614;
 }
-.rail-card .rail-copy { padding: 28px 24px; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.rail-card .rail-copy {
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  min-height: 100%;
+}
+.rail-card .rail-copy h3 {
+  font-size: clamp(2.1rem, 3.2vw, 3.15rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.rail-card .card-tagline {
+  font-size: 1.08rem;
+  line-height: 1.55;
+  -webkit-line-clamp: 8;
+}
 .rail-card::after {
   content: "";
   position: absolute;
@@ -1107,7 +1142,7 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
 .rail-more { margin: 18px 0 0; }
 .rail-more a { color: var(--brass); }
 
-.hud-scene { min-height: 100dvh; display: flex; align-items: center; }
+.hud-scene { min-height: 0; display: block; padding: 12px 0 72px; }
 .hud-band {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1130,8 +1165,7 @@ html[lang="zh"] .kicker { font-family: var(--cjk); letter-spacing: 0.06em; text-
 }
 .hud-band h3, .cap-grid h3 { margin: 10px 0 6px; font-size: 1.15rem; }
 .hud-band p, .cap-grid p { margin: 0; color: var(--dim); }
-[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-[data-reveal].is-in { opacity: 1; transform: none; }
+[data-reveal] { opacity: 1; transform: none; }
 .cap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
 .flagship-banner {
   padding: 28px;
