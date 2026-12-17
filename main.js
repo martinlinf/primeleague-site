@@ -47,6 +47,9 @@
     $all("img[data-alt-en]").forEach(function (img) {
       img.alt = lang() === "zh" ? (img.getAttribute("data-alt-zh") || "") : (img.getAttribute("data-alt-en") || "");
     });
+    $all("iframe[data-title-en]").forEach(function (frame) {
+      frame.title = lang() === "zh" ? (frame.getAttribute("data-title-zh") || "") : (frame.getAttribute("data-title-en") || "");
+    });
     var game = document.body._plGame;
     if (game) document.title = game.title[lang()] + " — PRIME LEAGUE LLC";
   }
@@ -121,6 +124,45 @@
     return false;
   }
 
+  function joinGlue(prev, next) {
+    if (/[\u4e00-\u9fff]$/.test(prev) || /^[\u4e00-\u9fff]/.test(next)) return "";
+    return " ";
+  }
+
+  function isSoftWrap(prev, next) {
+    if (!prev || !next || isHeading(next)) return false;
+    if (/[,，、;；:：—\-]$/.test(prev)) return true;
+    return !/[.!?。！？]$/.test(prev) && /^[a-z0-9“"（(]/.test(next);
+  }
+
+  function proseHtml(lines) {
+    var html = [];
+    var buf = "";
+    function flush() {
+      if (!buf) return;
+      html.push("<p>" + esc(buf) + "</p>");
+      buf = "";
+    }
+    lines.forEach(function (line) {
+      if (!buf && isHeading(line)) {
+        html.push("<h3>" + esc(line) + "</h3>");
+        return;
+      }
+      if (!buf) {
+        buf = line;
+        return;
+      }
+      if (isSoftWrap(buf, line)) buf += joinGlue(buf, line) + line;
+      else {
+        flush();
+        if (isHeading(line)) html.push("<h3>" + esc(line) + "</h3>");
+        else buf = line;
+      }
+    });
+    flush();
+    return html.join("");
+  }
+
   function renderCopy(text) {
     var parts = String(text || "").trim().split(/\n{2,}/);
     return parts.map(function (part) {
@@ -132,13 +174,15 @@
         return "<ul>" + items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
       }
       if (items.length) {
-        var head = "";
-        if (intro.length === 1 && intro[0].length <= 42) head = "<h3>" + esc(intro[0]) + "</h3>";
-        else if (intro.length) head = "<p>" + intro.map(esc).join("<br>") + "</p>";
+        var head = intro.length === 1 && intro[0].length <= 42
+          ? "<h3>" + esc(intro[0]) + "</h3>"
+          : proseHtml(intro);
         return head + "<ul>" + items.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>";
       }
-      if (lines.length === 1 && isHeading(lines[0])) return "<h3>" + esc(lines[0]) + "</h3>";
-      return "<p>" + esc(lines.join("\n")).replace(/\n/g, "<br>") + "</p>";
+      if (lines.length > 1 && lines[0].length <= 42 && !/[.!?。！？]$/.test(lines[0]) && !isSoftWrap(lines[0], lines[1])) {
+        return "<h3>" + esc(lines[0]) + "</h3>" + proseHtml(lines.slice(1));
+      }
+      return proseHtml(lines);
     }).join("");
   }
 
@@ -176,15 +220,117 @@
     return '<span class="t-en">Mobile</span><span class="t-zh">移动平台</span>';
   }
 
+  function trailerId(game) {
+    var id = game && game.trailer && game.trailer.id ? String(game.trailer.id) : "";
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : "";
+  }
+
+  function trailerBlock(game, variant) {
+    var id = trailerId(game);
+    if (!id) return "";
+    var trailer = game.trailer;
+    var labelEn = (trailer.label && trailer.label.en) || "Official Trailer";
+    var labelZh = (trailer.label && trailer.label.zh) || "官方预告片";
+    var titleEn = (trailer.title && trailer.title.en) || (game.title.en + " — " + labelEn);
+    var titleZh = (trailer.title && trailer.title.zh) || (game.title.zh + " — " + labelZh);
+    var watch = "https://youtu.be/" + id;
+    var poster = "/assets/trailers/" + id + ".jpg";
+    var heading = variant === "lead" ? "h2" : "p";
+    var watchLink = variant === "lead"
+      ? '<p class="trailer-watch"><a href="' + esc(watch) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Watch on YouTube</span><span class="t-zh">在 YouTube 上观看</span></a></p>'
+      : "";
+    return '<section class="trailer trailer-' + (variant === "lead" ? "lead" : "compact") + '">' +
+      "<" + heading + ' class="trailer-label"><span class="t-en">' + esc(labelEn) + "</span><span class=\"t-zh\">" + esc(labelZh) + "</span></" + heading + ">" +
+      '<div class="trailer-frame"><a class="trailer-poster" href="' + esc(watch) + '" data-trailer-id="' + esc(id) + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="' + esc(poster) + '" width="1280" height="720" alt="' + esc(titleEn) + '" data-alt-en="' + esc(titleEn) + '" data-alt-zh="' + esc(titleZh) + '">' +
+      '<span class="trailer-play" aria-hidden="true"></span></a></div>' +
+      watchLink +
+      "</section>";
+  }
+
+  function mountTrailer(poster) {
+    var id = poster.getAttribute("data-trailer-id") || "";
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    var frame = poster.closest(".trailer-frame");
+    if (!frame || frame.querySelector("iframe")) return;
+    var img = poster.querySelector("img");
+    var iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1";
+    iframe.title = img ? img.alt : "Official Trailer";
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    if (img) {
+      iframe.setAttribute("data-title-en", img.getAttribute("data-alt-en") || "");
+      iframe.setAttribute("data-title-zh", img.getAttribute("data-alt-zh") || "");
+    }
+    frame.replaceChildren(iframe);
+  }
+
+  function initTrailers() {
+    document.addEventListener("click", function (event) {
+      var poster = event.target.closest("a.trailer-poster");
+      if (!poster) return;
+      event.preventDefault();
+      mountTrailer(poster);
+    });
+  }
+
+  function note(en, zh) {
+    return '<span class="store-note"><span class="t-en">' + esc(en) + "</span><span class=\"t-zh\">" + esc(zh) + "</span></span>";
+  }
+
+  function appStoreSoon(game) {
+    var found = null;
+    if (!isMobileGame(game)) return null;
+    (game.stores || []).forEach(function (store) {
+      if (store.id === "app_store" && store.state === "coming_soon" && !safeUrl(store.url)) found = store;
+    });
+    return found;
+  }
+
+  function combinedPlayNote(game) {
+    if (!isMobileGame(game)) return "";
+    var play = null;
+    (game.stores || []).forEach(function (store) {
+      if (store.id === "google_play" && store.state !== "live" && !safeUrl(store.url)) play = store;
+    });
+    if (!play || !play.label || String(play.label.en || "").indexOf("App Store") === -1) return "";
+    return note(play.label.en, play.label.zh || play.label.en);
+  }
+
+  function appStoreNote(game) {
+    var combined = combinedPlayNote(game);
+    if (combined) return combined;
+    var store = appStoreSoon(game);
+    if (!store) return "";
+    var en = (store.label && store.label.en) || "Coming soon on the App Store";
+    var zh = (store.label && store.label.zh) || "即将登陆 App Store";
+    return note(en, zh);
+  }
+
+  function priceNote(game) {
+    var price = game && game.price;
+    if (!price || !price.en) return "";
+    return note(price.en, price.zh || price.en);
+  }
+
   function storeButtons(game) {
+    var combined = combinedPlayNote(game);
     return game.stores.map(function (store) {
+      if (combined && (store.id === "google_play" || store.id === "app_store")) {
+        return store.id === "google_play" ? combined : "";
+      }
+      if (store.id === "app_store" && store.state === "coming_soon" && !safeUrl(store.url)) {
+        return appStoreNote(game);
+      }
       var label = '<span class="t-en">' + esc(store.label.en) + "</span><span class=\"t-zh\">" + esc(store.label.zh) + "</span>";
       var href = safeUrl(store.url);
       if (store.state === "live" && href) {
         return '<a class="btn btn-brass" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
       }
       return '<span class="btn btn-soon">' + label + "</span>";
-    }).join("");
+    }).join("") + priceNote(game);
   }
 
   function tags(game) {
@@ -207,15 +353,17 @@
     var play = "";
     if (playHref) {
       var moon = game.slug === "moonlamp-atelier" ? " data-moonlamp-play" : "";
-      play = '<div class="card-actions"><a class="btn btn-brass btn-small"' + moon + ' href="' + esc(playHref) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a></div>';
+      play = '<a class="btn btn-brass btn-small"' + moon + ' href="' + esc(playHref) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a>';
     }
+    var note = appStoreNote(game);
+    var actions = (play || note) ? '<div class="card-actions">' + play + note + "</div>" : "";
     return '<article class="game-card' + feature + '" data-filters="' + esc(filters) + '" data-slug="' + esc(game.slug) + '" data-orient="' + esc(game.orientation) + '" id="' + esc(game.slug) + '">' +
       '<a class="card-media" href="' + esc(href) + '"><img src="' + esc(safeUrl(game.hero)) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '"></a>' +
       '<div class="card-body"><div class="card-kicker"><span class="idx">' + num + "</span>" + badge(game) + '<span class="platform">' + platformLabel(game) + "</span></div>" +
       '<h3><a href="' + esc(href) + '"><span class="t-en">' + esc(game.title.en) + '</span><span class="t-zh">' + esc(game.title.zh) + "</span></a></h3>" +
       '<p class="card-sub"><span class="t-en">' + esc(game.title.zh) + '</span><span class="t-zh">' + esc(game.title.en) + "</span></p>" +
       '<p class="card-tagline"><span class="t-en">' + esc(game.tagline.en) + '</span><span class="t-zh">' + esc(game.tagline.zh) + "</span></p>" +
-      tags(game) + play + "</div></article>";
+      tags(game) + actions + "</div></article>";
   }
 
   function syncSpotlight(games) {
@@ -254,6 +402,42 @@
     });
     var empty = $("#catalog-empty");
     if (empty) empty.hidden = shown !== 0;
+    syncListingTrailers();
+  }
+
+  function renderListingTrailers(games) {
+    var host = document.getElementById("listing-trailers");
+    if (!host) return;
+    var blocks = games.filter(function (game) {
+      return trailerId(game);
+    }).map(function (game) {
+      return '<article class="listing-trailer" data-slug="' + esc(game.slug) + '">' +
+        '<p class="listing-trailer-game"><a href="' + esc(safeUrl(game.pagePath)) + '"><span class="t-en">' + esc(game.fullTitle.en) + '</span><span class="t-zh">' + esc(game.fullTitle.zh) + "</span></a></p>" +
+        trailerBlock(game, "compact") +
+        "</article>";
+    }).join("");
+    host.innerHTML = blocks;
+    host.hidden = !blocks;
+  }
+
+  function syncListingTrailers() {
+    var host = document.getElementById("listing-trailers");
+    if (!host) return;
+    var any = false;
+    var active = document.querySelector(".filter.is-active");
+    var filter = active ? active.getAttribute("data-filter") : "all";
+    $all(".listing-trailer", host).forEach(function (spot) {
+      var slug = spot.getAttribute("data-slug") || "";
+      var hide;
+      if (slug === "royalmade-megastar") hide = filter === "live";
+      else {
+        var cardEl = document.querySelector('.game-card[data-slug="' + slug + '"]');
+        hide = !cardEl || cardEl.hidden;
+      }
+      spot.hidden = hide;
+      if (!hide) any = true;
+    });
+    host.hidden = !any;
   }
 
   function renderCatalog(games) {
@@ -265,6 +449,11 @@
       return a.order - b.order;
     });
     host.innerHTML = mobile.map(card).join("");
+    var trailers = mobile.slice();
+    games.forEach(function (game) {
+      if (!isMobileGame(game) && trailerId(game)) trailers.push(game);
+    });
+    renderListingTrailers(trailers);
     syncSpotlight(games);
     var counts = { all: mobile.length, live: 0, soon: 0 };
     mobile.forEach(function (game) {
@@ -373,9 +562,13 @@
     var shots = game.screenshots.map(function (shot, index) {
       return '<button type="button" class="shot" data-index="' + index + '"><img src="' + esc(safeUrl(shot.src)) + '" width="' + Number(shot.width) + '" height="' + Number(shot.height) + '" alt="' + esc(shot.alt.en) + '" data-alt-en="' + esc(shot.alt.en) + '" data-alt-zh="' + esc(shot.alt.zh) + '"></button>';
     }).join("");
+    var heroFigure = '<figure class="detail-hero"><img src="' + esc(safeUrl(game.hero)) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '"></figure>';
+    var leadTrailer = trailerBlock(game, "lead");
+    var media = leadTrailer ? '<div class="detail-media">' + leadTrailer + "</div>" : heroFigure;
+    var detailClass = esc(game.orientation) + (leadTrailer ? " has-trailer" : "");
     root.innerHTML =
       '<p class="back"><a href="' + backHref + '"><span class="t-en">' + backEn + '</span><span class="t-zh">' + backZh + '</span></a></p>' +
-      '<div class="detail ' + esc(game.orientation) + '"><div class="detail-copy">' +
+      '<div class="detail ' + detailClass + '"><div class="detail-copy">' +
       '<img class="detail-icon" src="' + esc(safeUrl(game.icon)) + '" width="72" height="72" alt="">' +
       theme +
       '<p class="eyebrow">' + badge(game) + " " + platformLabel(game) + "</p>" +
@@ -386,7 +579,7 @@
       '<div class="store-row">' + storeButtons(game) + "</div>" +
       '<p class="detail-links"><a href="' + esc(privacy) + '"><span class="t-en">Privacy policy</span><span class="t-zh">隐私政策</span></a><a href="/support/"><span class="t-en">Support</span><span class="t-zh">支持</span></a>' +
       (series ? '<a href="' + esc(series) + '"><span class="t-en">Series page</span><span class="t-zh">系列页面</span></a>' : "") +
-      "</p></div><figure class=\"detail-hero\"><img src=\"" + esc(safeUrl(game.hero)) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '"></figure></div>' +
+      "</p></div>" + media + "</div>" +
       '<div class="detail-body"><div class="t-en synopsis">' + renderCopy(game.description.en) + '</div><div class="t-zh synopsis">' + renderCopy(game.description.zh) + "</div></div>" +
       '<h2 class="gallery-title"><span class="t-en">Screenshots</span><span class="t-zh">画面</span></h2><div class="gallery">' + shots + "</div>";
     bindGallery(root, game.screenshots);
@@ -396,8 +589,9 @@
 
   function syncGameJsonLd(game) {
     var play = livePlayUrl(game);
+    var videoId = trailerId(game);
     var node = document.getElementById("game-jsonld");
-    if (!play && !node) return;
+    if (!play && !videoId && !node) return;
     var desc = String((game.tagline && game.tagline.en) || "").trim();
     if (play && desc.indexOf("Google Play") === -1) desc += " Available now on Google Play.";
     var data = {
@@ -426,6 +620,15 @@
       data.installUrl = play;
       data.downloadUrl = play;
       data.sameAs = play;
+    }
+    if (videoId) {
+      var videoTitle = (game.trailer.title && game.trailer.title.en) || (game.title.en + " — Official Trailer");
+      data.trailer = {
+        "@type": "VideoObject",
+        "name": videoTitle,
+        "embedUrl": "https://www.youtube-nocookie.com/embed/" + videoId,
+        "url": "https://youtu.be/" + videoId
+      };
     }
     if (!node) {
       node = document.createElement("script");
@@ -597,14 +800,6 @@
       if (!btn) return;
       setSpot(btn.getAttribute("data-set-spot"));
     });
-    hero.addEventListener("pointermove", function (event) {
-      if (prefersReduced()) return;
-      var rect = hero.getBoundingClientRect();
-      var x = (event.clientX - rect.left) / rect.width - 0.5;
-      var y = (event.clientY - rect.top) / rect.height - 0.5;
-      var art = hero.querySelector(".spot-art[data-spot-art='" + hero.getAttribute("data-spot") + "']");
-      if (art) art.style.transform = "scale(1.04) translate(" + (x * -16) + "px," + (y * -10) + "px)";
-    });
   }
 
   var PILLARS = {
@@ -692,12 +887,12 @@
     function render() {
       var game = mobile[index];
       viewport.innerHTML = '<article class="rail-card" style="--glow:' + (RAIL_GLOW[game.slug] || "rgba(224,178,106,0.2)") + '">' +
-        '<img class="rail-art" src="' + esc(safeUrl(game.hero)) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '">' +
+        '<img class="rail-art" data-orient="' + esc(game.orientation) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" src="' + esc(safeUrl(game.hero)) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '">' +
         '<div class="rail-copy"><div class="card-kicker">' + badge(game) + '<span class="platform">' + platformLabel(game) + '</span></div>' +
         '<h3><span class="t-en">' + esc(game.title.en) + '</span><span class="t-zh">' + esc(game.title.zh) + '</span></h3>' +
         '<p class="card-sub"><span class="t-en">' + esc(game.title.zh) + '</span><span class="t-zh">' + esc(game.title.en) + '</span></p>' +
         '<p class="card-tagline"><span class="t-en">' + esc(game.tagline.en) + '</span><span class="t-zh">' + esc(game.tagline.zh) + '</span></p>' +
-        '<div class="hero-actions">' + playLink(game) +
+        '<div class="hero-actions">' + playLink(game) + appStoreNote(game) +
         '<a class="btn btn-ghost btn-small" href="' + esc(safeUrl(game.pagePath)) + '"><span class="t-en">Details</span><span class="t-zh">详情</span></a></div></div></article>';
       dock.innerHTML = mobile.map(function (item, i) {
         return '<button type="button" class="dock-pill' + (i === index ? " is-on" : "") + '" data-dock="' + i + '"><img src="' + esc(safeUrl(item.icon)) + '" alt=""><span class="t-en">' + esc(item.title.en) + '</span><span class="t-zh">' + esc(item.title.zh) + "</span></button>";
@@ -758,6 +953,7 @@
   initHeroSpot();
   initRoyalmadeLab();
 
+  initTrailers();
   initNav();
   initLang();
   initYear();

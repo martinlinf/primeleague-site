@@ -62,8 +62,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Coming soon to the App Store",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
@@ -78,6 +78,17 @@
         "zh": "月灯工坊 — 主视觉"
       },
       "icon": "/assets/games/moonlamp-atelier/icon-512.webp",
+      "trailer": {
+        "id": "h3pViGeBz2I",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Moonlamp Atelier — Official Trailer",
+          "zh": "月灯工坊 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/moonlamp-atelier/shot-1-title.webp",
@@ -167,8 +178,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Google Play — Coming Soon",
-            "zh": "Google Play 即将上线"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         },
         {
@@ -176,8 +187,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         }
       ],
@@ -192,6 +203,17 @@
         "zh": "涨潮当铺 — 标题画面"
       },
       "icon": "/assets/games/tide-pawn/icon-512.webp",
+      "trailer": {
+        "id": "Rw_ZjY4Wm6w",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Tide Pawn: Harbour Pawnshop — Official Trailer",
+          "zh": "涨潮当铺 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/tide-pawn/shot-1-title.webp",
@@ -290,8 +312,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
@@ -306,6 +328,17 @@
         "zh": "趣味农场大劫案 — 标题画面"
       },
       "icon": "/assets/games/funny-farm-heist/icon-512.webp",
+      "trailer": {
+        "id": "hozpPftPcA8",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Funny Farm Heist — Official Trailer",
+          "zh": "趣味农场大劫案 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/funny-farm-heist/shot-1-title.webp",
@@ -353,7 +386,7 @@
       "slug": "squad-z",
       "order": 4,
       "title": {
-        "en": "Squad Z",
+        "en": "Squad Z: Zombie Squad",
         "zh": "小队打僵尸"
       },
       "fullTitle": {
@@ -404,8 +437,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon on the App Store",
+            "zh": "即将登陆 App Store"
           }
         }
       ],
@@ -416,17 +449,28 @@
       "heroWidth": 1200,
       "heroHeight": 2607,
       "heroAlt": {
-        "en": "Squad Z — The horde",
+        "en": "Squad Z: Zombie Squad — The horde",
         "zh": "小队打僵尸 — 尸潮"
       },
       "icon": "/assets/games/squad-z/icon-512.webp",
+      "trailer": {
+        "id": "5gKW94iZ56s",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Squad Z: Zombie Squad — Official Trailer",
+          "zh": "小队打僵尸 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/squad-z/shot-1-gates.webp",
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — Number gates",
+            "en": "Squad Z: Zombie Squad — Number gates",
             "zh": "小队打僵尸 — 数字门"
           }
         },
@@ -435,7 +479,7 @@
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — The horde",
+            "en": "Squad Z: Zombie Squad — The horde",
             "zh": "小队打僵尸 — 尸潮"
           }
         },
@@ -444,7 +488,7 @@
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — Boss encounter",
+            "en": "Squad Z: Zombie Squad — Boss encounter",
             "zh": "小队打僵尸 — 首领战"
           }
         },
@@ -453,7 +497,7 @@
           "width": 1200,
           "height": 2607,
           "alt": {
-            "en": "Squad Z — Boat level",
+            "en": "Squad Z: Zombie Squad — Boat level",
             "zh": "小队打僵尸 — 船只关卡"
           }
         }
@@ -507,8 +551,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Google Play — Coming Soon",
-            "zh": "Google Play 即将上线"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         },
         {
@@ -516,8 +560,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "App Store — Coming Soon",
-            "zh": "App Store 即将上线"
+            "en": "Coming soon to Google Play & the App Store",
+            "zh": "即将登陆 Google Play 与 App Store"
           }
         }
       ],
@@ -532,6 +576,17 @@
         "zh": "金盏点心 — 主视觉"
       },
       "icon": "/assets/games/calendula-sweets/icon-512.webp",
+      "trailer": {
+        "id": "TaIwNJDXso8",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Calendula Sweets — Official Trailer",
+          "zh": "金盏点心 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/calendula-sweets/shot-1-menu.webp",
@@ -624,6 +679,21 @@
         "zh": "顶流制造 — 主视觉"
       },
       "icon": "/assets/games/royalmade-megastar/icon-512.webp",
+      "price": {
+        "en": "Free to try",
+        "zh": "免费试玩"
+      },
+      "trailer": {
+        "id": "Fu2DvRo0OOQ",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Royalmade: Megastar — Official Trailer",
+          "zh": "顶流制造 — 官方预告片"
+        }
+      },
       "screenshots": [
         {
           "src": "/assets/games/royalmade-megastar/hero-wide.webp",
@@ -654,8 +724,8 @@
         }
       ],
       "description": {
-        "en": "Make them royal.\n\nRun a talent agency and raise ordinary artists into megastars. Scout talent, book gigs, manage the headlines, and outplay rival agencies.\n\nComing soon to Steam.\n",
-        "zh": "让他们成为巨星。\n\n经营一家艺人经纪公司，把普通艺人捧成顶流巨星：发掘新人、接通告、操盘热搜舆论，并在竞争中击败对手公司。\n\nSteam 即将推出。\n"
+        "en": "Make them royal.\n\nRun a talent agency and raise ordinary artists into megastars. Scout talent, book gigs, manage the headlines, and outplay rival agencies.\n\nFree to try. Coming soon to Steam.\n",
+        "zh": "让他们成为巨星。\n\n经营一家艺人经纪公司，把普通艺人捧成顶流巨星：发掘新人、接通告、操盘热搜舆论，并在竞争中击败对手公司。\n\n免费试玩。Steam 即将推出。\n"
       }
     }
   ]
