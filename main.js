@@ -108,11 +108,18 @@
     return catalogPromise;
   }
 
+  function appleSoon(game) {
+    return (game.stores || []).some(function (store) {
+      return store.id === "app_store" && store.state === "coming_soon";
+    });
+  }
+
   function filtersOf(game) {
     var list = [];
     if (game.category === "mobile" || game.category === "both") list.push("mobile");
     if (game.category === "pc" || game.category === "both") list.push("pc");
-    list.push(game.status === "live" ? "live" : "soon");
+    if (game.status === "live") list.push("live");
+    if (game.status !== "live" || appleSoon(game)) list.push("soon");
     return list;
   }
 
@@ -186,12 +193,20 @@
     }).join("");
   }
 
-  function livePlayUrl(game) {
+  function liveStoreUrl(game, id) {
     var href = "";
     (game.stores || []).forEach(function (store) {
-      if (store.id === "google_play" && store.state === "live" && safeUrl(store.url)) href = store.url;
+      if (store.id === id && store.state === "live" && safeUrl(store.url)) href = store.url;
     });
     return href;
+  }
+
+  function livePlayUrl(game) {
+    return liveStoreUrl(game, "google_play");
+  }
+
+  function liveAppStoreUrl(game) {
+    return liveStoreUrl(game, "app_store");
   }
 
   function playOnlyLive(game) {
@@ -216,6 +231,7 @@
   }
 
   function platformLabel(game) {
+    if (game.category === "both") return '<span class="t-en">PC · Steam · Mobile</span><span class="t-zh">PC · Steam · 移动平台</span>';
     if (game.category === "pc") return '<span class="t-en">PC · Steam</span><span class="t-zh">PC · Steam</span>';
     return '<span class="t-en">Mobile</span><span class="t-zh">移动平台</span>';
   }
@@ -304,8 +320,8 @@
     if (combined) return combined;
     var store = appStoreSoon(game);
     if (!store) return "";
-    var en = (store.label && store.label.en) || "Coming soon on the App Store";
-    var zh = (store.label && store.label.zh) || "即将登陆 App Store";
+    var en = (store.label && store.label.en) || "App Store Coming Soon";
+    var zh = (store.label && store.label.zh) || "App Store 即将上线";
     return note(en, zh);
   }
 
@@ -341,22 +357,32 @@
   }
 
   function isMobileGame(game) {
-    return game.slug !== "royalmade-megastar" && game.category !== "pc";
+    return game.category === "mobile" || game.category === "both";
+  }
+
+  function storeActionLinks(game, small) {
+    var cls = small ? " btn-small" : "";
+    var html = "";
+    var playHref = livePlayUrl(game);
+    var appleHref = liveAppStoreUrl(game);
+    if (playHref) {
+      var moon = game.slug === "moonlamp-atelier" ? " data-moonlamp-play" : "";
+      html += '<a class="btn btn-brass' + cls + '"' + moon + ' href="' + esc(playHref) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Google Play</span><span class="t-zh">Google Play</span></a>';
+    }
+    if (appleHref) {
+      html += '<a class="btn btn-ghost' + cls + '" href="' + esc(appleHref) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">App Store</span><span class="t-zh">App Store</span></a>';
+    }
+    html += appStoreNote(game);
+    return html;
   }
 
   function card(game, index) {
     var filters = filtersOf(game).join(" ");
-    var feature = game.slug === "moonlamp-atelier" ? " is-feature" : "";
+    var feature = game.slug === "calendula-sweets" ? " is-feature" : "";
     var num = String(index + 1).padStart(2, "0");
     var href = safeUrl(game.pagePath);
-    var playHref = livePlayUrl(game);
-    var play = "";
-    if (playHref) {
-      var moon = game.slug === "moonlamp-atelier" ? " data-moonlamp-play" : "";
-      play = '<a class="btn btn-brass btn-small"' + moon + ' href="' + esc(playHref) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a>';
-    }
-    var note = appStoreNote(game);
-    var actions = (play || note) ? '<div class="card-actions">' + play + note + "</div>" : "";
+    var actionsHtml = storeActionLinks(game, true);
+    var actions = actionsHtml ? '<div class="card-actions">' + actionsHtml + "</div>" : "";
     return '<article class="game-card' + feature + '" data-filters="' + esc(filters) + '" data-slug="' + esc(game.slug) + '" data-orient="' + esc(game.orientation) + '" id="' + esc(game.slug) + '">' +
       '<a class="card-media" href="' + esc(href) + '"><img src="' + esc(safeUrl(game.hero)) + '" width="' + Number(game.heroWidth) + '" height="' + Number(game.heroHeight) + '" alt="' + esc(game.heroAlt.en) + '" data-alt-en="' + esc(game.heroAlt.en) + '" data-alt-zh="' + esc(game.heroAlt.zh) + '"></a>' +
       '<div class="card-body"><div class="card-kicker"><span class="idx">' + num + "</span>" + badge(game) + '<span class="platform">' + platformLabel(game) + "</span></div>" +
@@ -396,7 +422,7 @@
       var filters = (cardEl.getAttribute("data-filters") || "").split(/\s+/);
       var ok = name === "all" || filters.indexOf(name) !== -1;
       cardEl.hidden = !ok;
-      var feature = cardEl.getAttribute("data-slug") === "moonlamp-atelier" && ok && (name === "all" || name === "live");
+      var feature = cardEl.getAttribute("data-slug") === "calendula-sweets" && ok && (name === "all" || name === "live");
       cardEl.classList.toggle("is-feature", feature);
       if (ok) shown += 1;
     });
@@ -429,11 +455,8 @@
     $all(".listing-trailer", host).forEach(function (spot) {
       var slug = spot.getAttribute("data-slug") || "";
       var hide;
-      if (slug === "royalmade-megastar") hide = filter === "live";
-      else {
-        var cardEl = document.querySelector('.game-card[data-slug="' + slug + '"]');
-        hide = !cardEl || cardEl.hidden;
-      }
+      var cardEl = document.querySelector('.game-card[data-slug="' + slug + '"]');
+      hide = !cardEl || cardEl.hidden;
       spot.hidden = hide;
       if (!hide) any = true;
     });
@@ -444,8 +467,6 @@
     var host = $("#catalog");
     if (!host) return;
     var mobile = games.filter(isMobileGame).sort(function (a, b) {
-      if (a.slug === "moonlamp-atelier") return -1;
-      if (b.slug === "moonlamp-atelier") return 1;
       return a.order - b.order;
     });
     host.innerHTML = mobile.map(card).join("");
@@ -457,8 +478,9 @@
     syncSpotlight(games);
     var counts = { all: mobile.length, live: 0, soon: 0 };
     mobile.forEach(function (game) {
-      if (game.status === "live") counts.live += 1;
-      else counts.soon += 1;
+      var filters = filtersOf(game);
+      if (filters.indexOf("live") !== -1) counts.live += 1;
+      if (filters.indexOf("soon") !== -1) counts.soon += 1;
     });
     $all("[data-count]").forEach(function (node) {
       node.textContent = counts[node.getAttribute("data-count")] || 0;
@@ -558,6 +580,7 @@
       ? '<p class="royalmade-theme"><span class="t-en">Build the Next Internet Megastar</span><span class="t-zh">打造网络明星</span></p>'
       : "";
     var privacy = safeUrl(game.privacyPath) || "/privacy";
+    var terms = safeUrl(game.termsPath);
     var series = safeUrl(game.seriesPath);
     var shots = game.screenshots.map(function (shot, index) {
       return '<button type="button" class="shot" data-index="' + index + '"><img src="' + esc(safeUrl(shot.src)) + '" width="' + Number(shot.width) + '" height="' + Number(shot.height) + '" alt="' + esc(shot.alt.en) + '" data-alt-en="' + esc(shot.alt.en) + '" data-alt-zh="' + esc(shot.alt.zh) + '"></button>';
@@ -577,7 +600,9 @@
       '<p class="lede"><span class="t-en">' + esc(game.subtitle.en) + '</span><span class="t-zh">' + esc(game.subtitle.zh) + "</span></p>" +
       tags(game) +
       '<div class="store-row">' + storeButtons(game) + "</div>" +
-      '<p class="detail-links"><a href="' + esc(privacy) + '"><span class="t-en">Privacy policy</span><span class="t-zh">隐私政策</span></a><a href="/support/"><span class="t-en">Support</span><span class="t-zh">支持</span></a>' +
+      '<p class="detail-links"><a href="' + esc(privacy) + '"><span class="t-en">Privacy policy</span><span class="t-zh">隐私政策</span></a>' +
+      (terms ? '<a href="' + esc(terms) + '"><span class="t-en">Terms of use</span><span class="t-zh">使用条款</span></a>' : "") +
+      '<a href="/support/"><span class="t-en">Support</span><span class="t-zh">支持</span></a>' +
       (series ? '<a href="' + esc(series) + '"><span class="t-en">Series page</span><span class="t-zh">系列页面</span></a>' : "") +
       "</p></div>" + media + "</div>" +
       '<div class="detail-body"><div class="t-en synopsis">' + renderCopy(game.description.en) + '</div><div class="t-zh synopsis">' + renderCopy(game.description.zh) + "</div></div>" +
@@ -589,11 +614,13 @@
 
   function syncGameJsonLd(game) {
     var play = livePlayUrl(game);
+    var apple = liveAppStoreUrl(game);
     var videoId = trailerId(game);
     var node = document.getElementById("game-jsonld");
-    if (!play && !videoId && !node) return;
+    if (!play && !apple && !videoId && !node) return;
     var desc = String((game.tagline && game.tagline.en) || "").trim();
     if (play && desc.indexOf("Google Play") === -1) desc += " Available now on Google Play.";
+    if (apple && desc.indexOf("App Store") === -1) desc += " Available now on the App Store.";
     var data = {
       "@context": "https://schema.org",
       "@type": "MobileApplication",
@@ -603,7 +630,7 @@
       "url": "https://primeleague.net" + game.pagePath,
       "image": "https://primeleague.net" + game.hero,
       "applicationCategory": "GameApplication",
-      "operatingSystem": "Android",
+      "operatingSystem": apple ? "Android, iOS" : "Android",
       "author": {
         "@type": "Organization",
         "name": "PRIME LEAGUE LLC",
@@ -619,7 +646,11 @@
     if (play) {
       data.installUrl = play;
       data.downloadUrl = play;
-      data.sameAs = play;
+      data.sameAs = apple ? [play, apple] : play;
+    } else if (apple) {
+      data.installUrl = apple;
+      data.downloadUrl = apple;
+      data.sameAs = apple;
     }
     if (videoId) {
       var videoTitle = (game.trailer.title && game.trailer.title.en) || (game.title.en + " — Official Trailer");
@@ -863,11 +894,17 @@
   }
 
   var RAIL_GLOW = {
-    "moonlamp-atelier": "rgba(224, 160, 70, 0.45)",
-    "tide-pawn": "rgba(80, 140, 160, 0.4)",
+    "calendula-sweets": "rgba(220, 140, 160, 0.4)",
     "funny-farm-heist": "rgba(90, 180, 90, 0.35)",
+    "dawn-market": "rgba(230, 170, 90, 0.4)",
+    "lantern-loop": "rgba(120, 90, 210, 0.4)",
+    "quilt-blocks": "rgba(220, 110, 90, 0.38)",
+    "tea-garden-tiles": "rgba(90, 160, 120, 0.38)",
+    "lighthouse-keep": "rgba(80, 120, 190, 0.4)",
+    "tide-pawn": "rgba(80, 140, 160, 0.4)",
+    "moonlamp-atelier": "rgba(224, 160, 70, 0.45)",
     "squad-z": "rgba(80, 200, 140, 0.35)",
-    "calendula-sweets": "rgba(220, 140, 160, 0.4)"
+    "royalmade-megastar": "rgba(224, 178, 106, 0.4)"
   };
 
   function initMobileRail(games) {
@@ -877,12 +914,7 @@
     var mobile = games.filter(isMobileGame);
     var index = 0;
     function playLink(game) {
-      var href = "";
-      game.stores.forEach(function (store) {
-        if (store.id === "google_play" && store.state === "live" && safeUrl(store.url)) href = store.url;
-      });
-      if (!href) return "";
-      return '<a class="btn btn-brass btn-small" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"><span class="t-en">Get it on Google Play</span><span class="t-zh">前往 Google Play</span></a>';
+      return storeActionLinks(game, true);
     }
     function render() {
       var game = mobile[index];
@@ -892,7 +924,7 @@
         '<h3><span class="t-en">' + esc(game.title.en) + '</span><span class="t-zh">' + esc(game.title.zh) + '</span></h3>' +
         '<p class="card-sub"><span class="t-en">' + esc(game.title.zh) + '</span><span class="t-zh">' + esc(game.title.en) + '</span></p>' +
         '<p class="card-tagline"><span class="t-en">' + esc(game.tagline.en) + '</span><span class="t-zh">' + esc(game.tagline.zh) + '</span></p>' +
-        '<div class="hero-actions">' + playLink(game) + appStoreNote(game) +
+        '<div class="hero-actions">' + playLink(game) +
         '<a class="btn btn-ghost btn-small" href="' + esc(safeUrl(game.pagePath)) + '"><span class="t-en">Details</span><span class="t-zh">详情</span></a></div></div></article>';
       dock.innerHTML = mobile.map(function (item, i) {
         return '<button type="button" class="dock-pill' + (i === index ? " is-on" : "") + '" data-dock="' + i + '"><img src="' + esc(safeUrl(item.icon)) + '" alt=""><span class="t-en">' + esc(item.title.en) + '</span><span class="t-zh">' + esc(item.title.zh) + "</span></button>";
