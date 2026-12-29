@@ -8,39 +8,37 @@
   },
   "games": [
     {
-      "slug": "moonlamp-atelier",
+      "slug": "calendula-sweets",
       "order": 1,
       "title": {
-        "en": "Moonlamp Atelier",
-        "zh": "月灯工坊"
+        "en": "Calendula Sweets",
+        "zh": "金盏点心"
       },
       "fullTitle": {
-        "en": "Moonlamp Atelier",
-        "zh": "月灯工坊"
+        "en": "Calendula Sweets",
+        "zh": "金盏点心"
       },
       "subtitle": {
-        "en": "Aim, bounce, merge the lamps",
-        "zh": "瞄准、弹射、合成灯笼"
+        "en": "Shaped-tray logic puzzles",
+        "zh": "会变形的托盘逻辑谜题"
       },
       "tagline": {
-        "en": "Aim glowing lamps, bank them off bamboo and paper, and merge twins into brighter lanterns — 13 hand-crafted rooms across four lantern festivals.",
-        "zh": "瞄准发光的灯，借竹排、纸网、油纸伞弹射，让同款相碰合成更亮的灯——四种灯会文化、13 间手作工坊。"
+        "en": "A puzzle where the tray's shape changes the deductions, and every order restores Grandma's terrace.",
+        "zh": "托盘的形状会改变推理的思路，每完成一单，就修好奶奶露台的一角。"
       },
       "tags": {
         "en": [
-          "Physics puzzle",
-          "Merge",
-          "Cozy",
-          "Offline",
-          "13 rooms",
+          "Logic puzzle",
+          "Shaped trays",
+          "Daily puzzle",
+          "Cozy bakery",
           "6 languages"
         ],
         "zh": [
-          "物理益智",
-          "合成",
-          "治愈",
-          "可离线",
-          "13 间工坊",
+          "逻辑解谜",
+          "异形托盘",
+          "每日一题",
+          "治愈甜品铺",
           "六种语言"
         ]
       },
@@ -51,215 +49,82 @@
         {
           "id": "google_play",
           "state": "live",
-          "url": "https://play.google.com/store/apps/details?id=com.primeleague.moonlampatelier",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.calendulasweets",
           "label": {
-            "en": "Available on Google Play",
-            "zh": "已在 Google Play 上线"
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
           }
         },
         {
           "id": "app_store",
-          "state": "coming_soon",
-          "url": null,
+          "state": "live",
+          "url": "https://apps.apple.com/app/id6847487701",
           "label": {
-            "en": "Coming soon on the App Store",
-            "zh": "即将登陆 App Store"
+            "en": "Get it on the App Store",
+            "zh": "前往 App Store"
           }
         }
       ],
-      "privacyPath": "/privacy/moonlamp-atelier/",
+      "privacyPath": "/privacy/calendula-sweets/",
       "seriesPath": null,
-      "pagePath": "/games/moonlamp-atelier/",
-      "hero": "/assets/games/moonlamp-atelier/keyart.webp",
+      "pagePath": "/games/calendula-sweets/",
+      "hero": "/assets/games/calendula-sweets/keyart.webp",
       "heroWidth": 1200,
       "heroHeight": 2601,
       "heroAlt": {
-        "en": "Moonlamp Atelier — Key art",
-        "zh": "月灯工坊 — 主视觉"
+        "en": "Calendula Sweets — Key art",
+        "zh": "金盏点心 — 主视觉"
       },
-      "icon": "/assets/games/moonlamp-atelier/icon-512.webp",
+      "icon": "/assets/games/calendula-sweets/icon-512.webp",
       "trailer": {
-        "id": "h3pViGeBz2I",
+        "id": "TaIwNJDXso8",
         "label": {
           "en": "Official Trailer",
           "zh": "官方预告片"
         },
         "title": {
-          "en": "Moonlamp Atelier — Official Trailer",
-          "zh": "月灯工坊 — 官方预告片"
+          "en": "Calendula Sweets — Official Trailer",
+          "zh": "金盏点心 — 官方预告片"
         }
       },
       "screenshots": [
         {
-          "src": "/assets/games/moonlamp-atelier/shot-1-title.webp",
+          "src": "/assets/games/calendula-sweets/shot-1-menu.webp",
           "width": 1200,
-          "height": 2607,
+          "height": 2601,
           "alt": {
-            "en": "Moonlamp Atelier — Title screen",
-            "zh": "月灯工坊 — 标题画面"
+            "en": "Calendula Sweets — Menu",
+            "zh": "金盏点心 — 菜单"
           }
         },
         {
-          "src": "/assets/games/moonlamp-atelier/shot-2-merge.webp",
+          "src": "/assets/games/calendula-sweets/shot-2-heart-tray.webp",
           "width": 1200,
-          "height": 2607,
+          "height": 2601,
           "alt": {
-            "en": "Moonlamp Atelier — Merging lamps",
-            "zh": "月灯工坊 — 合成灯笼"
+            "en": "Calendula Sweets — Heart-shaped tray",
+            "zh": "金盏点心 — 心形托盘"
           }
         },
         {
-          "src": "/assets/games/moonlamp-atelier/shot-3-combo.webp",
+          "src": "/assets/games/calendula-sweets/shot-3-terrace.webp",
           "width": 1200,
-          "height": 2607,
+          "height": 2601,
           "alt": {
-            "en": "Moonlamp Atelier — A combo",
-            "zh": "月灯工坊 — 连击"
-          }
-        },
-        {
-          "src": "/assets/games/moonlamp-atelier/shot-4-room-clear.webp",
-          "width": 1200,
-          "height": 2607,
-          "alt": {
-            "en": "Moonlamp Atelier — Cleared room",
-            "zh": "月灯工坊 — 通关"
+            "en": "Calendula Sweets — The terrace",
+            "zh": "金盏点心 — 露台"
           }
         }
       ],
       "description": {
-        "en": "Aunt Heng has left you her lamp workshop. Light it room by room so the moon-lamp boat reaches the Thousand Lamps Night.\n\nDrag the lamp hanger, read the aim guide and drop: a falling lamp merges only when it touches its twin. Bank shots off planks, rafts, paper umbrellas and nets; plan with the next lamp; keep the pile under the danger line and make every lamp in the basket count.\n\n• 13 rooms across China, Japan, Korea and Vietnam, plus the Thousand Lamps Night finale — every room adds something new: wet washi lamps, paper nets that tear, firework merges, lotus-petal lamps, a stream, a balance scale, silk frames, a river of flower lamps and a rising boat.\n• An honest aim guide: it shows the bounces and where a moving raft will be when your lamp gets there; the gold ring only appears when the merge is sure.\n• Three stars per room, a signature-shot challenge for every room, and a skill tree that changes the rules.\n• Fast settle option, three save slots, six languages.\n• The whole game is free — all 13 rooms. A short ad plays between rooms now and then; remove ads with a single one-time purchase if you like. Plays offline.\n\nContains ads · In-app purchase (Remove Ads)\n",
-        "zh": "蘅姨把灯坊交给了你。一间间点亮工坊，让月灯船赶上千灯夜。\n\n拖动挂灯架、看瞄准线、放灯：落下的灯只有碰到同款才会合成。借木架、竹排、油纸伞、纸网弹射；看好「下一盏」再出手；别让灯堆过警戒线，灯篮里的每一盏都要用好。\n\n• 中国、日本、韩国、越南四章 13 间，外加终章「千灯夜」——每间都有新东西：湿和纸灯、会破的纸网、烟花合成、莲瓣灯、水流、秤盘弹架、丝灯骨架、漂流花灯、升起的月灯船。\n• 诚实的瞄准线：显示反弹，也显示竹排在灯落到时的位置；只有确定会合成才出现金圈。\n• 每间三颗星、每间一个招牌一击挑战、改变规则的技艺树。\n• 快速落定选项、三个存档位、六种语言。\n• 整个游戏免费，13 间全部可玩。房间之间偶尔播放一段短广告；想去除广告，一次性购买即可。可离线游玩。\n\n含广告 · 提供应用内购买（去除广告）\n"
-      }
-    },
-    {
-      "slug": "tide-pawn",
-      "order": 2,
-      "title": {
-        "en": "Tide Pawn",
-        "zh": "涨潮当铺"
+        "en": "A puzzle where the tray's shape changes the deductions, and every order restores Grandma's terrace.\n\nThe rules fit on a napkin: one sweet in every row, every column and every colour zone, and no two sweets may touch,\nnot even diagonally. Then the trays change shape. A heart has short rows at its top, a flower has a bare centre, a\ncut-out corner or a hole in the middle leaves a row with only a few cups — and the deduction that worked a moment ago\nneeds a new idea. Every puzzle has exactly one solution and is solved by logic alone.\n",
+        "zh": "托盘的形状会改变推理的思路，每完成一单，就修好奶奶露台的一角。\n\n规则一张餐巾纸就写得下：每行、每列、每个颜色区各放一枚点心，点心之间不能挨着，斜角也不行。然后，托盘开始变形：心形托盘顶上的几行特别短，花形托盘中间是空的，缺角、中间挖洞的托盘会让某一行只剩几格——刚刚还管用的推理，马上就需要新思路。每道题都只有唯一解，全凭推理就能解开。\n"
       },
-      "fullTitle": {
-        "en": "Tide Pawn: Harbour Pawnshop",
-        "zh": "涨潮当铺"
-      },
-      "subtitle": {
-        "en": "Appraise, haggle, pay the tide",
-        "zh": "雨夜港口的当铺：鉴定·砍价·典当"
-      },
-      "tagline": {
-        "en": "Appraise antiques under the lamp, haggle with sailors and smugglers, lend against pawn tickets — and pay the tide fee every seventh night, or the water takes the shop.",
-        "zh": "在雨夜的港口经营一间当铺：灯下鉴定古物，跟水手和走私客砍价，收当放款——每七夜交上潮位费，否则潮水收走铺子。"
-      },
-      "tags": {
-        "en": [
-          "Narrative sim",
-          "Appraise & haggle",
-          "Mystery",
-          "Rainy harbour",
-          "5 endings",
-          "6 languages"
-        ],
-        "zh": [
-          "剧情经营",
-          "鉴定砍价",
-          "悬疑",
-          "雨夜港口",
-          "5 个结局",
-          "六种语言"
-        ]
-      },
-      "orientation": "landscape",
-      "category": "mobile",
-      "status": "coming_soon",
-      "stores": [
-        {
-          "id": "google_play",
-          "state": "coming_soon",
-          "url": null,
-          "label": {
-            "en": "Coming soon to Google Play & the App Store",
-            "zh": "即将登陆 Google Play 与 App Store"
-          }
-        },
-        {
-          "id": "app_store",
-          "state": "coming_soon",
-          "url": null,
-          "label": {
-            "en": "Coming soon to Google Play & the App Store",
-            "zh": "即将登陆 Google Play 与 App Store"
-          }
-        }
-      ],
-      "privacyPath": "/privacy/tide-pawn/",
-      "seriesPath": null,
-      "pagePath": "/games/tide-pawn/",
-      "hero": "/assets/games/tide-pawn/shot-1-title.webp",
-      "heroWidth": 1600,
-      "heroHeight": 736,
-      "heroAlt": {
-        "en": "Tide Pawn — Title screen",
-        "zh": "涨潮当铺 — 标题画面"
-      },
-      "icon": "/assets/games/tide-pawn/icon-512.webp",
-      "trailer": {
-        "id": "Rw_ZjY4Wm6w",
-        "label": {
-          "en": "Official Trailer",
-          "zh": "官方预告片"
-        },
-        "title": {
-          "en": "Tide Pawn: Harbour Pawnshop — Official Trailer",
-          "zh": "涨潮当铺 — 官方预告片"
-        }
-      },
-      "screenshots": [
-        {
-          "src": "/assets/games/tide-pawn/shot-1-title.webp",
-          "width": 1600,
-          "height": 736,
-          "alt": {
-            "en": "Tide Pawn — Title screen",
-            "zh": "涨潮当铺 — 标题画面"
-          }
-        },
-        {
-          "src": "/assets/games/tide-pawn/shot-2-appraise.webp",
-          "width": 1600,
-          "height": 736,
-          "alt": {
-            "en": "Tide Pawn — Appraising an object",
-            "zh": "涨潮当铺 — 鉴定"
-          }
-        },
-        {
-          "src": "/assets/games/tide-pawn/shot-3-haggle.webp",
-          "width": 1600,
-          "height": 736,
-          "alt": {
-            "en": "Tide Pawn — Haggling",
-            "zh": "涨潮当铺 — 砍价"
-          }
-        },
-        {
-          "src": "/assets/games/tide-pawn/shot-4-customs.webp",
-          "width": 1600,
-          "height": 736,
-          "alt": {
-            "en": "Tide Pawn — The harbour at night",
-            "zh": "涨潮当铺 — 夜色港口"
-          }
-        }
-      ],
-      "description": {
-        "en": "The water climbs one step up Low Street every year. You have taken over Old Kang's pawnshop. He vanished eleven months ago and left nine empty brass slots under the counter and a note: Keep the lamp lit.\n\nTide Pawn is a story game about a small pawnshop on a rainy harbour, played one night at a time.\n\nAPPRAISE\nTurn every piece under the lamp and drag the loupe over it: worn maker's plates, new screws on an old instrument, too-fresh marks on a pearl clasp. Genuine, repaired, fake or stolen: the same kind of object is not always the same answer. What you find goes into your notebook.\n\nHAGGLE\nSailors, widows, collectors and undercover customs men all have a price and a temper. Push too hard and they walk; take the first price and you lose money.\n\nLEND\nAt the pledge counter you lend against a piece, set your terms, and hope the owner comes back for it.\n\nPAY THE TIDE FEE\nMr. Gu collects every seventh night. There is upkeep every morning, a fine for stolen goods and a refund for every fake you sold. If the till comes up short, the tide takes the shop.\n\nCHOOSE\nRedeem Kang's nine pawn tickets and the pages hidden in them, help an old sailor's sick captain, hide a crate for Mr. Gu or refuse him, inspect crates on the quay at night, and decide who gets the ledger on the night of the high tide.\n\n- 21 nights over three weeks, 5 endings, about two and a half hours for a first run\n- A guided first night that teaches every part of the counter\n- Made for touch: tap and drag, long-press for details, large buttons, text size up to 140 %\n- Six languages: English, 简体中文, 繁體中文, 日本語, 한국어, Español\n- Your progress is saved automatically, also when you switch apps\n\nFREE TO PLAY, WITH ADS\nThe whole game is free. From the third night on, a short ad may play after a night's ledger is closed, never in the middle of a night. A single one-time in-app purchase removes the ads for good. There is nothing else to buy.\n\nOn iPhone, the ads can be removed in Settings → Remove ads, and a purchase made before (or on another device with the same Apple Account) comes back with Settings → Restore purchase. No account or sign-in is needed to play.\n",
-        "zh": "下街的水，一年涨一级台阶。你接手了康老的当铺。他十一个月前不见了，只在柜台下留下九个擦得干干净净的空铜格，和一张字条：「灯别灭。」\n\n《涨潮当铺》是一个关于雨夜港口小当铺的故事游戏，一夜一夜地玩。\n\n鉴定\n把每件货放到灯下，拖动放大镜细看：磨损的铭牌、老仪器上的新螺丝、珍珠扣上太新的划痕。真品、修过、仿品还是来路不正——同一种东西，答案未必相同。看到的线索都会记进手帐。\n\n砍价\n水手、寡妇、藏家、便衣海关，各有底价和脾气。压得太狠客人会走，照单全收就要亏。\n\n典当\n在当票柜台借钱给客人、定下条件，等他们回来赎。\n\n交潮位费\n顾先生每七夜来收一次。每天早上有开销，收了赃物要罚，卖了假货要退钱。钱不够，潮水就收走这间铺子。\n\n抉择\n赎回康老的九张当票和夹在里面的账页，帮老水手给船长买药，替顾先生藏箱子或拒绝他，夜里去码头验货，在大潮那夜决定康老的账交给谁。\n\n- 三周 21 夜、5 种结局，初次通关约两个半小时\n- 开张头一夜有手把手教学，柜台上的每样东西都会教到\n- 为触屏而做：点按与拖动，长按看说明，按钮够大，文字最大 140%\n- 六种语言：简体中文、繁體中文、English、日本語、한국어、Español\n- 自动存档，切换到别的应用也不会丢进度\n\n免费游玩，含广告\n整个游戏免费。从第三夜起，每晚账本合上之后可能会播放一段短广告，绝不会在夜里中途出现。一次性内购即可永久去除广告，除此之外没有任何付费内容。\n\n在 iPhone 上，可在「设置 → 去除广告」中购买去除广告；以前买过（或在同一 Apple 账户的其他设备上买过），可在「设置 → 恢复购买」中找回。游玩无需注册或登录。\n"
-      }
+      "termsPath": "/terms/calendula-sweets/"
     },
     {
       "slug": "funny-farm-heist",
-      "order": 3,
+      "order": 2,
       "title": {
         "en": "Funny Farm Heist",
         "zh": "趣味农场大劫案"
@@ -309,11 +174,11 @@
         },
         {
           "id": "app_store",
-          "state": "coming_soon",
-          "url": null,
+          "state": "live",
+          "url": "https://apps.apple.com/app/id6847487622",
           "label": {
-            "en": "Coming soon on the App Store",
-            "zh": "即将登陆 App Store"
+            "en": "Get it on the App Store",
+            "zh": "前往 App Store"
           }
         }
       ],
@@ -380,11 +245,829 @@
       "description": {
         "en": "Sneak into the farm, scoop up chicks, ducks and piglets, and race them home before the farmer catches you!\n\nFunny Farm Heist is a cute, bite-sized 3D stealth-and-chase game. Drag to move, grab animals by running into them, and boost away when the farmer and his dog give chase. Hop in your getaway truck at the exit to clear the farm.\n\nFEWER ADS, MORE PLAYING\n• No ads during a level - ever.\n• No ads in your first levels while you learn the game.\n• No ad right after you get caught and retry.\n• Short breaks only between levels, and never back-to-back.\n• Want zero interruptions? One small purchase removes all forced ads for good.\n• Bonus ads are always optional - watch only if you want double coins or one more try.\n\nFEATURES\n• 22 hand-made levels across 5 chapters: Chick Farm, Duck Pond, Big Barn, Meadow Ranch and Mr. Gold's Castle\n• Boss showdowns at the end of every chapter\n• Golden chicks, ducks and piglets worth extra coins\n• Upgrade your bag and your speed, then dress up in cute hats from the wardrobe\n• Safe zones, tall grass and mud to outsmart the farmers\n• Bright, rounded cartoon art, lively music and sound effects\n• Plays offline - no account needed\n• Available in English, Español, 日本語, 한국어, 简体中文 and 繁體中文\n\nCan you pull off the biggest heist on the farm?\n",
         "zh": "溜进农场，抓走小鸡、鸭子和小猪，在农夫抓到你之前把它们带回家！\n\n《趣味农场大劫案》是一款可爱、轻松的 3D 潜行追逐小游戏。拖动即可移动，碰到动物就能抓起来，农夫和他的狗追来时加速逃跑。跳上出口处的逃跑卡车，就能通关！\n\n广告更少，玩得更爽\n• 关卡进行中绝不插广告。\n• 刚开始学玩的前几关没有广告。\n• 被抓后重试时不会立刻弹广告。\n• 只在关卡之间短暂出现，且不会连续出现。\n• 想要零打扰？一次小额购买即可永久去除强制广告。\n• 奖励广告永远可选——只在你想要双倍金币或再来一次时观看。\n\n游戏特色\n• 5 个章节、22 个精心设计的关卡：小鸡农场、鸭子池塘、大谷仓、草地牧场和金先生的城堡\n• 每章结尾都有 Boss 对决\n• 金色小鸡、鸭子和小猪，额外金币拿不停\n• 升级背包和速度，再从衣橱里挑选可爱帽子\n• 利用安全区、高草丛和泥地甩开农夫\n• 明亮圆润的卡通画风，欢快的音乐和音效\n• 支持离线游玩，无需账号\n• 支持 English、Español、日本語、한국어、简体中文 和 繁體中文\n\n你能完成农场里最大的劫案吗？\n"
+      },
+      "termsPath": "/terms/funny-farm-heist/"
+    },
+    {
+      "slug": "dawn-market",
+      "order": 3,
+      "title": {
+        "en": "Dawn Market",
+        "zh": "晨光小铺"
+      },
+      "fullTitle": {
+        "en": "Dawn Market: Merge Town",
+        "zh": "晨光小铺：合成小镇"
+      },
+      "subtitle": {
+        "en": "Merge goods, fill orders, restore the street",
+        "zh": "合成好物，完成订单，修好老街"
+      },
+      "tagline": {
+        "en": "Tap the oven and flower cart, merge treats, fill neighbours' orders, and bring the old street back to life.",
+        "zh": "点开烤箱和花车，合成面包、鲜花和好茶，帮邻居完成订单，把老街一间间修好。"
+      },
+      "tags": {
+        "en": [
+          "Merge",
+          "Town restore",
+          "Orders",
+          "Offline",
+          "7 languages"
+        ],
+        "zh": [
+          "合成",
+          "小镇翻修",
+          "订单",
+          "可离线",
+          "七种语言"
+        ]
+      },
+      "orientation": "portrait",
+      "category": "mobile",
+      "status": "live",
+      "stores": [
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.dawnmarket",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "live",
+          "url": "https://apps.apple.com/app/id6848381763",
+          "label": {
+            "en": "Get it on the App Store",
+            "zh": "前往 App Store"
+          }
+        }
+      ],
+      "privacyPath": "/dawnmarket/privacy",
+      "termsPath": "/dawnmarket/terms",
+      "seriesPath": null,
+      "pagePath": "/games/dawn-market/",
+      "hero": "/assets/games/dawn-market/shot-1.webp",
+      "heroWidth": 1287,
+      "heroHeight": 2796,
+      "heroAlt": {
+        "en": "Dawn Market — Screenshot",
+        "zh": "晨光小铺 — 画面"
+      },
+      "icon": "/assets/games/dawn-market/icon-512.webp",
+      "screenshots": [
+        {
+          "src": "/assets/games/dawn-market/shot-1.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Dawn Market — Screenshot 1",
+            "zh": "晨光小铺 — 画面 1"
+          }
+        },
+        {
+          "src": "/assets/games/dawn-market/shot-2.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Dawn Market — Screenshot 2",
+            "zh": "晨光小铺 — 画面 2"
+          }
+        },
+        {
+          "src": "/assets/games/dawn-market/shot-3.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Dawn Market — Screenshot 3",
+            "zh": "晨光小铺 — 画面 3"
+          }
+        },
+        {
+          "src": "/assets/games/dawn-market/shot-4.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Dawn Market — Screenshot 4",
+            "zh": "晨光小铺 — 画面 4"
+          }
+        }
+      ],
+      "description": {
+        "en": "The old street is still asleep. Your little bakery is the first shop to open.\n\nIn Dawn Market, tap the oven, the flower cart or the kettle to make goods, then drag two of the same together to merge something better: wheat to flour, flour to dough, all the way to a layer cake. Neighbours drop by with orders. Fill them to earn stars, and spend stars to bring tired shops back to life: fresh paint, a new sign, an awning, flower boxes, string lights.\n\n• 8 item chains, 64 hand-drawn goods: bread, flowers, tea, tools, sewing, fruit, pottery, lights\n• 2 streets and 12 shops, 5 renovation steps each\n• 8 neighbours, each with their own tastes\n• Dawn hours, 6 to 9 am: generators recharge twice as fast\n• Crates with surprises, a daily market stall and a daily gift\n• No timers to beat, no energy walls, play as long as you like\n• Plays offline; reduce-motion and haptics settings\n\nFree to play with in-app purchases and optional reward videos you choose to watch. Morning Club is a monthly auto-renewing subscription you can cancel any time.\n",
+        "zh": "天刚亮，老街还睡着。你的小面包店是第一家开门的。\n\n在《晨光小铺》里，点一下烤箱、花车、茶壶就能做出东西，把两个一样的拖到一起合成更好的：小麦变面粉，面粉变面团，最后变成千层蛋糕。邻居们会来下订单，送上他们要的东西就能拿到星星，用星星把破旧的店铺一间间修好：刷墙、挂招牌、装遮阳篷、摆花箱、点亮串灯。\n\n• 8 条物品链，64 件手绘好物：面包、鲜花、茶点、工具、针线、水果、陶器、灯饰\n• 两条街、12 家店，每家 5 步翻修，看着老街一点点亮起来\n• 8 位性格各异的邻居，各有各的口味\n• 清晨 6 到 9 点\"晨光时段\"，生产器恢复加倍\n• 木箱里藏着惊喜，每天集市上新，每日礼物\n• 不赶时间，没有体力，想玩多久玩多久\n• 可离线玩，支持减少动效和震动开关\n\n免费游玩，含应用内购买和可选的激励视频（由你自己点开看，不会突然弹出）。\"晨光会员\"为每月自动续订，可随时取消。点开烤箱和花车，合成面包、鲜花和好茶，帮邻居完成订单，把老街一间间修好。\n"
       }
     },
     {
-      "slug": "squad-z",
+      "slug": "lantern-loop",
       "order": 4,
+      "title": {
+        "en": "Lantern Loop",
+        "zh": "萤灯环"
+      },
+      "fullTitle": {
+        "en": "Lantern Loop: Light Puzzle",
+        "zh": "萤灯环：点亮像素画"
+      },
+      "subtitle": {
+        "en": "Send glowlights round the loop",
+        "zh": "派灯灵绕圈，点亮像素画"
+      },
+      "tagline": {
+        "en": "Send glowing lanterns around the board and light up every pixel picture.",
+        "zh": "让小灯灵绕着画跑一圈，点亮同色灯块，完成每一幅像素画。"
+      },
+      "tags": {
+        "en": [
+          "Light puzzle",
+          "Pixel art",
+          "150 levels",
+          "Offline",
+          "7 languages"
+        ],
+        "zh": [
+          "点灯益智",
+          "像素画",
+          "150 关",
+          "可离线",
+          "七种语言"
+        ]
+      },
+      "orientation": "portrait",
+      "category": "mobile",
+      "status": "live",
+      "stores": [
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.lanternloop",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "live",
+          "url": "https://apps.apple.com/app/id6848393017",
+          "label": {
+            "en": "Get it on the App Store",
+            "zh": "前往 App Store"
+          }
+        }
+      ],
+      "privacyPath": "/lanternloop/privacy",
+      "termsPath": "/lanternloop/terms",
+      "seriesPath": null,
+      "pagePath": "/games/lantern-loop/",
+      "hero": "/assets/games/lantern-loop/shot-1.webp",
+      "heroWidth": 1287,
+      "heroHeight": 2796,
+      "heroAlt": {
+        "en": "Lantern Loop — Screenshot",
+        "zh": "萤灯环 — 画面"
+      },
+      "icon": "/assets/games/lantern-loop/icon-512.webp",
+      "screenshots": [
+        {
+          "src": "/assets/games/lantern-loop/shot-1.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lantern Loop — Screenshot 1",
+            "zh": "萤灯环 — 画面 1"
+          }
+        },
+        {
+          "src": "/assets/games/lantern-loop/shot-2.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lantern Loop — Screenshot 2",
+            "zh": "萤灯环 — 画面 2"
+          }
+        },
+        {
+          "src": "/assets/games/lantern-loop/shot-3.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lantern Loop — Screenshot 3",
+            "zh": "萤灯环 — 画面 3"
+          }
+        },
+        {
+          "src": "/assets/games/lantern-loop/shot-4.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lantern Loop — Screenshot 4",
+            "zh": "萤灯环 — 画面 4"
+          }
+        }
+      ],
+      "description": {
+        "en": "The night market is waking up, and the lanterns need you.\n\nTap a column to send a little glowing lantern spirit around the picture. As it circles, it shines inward and lights every matching tile in its path. Plan the order, keep the dock from filling up, and watch dark pixel art bloom into colour.\n\n• Easy to learn, surprisingly deep: beams stop at other colours, so every move matters\n• 150 hand-checked levels, then endless play\n• Collect 36 original pixel pictures in your album: koi, owls, lanterns, rockets and more\n• Cracked lantern tiles and stone blocks keep later levels fresh\n• Soothing generated music and soft sound effects\n• Colourblind mode with a symbol for every colour\n• Play offline, no timers, no lives\n• 7 languages, matched to your phone\n\nFree to play with optional ads and in-app purchases. Remove Ads is a one-time purchase.\n",
+        "zh": "夜市灯会开张了，灯笼们等你来点亮。\n\n点一列，派一只发光的小灯灵沿着画的外圈跑一圈。它一边跑一边向内照，点亮路上所有同色的灯块。安排好出场顺序，别让停靠位塞满，看着暗下来的像素画一点点亮起来。\n\n• 一学就会，越玩越有门道：光束碰到别的颜色就会停下\n• 150 个精心验证的关卡，之后还有无尽模式\n• 收集 36 幅原创像素画：锦鲤、猫头鹰、灯笼、火箭……\n• 裂纹灯笼块和石块，让后期关卡保持新鲜\n• 舒缓的生成式音乐和柔和音效\n• 色盲模式：每种颜色都有专属符号\n• 可离线玩，无倒计时，无体力\n• 7 种语言，跟随手机语言自动切换\n\n免费游玩，含可选广告和应用内购买。\"去广告\"一次购买永久有效。让小灯灵绕着画跑一圈，点亮同色灯块，完成每一幅像素画。\n"
+      }
+    },
+    {
+      "slug": "quilt-blocks",
+      "order": 5,
+      "title": {
+        "en": "Quilt Blocks",
+        "zh": "拼布方块"
+      },
+      "fullTitle": {
+        "en": "Quilt Blocks: Patchwork Puzzle",
+        "zh": "拼布方块：消除拼图"
+      },
+      "subtitle": {
+        "en": "Sew rows, clear lines, relax",
+        "zh": "缝好行列，轻松消除"
+      },
+      "tagline": {
+        "en": "Drag fabric blocks onto the board, clear rows and columns, and sew cozy quilts.",
+        "zh": "把布料方块拖到棋盘上，填满整行整列就消除，缝出一床床拼布被。"
+      },
+      "tags": {
+        "en": [
+          "Block puzzle",
+          "Patchwork",
+          "144 levels",
+          "Offline",
+          "7 languages"
+        ],
+        "zh": [
+          "方块消除",
+          "拼布",
+          "144 关",
+          "可离线",
+          "七种语言"
+        ]
+      },
+      "orientation": "portrait",
+      "category": "mobile",
+      "status": "live",
+      "stores": [
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.quiltblocks",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "live",
+          "url": "https://apps.apple.com/app/id6848381619",
+          "label": {
+            "en": "Get it on the App Store",
+            "zh": "前往 App Store"
+          }
+        }
+      ],
+      "privacyPath": "/quiltblocks/privacy",
+      "termsPath": "/quiltblocks/terms",
+      "seriesPath": null,
+      "pagePath": "/games/quilt-blocks/",
+      "hero": "/assets/games/quilt-blocks/shot-1.webp",
+      "heroWidth": 1287,
+      "heroHeight": 2796,
+      "heroAlt": {
+        "en": "Quilt Blocks — Screenshot",
+        "zh": "拼布方块 — 画面"
+      },
+      "icon": "/assets/games/quilt-blocks/icon-512.webp",
+      "screenshots": [
+        {
+          "src": "/assets/games/quilt-blocks/shot-1.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Quilt Blocks — Screenshot 1",
+            "zh": "拼布方块 — 画面 1"
+          }
+        },
+        {
+          "src": "/assets/games/quilt-blocks/shot-2.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Quilt Blocks — Screenshot 2",
+            "zh": "拼布方块 — 画面 2"
+          }
+        },
+        {
+          "src": "/assets/games/quilt-blocks/shot-3.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Quilt Blocks — Screenshot 3",
+            "zh": "拼布方块 — 画面 3"
+          }
+        },
+        {
+          "src": "/assets/games/quilt-blocks/shot-4.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Quilt Blocks — Screenshot 4",
+            "zh": "拼布方块 — 画面 4"
+          }
+        }
+      ],
+      "description": {
+        "en": "Grab a patch, find its spot, and watch the rows stitch away.\n\nQuilt Blocks is a cozy block puzzle. Drag fabric pieces onto an 8×8 cutting mat. Fill a row or a column and it's sewn up and cleared. Match the same fabric along a line for a seam bonus, chain clears for combos, and keep the board open as long as you can.\n\n• Easy to pick up, hard to put down: no timers, no lives, no rush\n• 144 adventure levels across 16 handmade quilts, each one tested to be beatable\n• Level goals keep it fresh: collect buttons, gather fabrics, reach a score\n• Seam bonus: line up 6 or more patches of one fabric for double points\n• Classic mode for endless high-score chasing\n• A new Daily Quilt every day\n• Shuffle and Seam Ripper boosters for tight spots\n• Every fabric has its own print, so colours are easy to tell apart\n• Play offline\n• 7 languages, matched to your phone\n\nFree to play with optional ads and in-app purchases. Remove Ads is a one-time purchase.\n",
+        "zh": "拿起一块布，找准位置，看着一整行被缝好、消掉。\n\n拼布方块是一款温馨的方块消除游戏。把布料方块拖到 8×8 的垫板上，填满一行或一列就会被缝好并清除。同一种布料连成一线还有\"接缝\"加分，连续消除打出连击，尽量让棋盘一直有空位。\n\n• 上手简单，停不下来：无倒计时、无体力、不催你\n• 冒险模式 144 关，16 床原创拼布被，每关都验证过能过\n• 关卡目标多样：收集纽扣、收集布料、达到分数\n• 接缝加分：一行里 6 块以上同种布料，分数翻倍\n• 经典模式：无尽挑战最高分\n• 每天一床新的\"每日拼布\"\n• \"换一组\"和\"拆线器\"道具帮你脱困\n• 每种布料都有自己的花纹，颜色好分辨\n• 可离线玩\n• 7 种语言，跟随手机语言自动切换\n\n免费游玩，含可选广告和应用内购买。\"去广告\"一次购买永久有效。把布料方块拖到棋盘上，填满整行整列就消除，缝出一床床拼布被。\n"
+      }
+    },
+    {
+      "slug": "tea-garden-tiles",
+      "order": 6,
+      "title": {
+        "en": "Tea Garden Tiles",
+        "zh": "茶亭对对"
+      },
+      "fullTitle": {
+        "en": "Tea Garden Tiles: Match Pairs",
+        "zh": "茶亭对对：茶园配对消除"
+      },
+      "subtitle": {
+        "en": "A calm tile-matching journey",
+        "zh": "轻松的茶园配对旅程"
+      },
+      "tagline": {
+        "en": "Match tea, blossom and garden tiles on a calm journey through 15 tea gardens.",
+        "zh": "茶叶、花朵、茶具和园景牌，两两配对消除，跟着一路走遍 15 座茶园。"
+      },
+      "tags": {
+        "en": [
+          "Tile match",
+          "Tea gardens",
+          "150 boards",
+          "Offline",
+          "7 languages"
+        ],
+        "zh": [
+          "配对消除",
+          "茶园",
+          "150 局",
+          "可离线",
+          "七种语言"
+        ]
+      },
+      "orientation": "portrait",
+      "category": "mobile",
+      "status": "live",
+      "stores": [
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.teagardentiles",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "live",
+          "url": "https://apps.apple.com/app/id6848381663",
+          "label": {
+            "en": "Get it on the App Store",
+            "zh": "前往 App Store"
+          }
+        }
+      ],
+      "privacyPath": "/teagardentiles/privacy",
+      "termsPath": "/teagardentiles/terms",
+      "seriesPath": null,
+      "pagePath": "/games/tea-garden-tiles/",
+      "hero": "/assets/games/tea-garden-tiles/shot-1.webp",
+      "heroWidth": 1287,
+      "heroHeight": 2796,
+      "heroAlt": {
+        "en": "Tea Garden Tiles — Screenshot",
+        "zh": "茶亭对对 — 画面"
+      },
+      "icon": "/assets/games/tea-garden-tiles/icon-512.webp",
+      "screenshots": [
+        {
+          "src": "/assets/games/tea-garden-tiles/shot-1.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Tea Garden Tiles — Screenshot 1",
+            "zh": "茶亭对对 — 画面 1"
+          }
+        },
+        {
+          "src": "/assets/games/tea-garden-tiles/shot-2.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Tea Garden Tiles — Screenshot 2",
+            "zh": "茶亭对对 — 画面 2"
+          }
+        },
+        {
+          "src": "/assets/games/tea-garden-tiles/shot-3.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Tea Garden Tiles — Screenshot 3",
+            "zh": "茶亭对对 — 画面 3"
+          }
+        },
+        {
+          "src": "/assets/games/tea-garden-tiles/shot-4.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Tea Garden Tiles — Screenshot 4",
+            "zh": "茶亭对对 — 画面 4"
+          }
+        }
+      ],
+      "description": {
+        "en": "Pour a cup of tea and enjoy a calm tile-matching puzzle made for relaxing.\n\nTap two matching tiles to clear them from the stack. A tile can be picked when nothing lies on top of it and its left or right side is open. Clear every tile to finish the board and travel on to the next place on your tea journey.\n\n• Large, clear tiles with bold pictures: tea leaves, blossoms, teaware and garden scenes\n• 150 handcrafted boards across 15 painted tea gardens, each with its own short story\n• Every board can be finished: no impossible deals\n• Hint, Undo and Shuffle whenever you need them\n• A new daily puzzle every day, with a streak to keep\n• No timers, no lives, no rush: play at your own pace\n• Larger text, high-contrast tiles and dimmed blocked tiles make it easy on the eyes\n• Calm plucked-string music and soft sounds\n• Works offline\n• 7 languages, matched to your phone\n\nFree to play with optional ads and in-app purchases. Remove Ads is a one-time purchase.\n",
+        "zh": "泡一杯茶，来一局轻松的配对消除。\n\n点两张图案相同的牌就能消掉。牌上面没有压着别的牌，而且左边或右边空着，就可以点。把所有的牌消完，就能走到茶园旅程的下一站。\n\n• 牌面大、图案清楚：茶叶、花朵、茶具和园林小景\n• 150 个精心设计的牌局，分布在 15 座手绘茶园，每处都有一段小故事\n• 每一局都保证能完成，不会发出死局\n• 提示、撤回、洗牌随时可用\n• 每天一局每日挑战，记录连续天数\n• 不限时、没有体力：按自己的节奏慢慢玩\n• 大字体、高对比度牌面、不能点的牌自动变暗，看得更轻松\n• 舒缓的弹拨音乐和柔和音效\n• 不联网也能玩\n• 支持 7 种语言，跟随手机设置\n\n免费游玩，含可选广告和应用内购买。\"去除广告\"一次购买永久有效。茶叶、花朵、茶具和园景牌，两两配对消除，跟着一路走遍 15 座茶园。\n"
+      }
+    },
+    {
+      "slug": "lighthouse-keep",
+      "order": 7,
+      "title": {
+        "en": "Lighthouse Keep",
+        "zh": "灯塔守夜"
+      },
+      "fullTitle": {
+        "en": "Lighthouse Keep",
+        "zh": "灯塔守夜"
+      },
+      "subtitle": {
+        "en": "Card defense till dawn",
+        "zh": "卡牌守夜到天亮"
+      },
+      "tagline": {
+        "en": "Hold the light till dawn. A card tower-defense roguelike you can play offline.",
+        "zh": "守住灯光直到天亮。可离线游玩的卡牌塔防 Roguelike。"
+      },
+      "tags": {
+        "en": [
+          "Card defense",
+          "Roguelike",
+          "Offline",
+          "Short runs",
+          "7 languages"
+        ],
+        "zh": [
+          "卡牌防守",
+          "Roguelike",
+          "可离线",
+          "短局",
+          "七种语言"
+        ]
+      },
+      "orientation": "portrait",
+      "category": "mobile",
+      "status": "live",
+      "stores": [
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.lighthousekeep",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "live",
+          "url": "https://apps.apple.com/app/id6848381692",
+          "label": {
+            "en": "Get it on the App Store",
+            "zh": "前往 App Store"
+          }
+        }
+      ],
+      "privacyPath": "/lighthousekeep/privacy",
+      "termsPath": "/lighthousekeep/terms",
+      "seriesPath": null,
+      "pagePath": "/games/lighthouse-keep/",
+      "hero": "/assets/games/lighthouse-keep/shot-1.webp",
+      "heroWidth": 1287,
+      "heroHeight": 2796,
+      "heroAlt": {
+        "en": "Lighthouse Keep — Screenshot",
+        "zh": "灯塔守夜 — 画面"
+      },
+      "icon": "/assets/games/lighthouse-keep/icon-512.webp",
+      "screenshots": [
+        {
+          "src": "/assets/games/lighthouse-keep/shot-1.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lighthouse Keep — Screenshot 1",
+            "zh": "灯塔守夜 — 画面 1"
+          }
+        },
+        {
+          "src": "/assets/games/lighthouse-keep/shot-2.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lighthouse Keep — Screenshot 2",
+            "zh": "灯塔守夜 — 画面 2"
+          }
+        },
+        {
+          "src": "/assets/games/lighthouse-keep/shot-3.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lighthouse Keep — Screenshot 3",
+            "zh": "灯塔守夜 — 画面 3"
+          }
+        },
+        {
+          "src": "/assets/games/lighthouse-keep/shot-4.webp",
+          "width": 1287,
+          "height": 2796,
+          "alt": {
+            "en": "Lighthouse Keep — Screenshot 4",
+            "zh": "灯塔守夜 — 画面 4"
+          }
+        }
+      ],
+      "description": {
+        "en": "You are the last keeper on a rocky island. When night falls, creatures climb out of the sea and crawl up three wooden piers toward your lighthouse: reef crabs, lamp eels, shades that can only be hit in the light, and a giant from the deep on the last night of every chapter.\n\nHold the light with cards:\n• Drag a card onto a pier post to place a guardian: Harpooner, Bell Ringer, Cannon, Net Caster and more\n• Light up a pier so the shades have nowhere to hide\n• Drop anchors, sound the foghorn, set the water on fire or call a rogue wave when things get desperate\n• Defeat monsters to charge the Great Lamp, then tap the lighthouse and sweep the whole sea with light\n\nEvery run is different:\n• At each dawn, choose one of three rewards: a new card, an upgrade or a rare relic\n• 14 relics to combine into your own strategy\n• 4 keepers, each with their own strengths\n• 10 chapters of sea, 3 bosses, and an Endless Night mode once you clear chapter 3\n• Upgrade your cards between runs and come back stronger\n\nMade for short breaks:\n• A run takes about 7–8 minutes; pause any time and continue later\n• Plays fully offline\n• No loot boxes, no energy timers, no interstitial ads\n• Videos play only when you choose to watch one for a reward\n• Everything in the shop shows exactly what you get\n\nComfort settings: larger text, reduced shaking and flashes, vibration on/off, and 2× game speed.\n\nAvailable in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish and Portuguese.\n\nQuestions or feedback? Write to info@primeleague.net.\n",
+        "zh": "你是礁石岛上最后的守塔人。天一黑，海里的怪物就沿着三条栈桥爬上来：螃蟹、海带怪、只在灯光下现形的暗影，还有每章最后一夜的巨兽。\n\n用卡牌守住灯塔：\n• 拖一张牌到木桩上放下守卫——鱼叉手、敲钟人、大炮、渔网……\n• 点亮栈桥，让暗影无处可藏\n• 抛锚、吹雾号、放火、掀起海浪，在最危险的一刻扭转战局\n• 消灭怪物为大灯充能，点一下灯塔，一道光扫过整片海\n\n每一局都不一样：\n• 每夜结束三选一：新卡、升级或稀有遗物\n• 14 种遗物，组合出你自己的打法\n• 4 位守塔人，各有本领\n• 10 章海域，3 种首领，通关后开启无尽模式\n\n为碎片时间设计：\n• 一局 7–8 分钟，随时暂停，退出后可以继续\n• 离线也能玩\n• 不抽卡、没有体力、不弹插屏广告\n• 只在你想要奖励时才看广告\n\n可调设置：大字号、减少动态、震动开关、二倍速。守住灯光直到天亮。可离线游玩的卡牌塔防 Roguelike。\n"
+      }
+    },
+    {
+      "slug": "tide-pawn",
+      "order": 8,
+      "title": {
+        "en": "Tide Pawn",
+        "zh": "涨潮当铺"
+      },
+      "fullTitle": {
+        "en": "Tide Pawn: Harbour Pawnshop",
+        "zh": "涨潮当铺"
+      },
+      "subtitle": {
+        "en": "Appraise, haggle, pay the tide",
+        "zh": "雨夜港口的当铺：鉴定·砍价·典当"
+      },
+      "tagline": {
+        "en": "Appraise antiques under the lamp, haggle with sailors and smugglers, lend against pawn tickets — and pay the tide fee every seventh night, or the water takes the shop.",
+        "zh": "在雨夜的港口经营一间当铺：灯下鉴定古物，跟水手和走私客砍价，收当放款——每七夜交上潮位费，否则潮水收走铺子。"
+      },
+      "tags": {
+        "en": [
+          "Narrative sim",
+          "Appraise & haggle",
+          "Mystery",
+          "Rainy harbour",
+          "5 endings",
+          "6 languages"
+        ],
+        "zh": [
+          "剧情经营",
+          "鉴定砍价",
+          "悬疑",
+          "雨夜港口",
+          "5 个结局",
+          "六种语言"
+        ]
+      },
+      "orientation": "landscape",
+      "category": "mobile",
+      "status": "live",
+      "stores": [
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.tidepawn",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "coming_soon",
+          "url": null,
+          "label": {
+            "en": "App Store Coming Soon",
+            "zh": "App Store 即将上线"
+          }
+        }
+      ],
+      "privacyPath": "/privacy/tide-pawn/",
+      "seriesPath": null,
+      "pagePath": "/games/tide-pawn/",
+      "hero": "/assets/games/tide-pawn/shot-1-title.webp",
+      "heroWidth": 1600,
+      "heroHeight": 736,
+      "heroAlt": {
+        "en": "Tide Pawn — Title screen",
+        "zh": "涨潮当铺 — 标题画面"
+      },
+      "icon": "/assets/games/tide-pawn/icon-512.webp",
+      "trailer": {
+        "id": "Rw_ZjY4Wm6w",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Tide Pawn: Harbour Pawnshop — Official Trailer",
+          "zh": "涨潮当铺 — 官方预告片"
+        }
+      },
+      "screenshots": [
+        {
+          "src": "/assets/games/tide-pawn/shot-1-title.webp",
+          "width": 1600,
+          "height": 736,
+          "alt": {
+            "en": "Tide Pawn — Title screen",
+            "zh": "涨潮当铺 — 标题画面"
+          }
+        },
+        {
+          "src": "/assets/games/tide-pawn/shot-2-appraise.webp",
+          "width": 1600,
+          "height": 736,
+          "alt": {
+            "en": "Tide Pawn — Appraising an object",
+            "zh": "涨潮当铺 — 鉴定"
+          }
+        },
+        {
+          "src": "/assets/games/tide-pawn/shot-3-haggle.webp",
+          "width": 1600,
+          "height": 736,
+          "alt": {
+            "en": "Tide Pawn — Haggling",
+            "zh": "涨潮当铺 — 砍价"
+          }
+        },
+        {
+          "src": "/assets/games/tide-pawn/shot-4-customs.webp",
+          "width": 1600,
+          "height": 736,
+          "alt": {
+            "en": "Tide Pawn — The harbour at night",
+            "zh": "涨潮当铺 — 夜色港口"
+          }
+        }
+      ],
+      "description": {
+        "en": "The water climbs one step up Low Street every year. You have taken over Old Kang's pawnshop. He vanished eleven months ago and left nine empty brass slots under the counter and a note: Keep the lamp lit.\n\nTide Pawn is a story game about a small pawnshop on a rainy harbour, played one night at a time.\n\nAPPRAISE\nTurn every piece under the lamp and drag the loupe over it: worn maker's plates, new screws on an old instrument, too-fresh marks on a pearl clasp. Genuine, repaired, fake or stolen: the same kind of object is not always the same answer. What you find goes into your notebook.\n\nHAGGLE\nSailors, widows, collectors and undercover customs men all have a price and a temper. Push too hard and they walk; take the first price and you lose money.\n\nLEND\nAt the pledge counter you lend against a piece, set your terms, and hope the owner comes back for it.\n\nPAY THE TIDE FEE\nMr. Gu collects every seventh night. There is upkeep every morning, a fine for stolen goods and a refund for every fake you sold. If the till comes up short, the tide takes the shop.\n\nCHOOSE\nRedeem Kang's nine pawn tickets and the pages hidden in them, help an old sailor's sick captain, hide a crate for Mr. Gu or refuse him, inspect crates on the quay at night, and decide who gets the ledger on the night of the high tide.\n\n- 21 nights over three weeks, 5 endings, about two and a half hours for a first run\n- A guided first night that teaches every part of the counter\n- Made for touch: tap and drag, long-press for details, large buttons, text size up to 140 %\n- Six languages: English, 简体中文, 繁體中文, 日本語, 한국어, Español\n- Your progress is saved automatically, also when you switch apps\n\nFREE TO PLAY, WITH ADS\nThe whole game is free. From the third night on, a short ad may play after a night's ledger is closed, never in the middle of a night. A single one-time in-app purchase removes the ads for good. There is nothing else to buy.\n\nOn iPhone, the ads can be removed in Settings → Remove ads, and a purchase made before (or on another device with the same Apple Account) comes back with Settings → Restore purchase. No account or sign-in is needed to play.\n",
+        "zh": "下街的水，一年涨一级台阶。你接手了康老的当铺。他十一个月前不见了，只在柜台下留下九个擦得干干净净的空铜格，和一张字条：「灯别灭。」\n\n《涨潮当铺》是一个关于雨夜港口小当铺的故事游戏，一夜一夜地玩。\n\n鉴定\n把每件货放到灯下，拖动放大镜细看：磨损的铭牌、老仪器上的新螺丝、珍珠扣上太新的划痕。真品、修过、仿品还是来路不正——同一种东西，答案未必相同。看到的线索都会记进手帐。\n\n砍价\n水手、寡妇、藏家、便衣海关，各有底价和脾气。压得太狠客人会走，照单全收就要亏。\n\n典当\n在当票柜台借钱给客人、定下条件，等他们回来赎。\n\n交潮位费\n顾先生每七夜来收一次。每天早上有开销，收了赃物要罚，卖了假货要退钱。钱不够，潮水就收走这间铺子。\n\n抉择\n赎回康老的九张当票和夹在里面的账页，帮老水手给船长买药，替顾先生藏箱子或拒绝他，夜里去码头验货，在大潮那夜决定康老的账交给谁。\n\n- 三周 21 夜、5 种结局，初次通关约两个半小时\n- 开张头一夜有手把手教学，柜台上的每样东西都会教到\n- 为触屏而做：点按与拖动，长按看说明，按钮够大，文字最大 140%\n- 六种语言：简体中文、繁體中文、English、日本語、한국어、Español\n- 自动存档，切换到别的应用也不会丢进度\n\n免费游玩，含广告\n整个游戏免费。从第三夜起，每晚账本合上之后可能会播放一段短广告，绝不会在夜里中途出现。一次性内购即可永久去除广告，除此之外没有任何付费内容。\n\n在 iPhone 上，可在「设置 → 去除广告」中购买去除广告；以前买过（或在同一 Apple 账户的其他设备上买过），可在「设置 → 恢复购买」中找回。游玩无需注册或登录。\n"
+      },
+      "termsPath": "/terms/tide-pawn/"
+    },
+    {
+      "slug": "moonlamp-atelier",
+      "order": 9,
+      "title": {
+        "en": "Moonlamp Atelier",
+        "zh": "月灯工坊"
+      },
+      "fullTitle": {
+        "en": "Moonlamp Atelier",
+        "zh": "月灯工坊"
+      },
+      "subtitle": {
+        "en": "Aim, bounce, merge the lamps",
+        "zh": "瞄准、弹射、合成灯笼"
+      },
+      "tagline": {
+        "en": "Aim glowing lamps, bank them off bamboo and paper, and merge twins into brighter lanterns — 13 hand-crafted rooms across four lantern festivals.",
+        "zh": "瞄准发光的灯，借竹排、纸网、油纸伞弹射，让同款相碰合成更亮的灯——四种灯会文化、13 间手作工坊。"
+      },
+      "tags": {
+        "en": [
+          "Physics puzzle",
+          "Merge",
+          "Cozy",
+          "Offline",
+          "13 rooms",
+          "6 languages"
+        ],
+        "zh": [
+          "物理益智",
+          "合成",
+          "治愈",
+          "可离线",
+          "13 间工坊",
+          "六种语言"
+        ]
+      },
+      "orientation": "portrait",
+      "category": "mobile",
+      "status": "live",
+      "stores": [
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.moonlampatelier",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "coming_soon",
+          "url": null,
+          "label": {
+            "en": "App Store Coming Soon",
+            "zh": "App Store 即将上线"
+          }
+        }
+      ],
+      "privacyPath": "/privacy/moonlamp-atelier/",
+      "seriesPath": null,
+      "pagePath": "/games/moonlamp-atelier/",
+      "hero": "/assets/games/moonlamp-atelier/keyart.webp",
+      "heroWidth": 1200,
+      "heroHeight": 2601,
+      "heroAlt": {
+        "en": "Moonlamp Atelier — Key art",
+        "zh": "月灯工坊 — 主视觉"
+      },
+      "icon": "/assets/games/moonlamp-atelier/icon-512.webp",
+      "trailer": {
+        "id": "h3pViGeBz2I",
+        "label": {
+          "en": "Official Trailer",
+          "zh": "官方预告片"
+        },
+        "title": {
+          "en": "Moonlamp Atelier — Official Trailer",
+          "zh": "月灯工坊 — 官方预告片"
+        }
+      },
+      "screenshots": [
+        {
+          "src": "/assets/games/moonlamp-atelier/shot-1-title.webp",
+          "width": 1200,
+          "height": 2607,
+          "alt": {
+            "en": "Moonlamp Atelier — Title screen",
+            "zh": "月灯工坊 — 标题画面"
+          }
+        },
+        {
+          "src": "/assets/games/moonlamp-atelier/shot-2-merge.webp",
+          "width": 1200,
+          "height": 2607,
+          "alt": {
+            "en": "Moonlamp Atelier — Merging lamps",
+            "zh": "月灯工坊 — 合成灯笼"
+          }
+        },
+        {
+          "src": "/assets/games/moonlamp-atelier/shot-3-combo.webp",
+          "width": 1200,
+          "height": 2607,
+          "alt": {
+            "en": "Moonlamp Atelier — A combo",
+            "zh": "月灯工坊 — 连击"
+          }
+        },
+        {
+          "src": "/assets/games/moonlamp-atelier/shot-4-room-clear.webp",
+          "width": 1200,
+          "height": 2607,
+          "alt": {
+            "en": "Moonlamp Atelier — Cleared room",
+            "zh": "月灯工坊 — 通关"
+          }
+        }
+      ],
+      "description": {
+        "en": "Aunt Heng has left you her lamp workshop. Light it room by room so the moon-lamp boat reaches the Thousand Lamps Night.\n\nDrag the lamp hanger, read the aim guide and drop: a falling lamp merges only when it touches its twin. Bank shots off planks, rafts, paper umbrellas and nets; plan with the next lamp; keep the pile under the danger line and make every lamp in the basket count.\n\n• 13 rooms across China, Japan, Korea and Vietnam, plus the Thousand Lamps Night finale — every room adds something new: wet washi lamps, paper nets that tear, firework merges, lotus-petal lamps, a stream, a balance scale, silk frames, a river of flower lamps and a rising boat.\n• An honest aim guide: it shows the bounces and where a moving raft will be when your lamp gets there; the gold ring only appears when the merge is sure.\n• Three stars per room, a signature-shot challenge for every room, and a skill tree that changes the rules.\n• Fast settle option, three save slots, six languages.\n• The whole game is free — all 13 rooms. A short ad plays between rooms now and then; remove ads with a single one-time purchase if you like. Plays offline.\n\nContains ads · In-app purchase (Remove Ads)\n",
+        "zh": "蘅姨把灯坊交给了你。一间间点亮工坊，让月灯船赶上千灯夜。\n\n拖动挂灯架、看瞄准线、放灯：落下的灯只有碰到同款才会合成。借木架、竹排、油纸伞、纸网弹射；看好「下一盏」再出手；别让灯堆过警戒线，灯篮里的每一盏都要用好。\n\n• 中国、日本、韩国、越南四章 13 间，外加终章「千灯夜」——每间都有新东西：湿和纸灯、会破的纸网、烟花合成、莲瓣灯、水流、秤盘弹架、丝灯骨架、漂流花灯、升起的月灯船。\n• 诚实的瞄准线：显示反弹，也显示竹排在灯落到时的位置；只有确定会合成才出现金圈。\n• 每间三颗星、每间一个招牌一击挑战、改变规则的技艺树。\n• 快速落定选项、三个存档位、六种语言。\n• 整个游戏免费，13 间全部可玩。房间之间偶尔播放一段短广告；想去除广告，一次性购买即可。可离线游玩。\n\n含广告 · 提供应用内购买（去除广告）\n"
+      },
+      "termsPath": "/terms/moonlamp-atelier/"
+    },
+    {
+      "slug": "squad-z",
+      "order": 10,
       "title": {
         "en": "Squad Z: Zombie Squad",
         "zh": "小队打僵尸"
@@ -421,15 +1104,15 @@
       },
       "orientation": "portrait",
       "category": "mobile",
-      "status": "coming_soon",
+      "status": "live",
       "stores": [
         {
           "id": "google_play",
-          "state": "coming_soon",
-          "url": null,
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.squadz",
           "label": {
-            "en": "Google Play — Coming Soon",
-            "zh": "Google Play 即将上线"
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
           }
         },
         {
@@ -437,8 +1120,8 @@
           "state": "coming_soon",
           "url": null,
           "label": {
-            "en": "Coming soon on the App Store",
-            "zh": "即将登陆 App Store"
+            "en": "App Store Coming Soon",
+            "zh": "App Store 即将上线"
           }
         }
       ],
@@ -505,125 +1188,12 @@
       "description": {
         "en": "Grow your squad. Save Sunnyvale from the cutest zombie outbreak ever!\n\nRun your squad down the lane, pass through + and x gates to recruit more soldiers, dodge walls and rolling balls, and watch your squad auto-shoot the zombie horde before it reaches you. Every shot pops, every hit feels great.\n\nWHY YOU'LL LOVE IT\n* FEWER ADS - ads only appear between some levels, never during a run. Bonus videos are always optional. One small one-time purchase (\"Remove Ads\") turns the between-level ads off for good.\n* POLISHED, CUTE ART - round, colorful cartoon world with charming zombies, squad heroes and bosses.\n* SATISFYING COMBAT - punchy hit effects, big damage numbers, huge squads and a soundtrack that is relaxing, not noisy.\n* EASY TO PLAY, FUN TO MASTER - one-finger drag controls, quick levels, and a difficulty that lets casual players win.\n\nWHAT'S INSIDE\n* 40 hand-made levels in 4 zones: Downtown, Harbor, Fun Park and the Stadium\n* 8 boss fights with moving bosses, several phases and surprise events\n* Turret, boat, parade-float and bus levels, escape chases and hold-the-line defenses\n* Police, firefighters, chefs and workers, each with their own weapon; unlock squad leaders\n* Upgrade firepower, fire rate, crit and your starting squad\n* NIGHTMARE mode waits after you finish the story\n* Plays offline, no account needed\n* English, Espanol, Simplified Chinese, Traditional Chinese, Japanese, Korean\n\nFree to play. Contains ads (between some levels) and an optional in-app purchase (Remove Ads). Already bought Remove Ads? Use Settings > Restore Purchases.\n",
         "zh": "壮大你的小队，从最可爱的僵尸潮中拯救阳光镇！\n\n带着小队沿车道一路向前，穿过 + 和 × 数字门招募更多战士，躲开墙壁和滚球，小队会自动开火，在尸潮冲到面前之前把它们打倒。每一发子弹都有反馈，每一次命中都很过瘾。\n\n为什么你会喜欢\n* 广告更少：广告只在部分关卡之间出现，游戏进行中绝不插播；奖励视频始终自愿观看；一次性购买“去除广告”即可永久关闭关卡间广告。\n* 精致可爱的美术：圆润、明亮的卡通世界，萌萌的僵尸、小队英雄和首领。\n* 爽快的打击感：有力的命中特效、跳出的伤害数字、庞大的小队，配乐轻松不吵闹。\n* 上手简单、玩得过瘾：单指拖动操控，关卡短小，难度对休闲玩家友好。\n\n游戏内容\n* 4 个区域、40 个手工打造的关卡：市中心、海港、游乐园、体育场\n* 8 场首领战：会移动的首领、多个阶段、各种突发事件\n* 炮台、船、花车和巴士关卡；逃亡追逐与坚守防线\n* 警察、消防员、厨师和工人，各有专属武器；可解锁小队队长\n* 升级火力、射速、暴击和初始小队人数\n* 通关之后还有“噩梦模式”等着你\n* 可离线游玩，无需账号\n* 支持英文、西班牙文、简体中文、繁体中文、日文、韩文\n\n免费游玩。含广告（部分关卡之间）和可选的应用内购买（去除广告）。已购买过“去除广告”？请在“设置 > 恢复购买”中恢复。\n"
-      }
-    },
-    {
-      "slug": "calendula-sweets",
-      "order": 5,
-      "title": {
-        "en": "Calendula Sweets",
-        "zh": "金盏点心"
       },
-      "fullTitle": {
-        "en": "Calendula Sweets",
-        "zh": "金盏点心"
-      },
-      "subtitle": {
-        "en": "Shaped-tray logic puzzles",
-        "zh": "会变形的托盘逻辑谜题"
-      },
-      "tagline": {
-        "en": "A puzzle where the tray's shape changes the deductions, and every order restores Grandma's terrace.",
-        "zh": "托盘的形状会改变推理的思路，每完成一单，就修好奶奶露台的一角。"
-      },
-      "tags": {
-        "en": [
-          "Logic puzzle",
-          "Shaped trays",
-          "Daily puzzle",
-          "Cozy bakery",
-          "6 languages"
-        ],
-        "zh": [
-          "逻辑解谜",
-          "异形托盘",
-          "每日一题",
-          "治愈甜品铺",
-          "六种语言"
-        ]
-      },
-      "orientation": "portrait",
-      "category": "mobile",
-      "status": "coming_soon",
-      "stores": [
-        {
-          "id": "google_play",
-          "state": "coming_soon",
-          "url": null,
-          "label": {
-            "en": "Coming soon to Google Play & the App Store",
-            "zh": "即将登陆 Google Play 与 App Store"
-          }
-        },
-        {
-          "id": "app_store",
-          "state": "coming_soon",
-          "url": null,
-          "label": {
-            "en": "Coming soon to Google Play & the App Store",
-            "zh": "即将登陆 Google Play 与 App Store"
-          }
-        }
-      ],
-      "privacyPath": "/privacy/calendula-sweets/",
-      "seriesPath": null,
-      "pagePath": "/games/calendula-sweets/",
-      "hero": "/assets/games/calendula-sweets/keyart.webp",
-      "heroWidth": 1200,
-      "heroHeight": 2601,
-      "heroAlt": {
-        "en": "Calendula Sweets — Key art",
-        "zh": "金盏点心 — 主视觉"
-      },
-      "icon": "/assets/games/calendula-sweets/icon-512.webp",
-      "trailer": {
-        "id": "TaIwNJDXso8",
-        "label": {
-          "en": "Official Trailer",
-          "zh": "官方预告片"
-        },
-        "title": {
-          "en": "Calendula Sweets — Official Trailer",
-          "zh": "金盏点心 — 官方预告片"
-        }
-      },
-      "screenshots": [
-        {
-          "src": "/assets/games/calendula-sweets/shot-1-menu.webp",
-          "width": 1200,
-          "height": 2601,
-          "alt": {
-            "en": "Calendula Sweets — Menu",
-            "zh": "金盏点心 — 菜单"
-          }
-        },
-        {
-          "src": "/assets/games/calendula-sweets/shot-2-heart-tray.webp",
-          "width": 1200,
-          "height": 2601,
-          "alt": {
-            "en": "Calendula Sweets — Heart-shaped tray",
-            "zh": "金盏点心 — 心形托盘"
-          }
-        },
-        {
-          "src": "/assets/games/calendula-sweets/shot-3-terrace.webp",
-          "width": 1200,
-          "height": 2601,
-          "alt": {
-            "en": "Calendula Sweets — The terrace",
-            "zh": "金盏点心 — 露台"
-          }
-        }
-      ],
-      "description": {
-        "en": "A puzzle where the tray's shape changes the deductions, and every order restores Grandma's terrace.\n\nThe rules fit on a napkin: one sweet in every row, every column and every colour zone, and no two sweets may touch,\nnot even diagonally. Then the trays change shape. A heart has short rows at its top, a flower has a bare centre, a\ncut-out corner or a hole in the middle leaves a row with only a few cups — and the deduction that worked a moment ago\nneeds a new idea. Every puzzle has exactly one solution and is solved by logic alone.\n",
-        "zh": "托盘的形状会改变推理的思路，每完成一单，就修好奶奶露台的一角。\n\n规则一张餐巾纸就写得下：每行、每列、每个颜色区各放一枚点心，点心之间不能挨着，斜角也不行。然后，托盘开始变形：心形托盘顶上的几行特别短，花形托盘中间是空的，缺角、中间挖洞的托盘会让某一行只剩几格——刚刚还管用的推理，马上就需要新思路。每道题都只有唯一解，全凭推理就能解开。\n"
-      }
+      "termsPath": "/terms/squad-z/"
     },
     {
       "slug": "royalmade-megastar",
-      "order": 6,
+      "order": 11,
       "title": {
         "en": "Royalmade: Megastar",
         "zh": "顶流制造"
@@ -645,18 +1215,20 @@
           "Talent-agency sim",
           "Star management",
           "PC",
-          "Steam"
+          "Steam",
+          "Mobile"
         ],
         "zh": [
           "艺人经纪养成",
           "造星经营",
           "PC",
-          "Steam"
+          "Steam",
+          "移动平台"
         ]
       },
       "orientation": "mixed",
-      "category": "pc",
-      "status": "coming_soon",
+      "category": "both",
+      "status": "live",
       "stores": [
         {
           "id": "steam",
@@ -666,9 +1238,27 @@
             "en": "Coming soon to Steam",
             "zh": "Steam 即将推出"
           }
+        },
+        {
+          "id": "google_play",
+          "state": "live",
+          "url": "https://play.google.com/store/apps/details?id=com.primeleague.royalmade",
+          "label": {
+            "en": "Get it on Google Play",
+            "zh": "前往 Google Play"
+          }
+        },
+        {
+          "id": "app_store",
+          "state": "coming_soon",
+          "url": null,
+          "label": {
+            "en": "App Store Coming Soon",
+            "zh": "App Store 即将上线"
+          }
         }
       ],
-      "privacyPath": null,
+      "privacyPath": "/privacy/royalmade/",
       "seriesPath": "/royalmade/",
       "pagePath": "/games/royalmade-megastar/",
       "hero": "/assets/games/royalmade-megastar/capsule-main.webp",
@@ -726,7 +1316,8 @@
       "description": {
         "en": "Make them royal.\n\nRun a talent agency and raise ordinary artists into megastars. Scout talent, book gigs, manage the headlines, and outplay rival agencies.\n\nFree to try. Coming soon to Steam.\n",
         "zh": "让他们成为巨星。\n\n经营一家艺人经纪公司，把普通艺人捧成顶流巨星：发掘新人、接通告、操盘热搜舆论，并在竞争中击败对手公司。\n\n免费试玩。Steam 即将推出。\n"
-      }
+      },
+      "termsPath": "/terms/royalmade/"
     }
   ]
 }

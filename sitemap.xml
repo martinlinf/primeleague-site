@@ -2,54 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://primeleague.net/</loc></url>
   <url><loc>https://primeleague.net/games/</loc></url>
+  <url><loc>https://primeleague.net/platforms/</loc></url>
   <url><loc>https://primeleague.net/studio/</loc></url>
-  <url><loc>https://primeleague.net/games/moonlamp-atelier/</loc></url>
-  <url><loc>https://primeleague.net/games/tide-pawn/</loc></url>
-  <url><loc>https://primeleague.net/games/funny-farm-heist/</loc></url>
-  <url><loc>https://primeleague.net/games/squad-z/</loc></url>
-  <url><loc>https://primeleague.net/games/calendula-sweets/</loc></url>
   <url><loc>https://primeleague.net/games/royalmade-megastar/</loc></url>
+  <url><loc>https://primeleague.net/games/calendula-sweets/</loc></url>
+  <url><loc>https://primeleague.net/games/funny-farm-heist/</loc></url>
+  <url><loc>https://primeleague.net/games/dawn-market/</loc></url>
+  <url><loc>https://primeleague.net/games/lantern-loop/</loc></url>
+  <url><loc>https://primeleague.net/games/quilt-blocks/</loc></url>
+  <url><loc>https://primeleague.net/games/tea-garden-tiles/</loc></url>
+  <url><loc>https://primeleague.net/games/lighthouse-keep/</loc></url>
+  <url><loc>https://primeleague.net/games/tide-pawn/</loc></url>
+  <url><loc>https://primeleague.net/games/moonlamp-atelier/</loc></url>
+  <url><loc>https://primeleague.net/games/squad-z/</loc></url>
   <url><loc>https://primeleague.net/support/</loc></url>
   <url><loc>https://primeleague.net/contact</loc></url>
-  <url><loc>https://primeleague.net/contact.html</loc></url>
   <url><loc>https://primeleague.net/privacy</loc></url>
-  <url><loc>https://primeleague.net/privacy.html</loc></url>
-  <url><loc>https://primeleague.net/privacy/</loc></url>
   <url><loc>https://primeleague.net/privacy/calendula-sweets/</loc></url>
   <url><loc>https://primeleague.net/privacy/funny-farm-heist/</loc></url>
   <url><loc>https://primeleague.net/privacy/moonlamp-atelier/</loc></url>
   <url><loc>https://primeleague.net/privacy/squad-z/</loc></url>
   <url><loc>https://primeleague.net/privacy/tide-pawn/</loc></url>
+  <url><loc>https://primeleague.net/privacy/royalmade/</loc></url>
   <url><loc>https://primeleague.net/lanternloop/privacy</loc></url>
-  <url><loc>https://primeleague.net/lanternloop/privacy/</loc></url>
-  <url><loc>https://primeleague.net/lanternloop/privacy.html</loc></url>
   <url><loc>https://primeleague.net/lanternloop/terms</loc></url>
-  <url><loc>https://primeleague.net/lanternloop/terms/</loc></url>
-  <url><loc>https://primeleague.net/lanternloop/terms.html</loc></url>
   <url><loc>https://primeleague.net/quiltblocks/privacy</loc></url>
-  <url><loc>https://primeleague.net/quiltblocks/privacy/</loc></url>
-  <url><loc>https://primeleague.net/quiltblocks/privacy.html</loc></url>
   <url><loc>https://primeleague.net/quiltblocks/terms</loc></url>
-  <url><loc>https://primeleague.net/quiltblocks/terms/</loc></url>
-  <url><loc>https://primeleague.net/quiltblocks/terms.html</loc></url>
   <url><loc>https://primeleague.net/teagardentiles/privacy</loc></url>
-  <url><loc>https://primeleague.net/teagardentiles/privacy/</loc></url>
-  <url><loc>https://primeleague.net/teagardentiles/privacy.html</loc></url>
   <url><loc>https://primeleague.net/teagardentiles/terms</loc></url>
-  <url><loc>https://primeleague.net/teagardentiles/terms/</loc></url>
-  <url><loc>https://primeleague.net/teagardentiles/terms.html</loc></url>
   <url><loc>https://primeleague.net/dawnmarket/privacy</loc></url>
-  <url><loc>https://primeleague.net/dawnmarket/privacy/</loc></url>
-  <url><loc>https://primeleague.net/dawnmarket/privacy.html</loc></url>
   <url><loc>https://primeleague.net/dawnmarket/terms</loc></url>
-  <url><loc>https://primeleague.net/dawnmarket/terms/</loc></url>
-  <url><loc>https://primeleague.net/dawnmarket/terms.html</loc></url>
   <url><loc>https://primeleague.net/lighthousekeep/privacy</loc></url>
-  <url><loc>https://primeleague.net/lighthousekeep/privacy/</loc></url>
-  <url><loc>https://primeleague.net/lighthousekeep/privacy.html</loc></url>
   <url><loc>https://primeleague.net/lighthousekeep/terms</loc></url>
-  <url><loc>https://primeleague.net/lighthousekeep/terms/</loc></url>
-  <url><loc>https://primeleague.net/lighthousekeep/terms.html</loc></url>
   <url><loc>https://primeleague.net/terms/</loc></url>
+  <url><loc>https://primeleague.net/terms/calendula-sweets/</loc></url>
+  <url><loc>https://primeleague.net/terms/funny-farm-heist/</loc></url>
+  <url><loc>https://primeleague.net/terms/moonlamp-atelier/</loc></url>
+  <url><loc>https://primeleague.net/terms/squad-z/</loc></url>
+  <url><loc>https://primeleague.net/terms/tide-pawn/</loc></url>
+  <url><loc>https://primeleague.net/terms/royalmade/</loc></url>
   <url><loc>https://primeleague.net/royalmade/</loc></url>
 </urlset>
